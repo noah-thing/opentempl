@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import './subscribe.css';
 import { useState } from 'react';
 import { isSubscribed, subscribe, type SubscribeResult } from '../stats/client';
@@ -33,13 +34,13 @@ export function Subscribe({ source, onDone, compact = false }: { source: 'footer
   if (state === 'done') {
     return (
       <p className={`subscribe-line ${compact ? 'is-compact' : ''}`} role="status">
-        You are on the list. We write when there are new templates, and every email has a link that removes you.
+        {tr("You are on the list. We write when there are new templates, and every email has a link that removes you.")}
       </p>
     );
   }
   return (
     <form className={`subscribe ${compact ? 'is-compact' : ''}`} onSubmit={submit} noValidate>
-      <label htmlFor={`subscribe-${source}`}>New templates each month, by email</label>
+      <label htmlFor={`subscribe-${source}`}>{tr("New templates each month, by email")}</label>
       <div className="subscribe-row">
         <input
           id={`subscribe-${source}`}
@@ -62,7 +63,7 @@ export function Subscribe({ source, onDone, compact = false }: { source: 'footer
           {error}
         </p>
       ) : (
-        <p className="subscribe-fine">No account. We only use your address to send new templates.</p>
+        <p className="subscribe-fine">{tr("No account. We only use your address to send new templates.")}</p>
       )}
     </form>
   );

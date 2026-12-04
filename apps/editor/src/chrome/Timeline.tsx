@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useRef, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { startDrag, useDoc, useFontsVersion, useUI } from '../editor/hooks';
@@ -68,7 +69,7 @@ export function Timeline() {
       <div className="tl-head">
         <button
           className="track-play"
-          title="Play from this page"
+          title={tr("Play from this page")}
           onClick={() => editor.ui.set({ presenting: true, presentAuto: true, presentStart: Math.max(0, shown.indexOf(active ?? '')) })}
         >
           <Icon name="play" />
@@ -78,9 +79,9 @@ export function Timeline() {
         </span>
         <div style={{ flex: 1 }} />
         <span className="hint" style={{ margin: 0 }}>
-          Drag the end of a page to change how long it plays
+          {tr("Drag the end of a page to change how long it plays")}
         </span>
-        <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label="Timeline zoom" style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
+        <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label={tr("Timeline zoom")} style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
       </div>
       <div className="tl-scroll">
         <div className="tl-track" ref={track} style={{ width: Math.max(total * pps + 40, 200) }}>

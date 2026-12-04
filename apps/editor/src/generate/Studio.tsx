@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { navigate } from '../App';
 import { Wordmark } from '../ui/Logo';
@@ -19,17 +20,17 @@ import './studio.css';
 
 const MOODS = ['warm', 'playful', 'calm', 'loud', 'premium', 'nostalgic', 'raw', 'friendly', 'mysterious', 'fresh'];
 const ROLES: { id: RefRole; label: string }[] = [
-  { id: 'subject', label: 'Show this thing' },
-  { id: 'person', label: 'Feature this person' },
-  { id: 'logo', label: 'Our logo' },
-  { id: 'style', label: 'More style' },
-  { id: 'palette', label: 'Colours from this' },
+  { id: 'subject', label: tr("Show this thing") },
+  { id: 'person', label: tr("Feature this person") },
+  { id: 'logo', label: tr("Our logo") },
+  { id: 'style', label: tr("More style") },
+  { id: 'palette', label: tr("Colours from this") },
   { id: 'other', label: 'Other' },
 ];
 const TEXT_MODES: { id: TextMode; label: string; hint: string }[] = [
-  { id: 'layers', label: 'Editable text', hint: 'The picture is made without words; your words are set on top as real text you can edit.' },
-  { id: 'baked', label: 'Words in the picture', hint: 'The image model letters your words into the artwork. Magic layers reads them back as text boxes.' },
-  { id: 'none', label: 'No text', hint: 'Just the artwork.' },
+  { id: 'layers', label: tr("Editable text"), hint: 'The picture is made without words; your words are set on top as real text you can edit.' },
+  { id: 'baked', label: tr("Words in the picture"), hint: tr("The image model letters your words into the artwork. Magic layers reads them back as text boxes.") },
+  { id: 'none', label: tr("No text"), hint: tr("Just the artwork.") },
 ];
 
 interface Result {
@@ -135,7 +136,7 @@ export function Studio({ query }: { query: string }) {
         <a className="home-brand" href="#/">
           <Wordmark size={21} />
         </a>
-        <span className="studio-crumb">Generate</span>
+        <span className="studio-crumb">{tr("Generate")}</span>
         <button className="btn btn-outline" onClick={() => setKeyOpen(true)}>
           {keyed ? `OpenAI key · ${getSettings().model.replace('gpt-image-', 'GPT Image ')}` : 'OpenAI key'}
         </button>
@@ -155,9 +156,9 @@ export function Studio({ query }: { query: string }) {
             </div>
           </div>
           {looks === null ? (
-            <p className="muted">Loading looks</p>
+            <p className="muted">{tr("Loading looks")}</p>
           ) : looks.length === 0 ? (
-            <p className="muted">No looks yet.</p>
+            <p className="muted">{tr("No looks yet.")}</p>
           ) : (
             <div className="looks-grid">
               {shown.map((l) => (
@@ -196,7 +197,7 @@ export function Studio({ query }: { query: string }) {
                 <h2>{look.name}</h2>
                 <p>{look.blurb}</p>
               </div>
-              <button className="icon-btn" title="Close" onClick={() => setLookId(null)}>
+              <button className="icon-btn" title={tr("Close")} onClick={() => setLookId(null)}>
                 <Icon name="close" />
               </button>
             </div>
@@ -205,11 +206,11 @@ export function Studio({ query }: { query: string }) {
               <div className="look-refs-row">
                 <figure>
                   <img src={sampleUrl(look.id)} alt={`${look.name}, made in OpenTempl`} />
-                  <figcaption>Made in OpenTempl</figcaption>
+                  <figcaption>{tr("Made in OpenTempl")}</figcaption>
                 </figure>
                 {(look.refs ?? []).map((r) => (
                   <figure key={r.pin}>
-                    <a href={r.url} target="_blank" rel="noreferrer" title="Open the pin on Pinterest">
+                    <a href={r.url} target="_blank" rel="noreferrer" title={tr("Open the pin on Pinterest")}>
                       <img src={r.img} alt="" loading="lazy" referrerPolicy="no-referrer" />
                     </a>
                     <figcaption>
@@ -224,11 +225,11 @@ export function Studio({ query }: { query: string }) {
                   </figure>
                 ))}
               </div>
-              {look.refs?.length ? <small>The pins this look was drawn from, shown from Pinterest with credit to who pinned them. They guide the style only.</small> : null}
+              {look.refs?.length ? <small>{tr("The pins this look was drawn from, shown from Pinterest with credit to who pinned them. They guide the style only.")}</small> : null}
             </div>
 
             <label className="fld">
-              <span>What is it for?</span>
+              <span>{tr("What is it for?")}</span>
               <textarea rows={3} value={brief.subject} placeholder={look.example.subject} onChange={(e) => set({ subject: e.target.value })} />
             </label>
 
@@ -263,7 +264,7 @@ export function Studio({ query }: { query: string }) {
             </div>
 
             <div className="fld">
-              <span>Colours</span>
+              <span>{tr("Colours")}</span>
               <div className="colors">
                 <button className={`chip ${brief.colors.length === 0 ? 'is-on' : ''}`} onClick={() => set({ colors: [] })}>
                   <span className="mini">
@@ -280,7 +281,7 @@ export function Studio({ query }: { query: string }) {
                         <i key={c} style={{ background: c }} />
                       ))}
                     </span>
-                    Brand kit
+                    {tr("Brand kit")}
                   </button>
                 ) : null}
                 <span className="custom">
@@ -289,7 +290,7 @@ export function Studio({ query }: { query: string }) {
                       key={i}
                       type="color"
                       value={c.length === 7 ? c : '#000000'}
-                      title="Pick your own colour"
+                      title={tr("Pick your own colour")}
                       onChange={(e) => {
                         const base = brief.colors.length ? [...brief.colors] : look.palette.colors.slice(0, 4);
                         base[i] = e.target.value;
@@ -314,7 +315,7 @@ export function Studio({ query }: { query: string }) {
             </label>
 
             <div className="fld">
-              <span>Your references</span>
+              <span>{tr("Your references")}</span>
               <div className="refs">
                 {brief.refs.map((r) => (
                   <div key={r.id} className="ref">
@@ -327,21 +328,21 @@ export function Studio({ query }: { query: string }) {
                           </option>
                         ))}
                       </select>
-                      <input value={r.note} placeholder="Anything to know about it" onChange={(e) => set({ refs: brief.refs.map((x) => (x.id === r.id ? { ...x, note: e.target.value } : x)) })} />
+                      <input value={r.note} placeholder={tr("Anything to know about it")} onChange={(e) => set({ refs: brief.refs.map((x) => (x.id === r.id ? { ...x, note: e.target.value } : x)) })} />
                     </div>
-                    <button className="icon-btn" title="Remove" onClick={() => set({ refs: brief.refs.filter((x) => x.id !== r.id) })}>
+                    <button className="icon-btn" title={tr("Remove")} onClick={() => set({ refs: brief.refs.filter((x) => x.id !== r.id) })}>
                       <Icon name="close" />
                     </button>
                   </div>
                 ))}
                 <button className="btn btn-outline" onClick={addRefs}>
-                  <Icon name="plus" /> Add a photo, product or logo
+                  <Icon name="plus" /> {tr("Add a photo, product or logo")}
                 </button>
               </div>
             </div>
 
             <label className="fld">
-              <span>Anything else</span>
+              <span>{tr("Anything else")}</span>
               <textarea rows={2} value={brief.extra} placeholder="Must include a bicycle. No people. Make it feel like autumn." onChange={(e) => set({ extra: e.target.value })} />
             </label>
 
@@ -350,7 +351,7 @@ export function Studio({ query }: { query: string }) {
               <textarea rows={14} value={prompt} onChange={(e) => setPromptEdit(e.target.value)} />
               {promptEdit !== null ? (
                 <button className="btn btn-outline" onClick={() => setPromptEdit(null)}>
-                  Back to the written prompt
+                  {tr("Back to the written prompt")}
                 </button>
               ) : null}
             </details>
@@ -360,9 +361,9 @@ export function Studio({ query }: { query: string }) {
               {keyed ? (
                 <div className="row">
                   <button className="btn btn-primary big" disabled={!!busy} onClick={run}>
-                    Generate
+                    {tr("Generate")}
                   </button>
-                  <select value={n} onChange={(e) => setN(Number(e.target.value))} title="How many versions">
+                  <select value={n} onChange={(e) => setN(Number(e.target.value))} title={tr("How many versions")}>
                     {[1, 2, 3, 4].map((x) => (
                       <option key={x} value={x}>
                         {x} {x === 1 ? 'version' : 'versions'}
@@ -375,14 +376,14 @@ export function Studio({ query }: { query: string }) {
                   setChatgpt(true);
                   track('chatgpt_used');
                 }}>
-                Make it in ChatGPT <span className="free-tag">Free</span>
+                {tr("Make it in ChatGPT")} <span className="free-tag">Free</span>
               </button>
               {!keyed ? (
                 <button className="btn btn-outline big" disabled={!!busy} onClick={run}>
-                  Use your OpenAI key
+                  {tr("Use your OpenAI key")}
                 </button>
               ) : null}
-              <small>ChatGPT is free: send the prompt there and bring the picture back. With your own OpenAI key it is made right here and opens as layers.</small>
+              <small>{tr("ChatGPT is free: send the prompt there and bring the picture back. With your own OpenAI key it is made right here and opens as layers.")}</small>
             </div>
           </aside>
         ) : null}
@@ -407,16 +408,16 @@ export function Studio({ query }: { query: string }) {
       {results.length ? (
         <section className="results">
           <div className="results-head">
-            <h2>Made in this session</h2>
+            <h2>{tr("Made in this session")}</h2>
             <div className="layer-opts">
               <label>
-                <input type="checkbox" checked={choice.layers} onChange={(e) => setChoice({ ...choice, layers: e.target.checked })} /> Magic layers
+                <input type="checkbox" checked={choice.layers} onChange={(e) => setChoice({ ...choice, layers: e.target.checked })} /> {tr("Magic layers")}
               </label>
               <label className={choice.layers ? '' : 'is-off'}>
                 <input type="checkbox" disabled={!choice.layers} checked={choice.subject} onChange={(e) => setChoice({ ...choice, subject: e.target.checked })} /> Also cut out the subject (experimental)
               </label>
               <label className={choice.layers && keyed ? '' : 'is-off'}>
-                <input type="checkbox" disabled={!choice.layers || !keyed} checked={choice.repaint && keyed} onChange={(e) => setChoice({ ...choice, repaint: e.target.checked })} /> Repaint behind with GPT
+                <input type="checkbox" disabled={!choice.layers || !keyed} checked={choice.repaint && keyed} onChange={(e) => setChoice({ ...choice, repaint: e.target.checked })} /> {tr("Repaint behind with GPT")}
               </label>
             </div>
           </div>
@@ -426,7 +427,7 @@ export function Studio({ query }: { query: string }) {
                 <img src={r.url} alt="" />
                 <div className="row">
                   <button className="btn btn-primary" disabled={!!busy} onClick={() => open(r, choice)}>
-                    Open as a design
+                    {tr("Open as a design")}
                   </button>
                   <a className="btn btn-outline" href={r.url} download={`${r.brief.headline || 'tavla'}.jpg`}>
                     <Icon name="download" />
@@ -526,15 +527,15 @@ function ChatGPTDialog({ look, brief, prompt, onClose, onResult }: { look: Look;
     <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="dialog chatgpt">
         <div className="brief-head">
-          <h2>Make it in ChatGPT</h2>
+          <h2>{tr("Make it in ChatGPT")}</h2>
           <button className="icon-btn" onClick={onClose}>
             <Icon name="close" />
           </button>
         </div>
         <ol className="steps">
           <li className={step >= 0 ? 'is-on' : ''}>
-            <b>Open ChatGPT with the prompt.</b>
-            <p>A new chat opens with the prompt already in the box. Press Enter to make the picture.</p>
+            <b>{tr("Open ChatGPT with the prompt.")}</b>
+            <p>{tr("A new chat opens with the prompt already in the box. Press Enter to make the picture.")}</p>
             <button
               className="btn btn-primary"
               onClick={async () => {
@@ -548,11 +549,11 @@ function ChatGPTDialog({ look, brief, prompt, onClose, onResult }: { look: Look;
                 setStep(1);
               }}
             >
-              Open ChatGPT
+              {tr("Open ChatGPT")}
             </button>
           </li>
           <li className={step >= 1 ? 'is-on' : ''}>
-            <b>Send it, then bring the picture back.</b>
+            <b>{tr("Send it, then bring the picture back.")}</b>
             <p>In ChatGPT, right click the finished picture and choose Copy image, then press ⌘V (Ctrl V) here. OpenTempl opens it with Magic layers.</p>
             <div
               className={`dropzone ${drop ? 'is-over' : ''}`}
@@ -569,18 +570,18 @@ function ChatGPTDialog({ look, brief, prompt, onClose, onResult }: { look: Look;
               }}
             >
               <button className="btn btn-primary" onClick={pasteNow}>
-                Paste picture
+                {tr("Paste picture")}
               </button>
               <label className="btn btn-outline">
                 <input type="file" accept="image/*" hidden onChange={(e) => e.target.files && take(e.target.files)} />
-                Choose a file
+                {tr("Choose a file")}
               </label>
               <span>or drop a downloaded picture here</span>
             </div>
           </li>
         </ol>
         <details className="prompt">
-          <summary>See or copy the prompt</summary>
+          <summary>{tr("See or copy the prompt")}</summary>
           <textarea rows={10} readOnly value={prompt} />
           <button
             className="btn btn-outline"
@@ -589,7 +590,7 @@ function ChatGPTDialog({ look, brief, prompt, onClose, onResult }: { look: Look;
               flash('Prompt copied');
             }}
           >
-            Copy prompt
+            {tr("Copy prompt")}
           </button>
         </details>
         {note ? <div className="studio-toast">{note}</div> : null}

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -76,13 +77,13 @@ export default function FontPanel() {
       ) : null}
       {!q ? (
         <>
-          <Section title="Brand fonts">
+          <Section title={tr("Brand fonts")}>
             {brandFonts.map((f) => (
               <FontRow key={'b' + f} family={f} on={f === current} onPick={choose} />
             ))}
           </Section>
           {recents.length ? (
-            <Section title="Recently used">
+            <Section title={tr("Recently used")}>
               {recents.map((f) => (
                 <FontRow key={'r' + f} family={f} on={f === current} onPick={choose} />
               ))}
@@ -96,7 +97,7 @@ export default function FontPanel() {
         ))}
         {list.length > limit ? (
           <button className="btn btn-outline btn-block" onClick={() => setLimit((l) => l + 120)}>
-            Show more
+            {tr("Show more")}
           </button>
         ) : null}
       </Section>

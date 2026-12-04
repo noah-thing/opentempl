@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { DesignSnapshot, Element, Id } from '../doc/types';
 import { aabb } from '../lib/geom';
 import { luminance } from './restyle';
@@ -56,12 +57,12 @@ export function checkDesign(snap: DesignSnapshot, assetSize: (id: Id) => { width
       if (!el || el.hidden) continue;
       const b = aabb(el);
       if (b.x > W || b.y > H || b.x + b.w < 0 || b.y + b.h < 0) {
-        out.push({ kind: 'offpage', pageId, id, severity: 'look', text: `${label(el)} sits off the page, so it never shows`, fix: { label: 'Delete it', remove: true } });
+        out.push({ kind: 'offpage', pageId, id, severity: 'look', text: `${label(el)} sits off the page, so it never shows`, fix: { label: tr("Delete it"), remove: true } });
         continue;
       }
       if (el.type === 'text') {
         if (!el.text.trim()) {
-          out.push({ kind: 'empty', pageId, id, severity: 'look', text: 'An empty text box', fix: { label: 'Delete it', remove: true } });
+          out.push({ kind: 'empty', pageId, id, severity: 'look', text: 'An empty text box', fix: { label: tr("Delete it"), remove: true } });
           continue;
         }
         if (el.fontSize < minSize) out.push({ kind: 'tiny', pageId, id, severity: 'fix', text: `"${short(el.text)}" is ${Math.round(el.fontSize)} px, small to read at this size`, fix: { label: `Make it ${Math.ceil(minSize)} px`, patch: { fontSize: Math.ceil(minSize) } } });

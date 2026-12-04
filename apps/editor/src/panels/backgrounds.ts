@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Editor } from '../editor/Editor';
 import { assetFromUrl } from '../io/upload';
 
@@ -21,6 +22,6 @@ export async function placeBackgroundPhoto(editor: Editor, pageId: string, url: 
     editor.doc.addAsset(asset);
     editor.doc.updatePage(pageId, { background: { type: 'image', assetId: asset.id, fit: 'cover', opacity: 1 } });
   } catch {
-    editor.toast('That background is not available yet');
+    editor.toast(tr("That background is not available yet"));
   }
 }

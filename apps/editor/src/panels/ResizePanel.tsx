@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor, coverCrop } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
@@ -83,7 +84,7 @@ export default function ResizePanel() {
   const groups = [...new Set(FORMATS.map((f) => f.group))];
 
   const run = async (copy: boolean) => {
-    if (w < 16 || h < 16 || w > 12000 || h > 12000) return editor.toast('Pick a size between 16 and 12,000 px');
+    if (w < 16 || h < 16 || w > 12000 || h > 12000) return editor.toast(tr("Pick a size between 16 and 12,000 px"));
     const snap = resizeSnapshot(editor.doc.toSnapshot(), w, h, (id) => editor.doc.getAsset(id));
     if (copy) {
       const assets: Asset[] = [];
@@ -118,10 +119,10 @@ export default function ResizePanel() {
       </div>
       <div className="grid-2" style={{ marginTop: 10 }}>
         <button className="btn btn-outline" onClick={() => run(false)}>
-          Resize this design
+          {tr("Resize this design")}
         </button>
         <button className="btn btn-primary" onClick={() => run(true)}>
-          Copy and resize
+          {tr("Copy and resize")}
         </button>
       </div>
       {groups.map((g) => (

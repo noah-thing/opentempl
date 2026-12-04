@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Editor } from '../editor/Editor';
 import type { ImageElement } from '../doc/types';
 import { prepareImage } from '../io/upload';
@@ -65,5 +66,5 @@ export async function removeBackground(editor: Editor, el: ImageElement, onStatu
   editor.doc.addAsset(asset);
   addUpload(asset).catch(() => {});
   editor.update(el.id, { assetId: asset.id } as Partial<ImageElement>);
-  editor.toast('Background removed. Undo brings it back.');
+  editor.toast(tr("Background removed. Undo brings it back."));
 }

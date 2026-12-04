@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { Menu, Popover, type MenuItem } from '../ui/Popover';
@@ -20,11 +21,11 @@ export function ContextMenu() {
   const items: MenuItem[] = sel.length
     ? [
         { label: 'Copy', kbd: '⌘C', onClick: () => editor.copy() },
-        { label: 'Paste', kbd: '⌘V', onClick: () => editor.paste() },
-        { label: 'Duplicate', kbd: '⌘D', onClick: () => editor.duplicateSelected() },
-        { label: 'Copy style', kbd: '⌥⌘C', onClick: () => editor.copyStyle() },
-        { label: 'Paste style', kbd: '⌥⌘V', onClick: () => editor.pasteStyle() },
-        { label: 'Delete', icon: 'trash', kbd: '⌫', danger: true, onClick: () => editor.deleteSelected() },
+        { label: tr("Paste"), kbd: '⌘V', onClick: () => editor.paste() },
+        { label: tr("Duplicate"), kbd: '⌘D', onClick: () => editor.duplicateSelected() },
+        { label: tr("Copy style"), kbd: '⌥⌘C', onClick: () => editor.copyStyle() },
+        { label: tr("Paste style"), kbd: '⌥⌘V', onClick: () => editor.pasteStyle() },
+        { label: tr("Delete"), icon: 'trash', kbd: '⌫', danger: true, onClick: () => editor.deleteSelected() },
         { separator: true },
         {
           label: 'Layer',
@@ -38,8 +39,8 @@ export function ContextMenu() {
         { separator: true },
         sel.length > 1
           ? editor.isGrouped()
-            ? { label: 'Ungroup', kbd: '⇧⌘G', onClick: () => editor.ungroup() }
-            : { label: 'Group', kbd: '⌘G', onClick: () => editor.group() }
+            ? { label: tr("Ungroup"), kbd: '⇧⌘G', onClick: () => editor.ungroup() }
+            : { label: tr("Group"), kbd: '⌘G', onClick: () => editor.group() }
           : { label: sel[0].locked ? 'Unlock' : 'Lock', kbd: '⇧⌘L', onClick: () => editor.toggleLock() },
         ...(editor.canCombine()
           ? [
@@ -57,17 +58,17 @@ export function ContextMenu() {
         {
           label: 'Align',
           row: [
-            { icon: 'align-left-obj', title: 'Align left', onClick: () => editor.align('left') },
-            { icon: 'align-hcenter-obj', title: 'Align centre', onClick: () => editor.align('hcenter') },
-            { icon: 'align-top-obj', title: 'Align top', onClick: () => editor.align('top') },
-            { icon: 'align-vcenter-obj', title: 'Align middle', onClick: () => editor.align('vcenter') },
+            { icon: 'align-left-obj', title: tr("Align left"), onClick: () => editor.align('left') },
+            { icon: 'align-hcenter-obj', title: tr("Align centre"), onClick: () => editor.align('hcenter') },
+            { icon: 'align-top-obj', title: tr("Align top"), onClick: () => editor.align('top') },
+            { icon: 'align-vcenter-obj', title: tr("Align middle"), onClick: () => editor.align('vcenter') },
           ],
         },
         ...(one?.type === 'image' && (one as ImageElement).assetId
           ? [
               { separator: true },
               {
-                label: 'Set image as background',
+                label: tr("Set image as background"),
                 onClick: () => {
                   const img = one as ImageElement;
                   editor.doc.transact(() => {
@@ -76,20 +77,20 @@ export function ContextMenu() {
                   });
                 },
               },
-              { label: 'Crop', onClick: () => editor.ui.set({ cropId: one.id }) },
+              { label: tr("Crop"), onClick: () => editor.ui.set({ cropId: one.id }) },
             ]
           : []),
-        { label: 'Add link', onClick: () => promptLink(editor) },
-        ...(editor.s.pageOrder.length > 1 ? [{ label: 'Add to every page', onClick: () => editor.addToAllPages() }] : []),
+        { label: tr("Add link"), onClick: () => promptLink(editor) },
+        ...(editor.s.pageOrder.length > 1 ? [{ label: tr("Add to every page"), onClick: () => editor.addToAllPages() }] : []),
       ]
     : [
-        { label: 'Paste', kbd: '⌘V', onClick: () => editor.paste() },
-        { label: 'Select all', kbd: '⌘A', onClick: () => editor.selectAll() },
+        { label: tr("Paste"), kbd: '⌘V', onClick: () => editor.paste() },
+        { label: tr("Select all"), kbd: '⌘A', onClick: () => editor.selectAll() },
         { separator: true },
-        { label: 'Page background', onClick: () => editor.openPanel('background') },
-        { label: 'Add page', onClick: () => editor.addPage(at.pageId) },
-        { label: 'Duplicate page', onClick: () => editor.duplicatePage(at.pageId) },
-        { label: 'Delete page', icon: 'trash', danger: true, disabled: editor.s.pageOrder.length < 2, hint: 'A design needs at least one page', onClick: () => editor.deletePage(at.pageId) },
+        { label: tr("Page background"), onClick: () => editor.openPanel('background') },
+        { label: tr("Add page"), onClick: () => editor.addPage(at.pageId) },
+        { label: tr("Duplicate page"), onClick: () => editor.duplicatePage(at.pageId) },
+        { label: tr("Delete page"), icon: 'trash', danger: true, disabled: editor.s.pageOrder.length < 2, hint: tr("A design needs at least one page"), onClick: () => editor.deletePage(at.pageId) },
       ];
 
   return (

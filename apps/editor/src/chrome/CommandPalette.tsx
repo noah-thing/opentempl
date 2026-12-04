@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useEditor, type Editor } from '../editor/Editor';
 import { Icon } from '../ui/icons';
@@ -17,69 +18,69 @@ interface Command {
 
 function commands(): Command[] {
   const list: Command[] = [
-    { label: 'Add a heading', group: 'Add', run: QUICK.heading },
-    { label: 'Add a subheading', group: 'Add', run: QUICK.subheading },
-    { label: 'Add body text', group: 'Add', run: QUICK.body },
-    { label: 'Add a line', group: 'Add', run: QUICK.line },
-    { label: 'Add a bar chart', group: 'Add', run: (ed) => ed.add([makeChart('column')]) },
-    { label: 'Add a line chart', group: 'Add', run: (ed) => ed.add([makeChart('line')]) },
-    { label: 'Add a pie chart', group: 'Add', run: (ed) => ed.add([makeChart('donut')]) },
-    { label: 'Add a table', group: 'Add', run: (ed) => ed.add([makeTable()]) },
-    { label: 'Add a QR code', group: 'Add', run: (ed) => ed.add([makeQr('https://opentempl.org')]) },
+    { label: tr("Add a heading"), group: 'Add', run: QUICK.heading },
+    { label: tr("Add a subheading"), group: 'Add', run: QUICK.subheading },
+    { label: tr("Add body text"), group: 'Add', run: QUICK.body },
+    { label: tr("Add a line"), group: 'Add', run: QUICK.line },
+    { label: tr("Add a bar chart"), group: 'Add', run: (ed) => ed.add([makeChart('column')]) },
+    { label: tr("Add a line chart"), group: 'Add', run: (ed) => ed.add([makeChart('line')]) },
+    { label: tr("Add a pie chart"), group: 'Add', run: (ed) => ed.add([makeChart('donut')]) },
+    { label: tr("Add a table"), group: 'Add', run: (ed) => ed.add([makeTable()]) },
+    { label: tr("Add a QR code"), group: 'Add', run: (ed) => ed.add([makeQr('https://opentempl.org')]) },
     ...SHAPE_KINDS.map((s) => ({
       label: `Add ${s.label.toLowerCase()}`,
       group: 'Shapes',
      
       run: (ed: Editor) => ed.add([makeShape(s.kind, { fill: { type: 'solid', color: COBALT } })]),
     })),
-    { label: 'Undo', group: 'Edit', kbd: '⌘Z', run: (ed) => ed.undo() },
-    { label: 'Redo', group: 'Edit', kbd: '⌘⇧Z', run: (ed) => ed.redo() },
-    { label: 'Duplicate selection', group: 'Edit', kbd: '⌘D', run: (ed) => ed.duplicateSelected() },
-    { label: 'Delete selection', group: 'Edit', kbd: '⌫', run: (ed) => ed.deleteSelected() },
-    { label: 'Copy style', group: 'Edit', kbd: '⌥⌘C', run: (ed) => ed.copyStyle() },
-    { label: 'Paste style', group: 'Edit', kbd: '⌥⌘V', run: (ed) => ed.pasteStyle() },
-    { label: 'Find and replace', group: 'Edit', kbd: '⌘F', run: (ed) => ed.ui.set({ findOpen: true }) },
-    { label: 'Add selection to every page', group: 'Pages', run: (ed) => ed.addToAllPages() },
-    { label: 'Toggle dark theme', group: 'View', run: () => toggleTheme() },
-    { label: 'Group selection', group: 'Arrange', kbd: '⌘G', run: (ed) => ed.group() },
-    { label: 'Ungroup', group: 'Arrange', kbd: '⌘⇧G', run: (ed) => ed.ungroup() },
-    { label: 'Combine shapes: union', group: 'Arrange', run: (ed) => ed.combine('union') },
-    { label: 'Combine shapes: subtract', group: 'Arrange', run: (ed) => ed.combine('subtract') },
-    { label: 'Combine shapes: intersect', group: 'Arrange', run: (ed) => ed.combine('intersect') },
-    { label: 'Combine shapes: exclude', group: 'Arrange', run: (ed) => ed.combine('exclude') },
-    { label: 'Styles: palettes and font pairs', group: 'Pages', run: (ed) => ed.openPanel('styles') },
-    { label: 'Check the design for problems', group: 'File', run: (ed) => ed.openPanel('check') },
-    { label: 'Pen tool', group: 'Add', kbd: 'P', run: (ed) => ed.ui.set({ tool: 'pen', selection: [] }) },
-    { label: 'Tidy up into a grid', group: 'Arrange', run: (ed) => ed.tidy() },
-    { label: 'Align left', group: 'Arrange', run: (ed) => ed.align('left') },
-    { label: 'Align centre', group: 'Arrange', run: (ed) => ed.align('hcenter') },
-    { label: 'Align right', group: 'Arrange', run: (ed) => ed.align('right') },
-    { label: 'Align top', group: 'Arrange', run: (ed) => ed.align('top') },
-    { label: 'Align middle', group: 'Arrange', run: (ed) => ed.align('vcenter') },
-    { label: 'Align bottom', group: 'Arrange', run: (ed) => ed.align('bottom') },
-    { label: 'Distribute horizontally', group: 'Arrange', run: (ed) => ed.distribute('x') },
-    { label: 'Distribute vertically', group: 'Arrange', run: (ed) => ed.distribute('y') },
-    { label: 'Bring to front', group: 'Arrange', run: (ed) => ed.reorder('front') },
-    { label: 'Send to back', group: 'Arrange', run: (ed) => ed.reorder('back') },
-    { label: 'Flip horizontal', group: 'Arrange', run: (ed) => ed.flip('x') },
-    { label: 'Flip vertical', group: 'Arrange', run: (ed) => ed.flip('y') },
-    { label: 'Lock or unlock', group: 'Arrange', run: (ed) => ed.toggleLock() },
-    { label: 'Add page', group: 'Pages', run: (ed) => ed.addPage() },
-    { label: 'Duplicate page', group: 'Pages', run: (ed) => ed.duplicatePage() },
-    { label: 'Delete page', group: 'Pages', run: (ed) => ed.deletePage() },
-    { label: 'Page background', group: 'Pages', run: (ed) => ed.openPanel('background') },
-    { label: 'Export', group: 'File', kbd: '⌘E', run: (ed) => ed.ui.set({ exportOpen: true }) },
-    { label: 'Present', group: 'File', kbd: '⌘⌥P', run: (ed) => ed.ui.set({ presenting: true }) },
-    { label: 'Share live', group: 'File', run: (ed) => ed.ui.set({ shareOpen: true }) },
-    { label: 'Resize design', group: 'File', run: (ed) => ed.openPanel('resize') },
-    { label: 'Bulk create', group: 'File', run: (ed) => ed.openPanel('bulk') },
-    { label: 'Version history', group: 'File', run: (ed) => ed.openPanel('history') },
-    { label: 'All designs', group: 'File', run: () => navigate('/') },
-    { label: 'Toggle rulers', group: 'View', kbd: '⌘⇧R', run: (ed) => ed.ui.set({ showRulers: !ed.state.showRulers }) },
-    { label: 'Toggle layout grid', group: 'View', kbd: "⌘'", run: (ed) => ed.ui.set({ showGrid: !ed.state.showGrid }) },
-    { label: 'Toggle snapping', group: 'View', run: (ed) => ed.ui.set({ snap: !ed.state.snap }) },
-    { label: 'Fit page to screen', group: 'View', kbd: '⌘0', run: () => window.dispatchEvent(new Event('tavla:fit')) },
-    { label: 'Keyboard shortcuts', group: 'View', kbd: '?', run: (ed) => ed.ui.set({ shortcutsOpen: true }) },
+    { label: tr("Undo"), group: 'Edit', kbd: '⌘Z', run: (ed) => ed.undo() },
+    { label: tr("Redo"), group: 'Edit', kbd: '⌘⇧Z', run: (ed) => ed.redo() },
+    { label: tr("Duplicate selection"), group: 'Edit', kbd: '⌘D', run: (ed) => ed.duplicateSelected() },
+    { label: tr("Delete selection"), group: 'Edit', kbd: '⌫', run: (ed) => ed.deleteSelected() },
+    { label: tr("Copy style"), group: 'Edit', kbd: '⌥⌘C', run: (ed) => ed.copyStyle() },
+    { label: tr("Paste style"), group: 'Edit', kbd: '⌥⌘V', run: (ed) => ed.pasteStyle() },
+    { label: tr("Find and replace"), group: 'Edit', kbd: '⌘F', run: (ed) => ed.ui.set({ findOpen: true }) },
+    { label: tr("Add selection to every page"), group: 'Pages', run: (ed) => ed.addToAllPages() },
+    { label: tr("Toggle dark theme"), group: 'View', run: () => toggleTheme() },
+    { label: tr("Group selection"), group: 'Arrange', kbd: '⌘G', run: (ed) => ed.group() },
+    { label: tr("Ungroup"), group: 'Arrange', kbd: '⌘⇧G', run: (ed) => ed.ungroup() },
+    { label: tr("Combine shapes: union"), group: 'Arrange', run: (ed) => ed.combine('union') },
+    { label: tr("Combine shapes: subtract"), group: 'Arrange', run: (ed) => ed.combine('subtract') },
+    { label: tr("Combine shapes: intersect"), group: 'Arrange', run: (ed) => ed.combine('intersect') },
+    { label: tr("Combine shapes: exclude"), group: 'Arrange', run: (ed) => ed.combine('exclude') },
+    { label: tr("Styles: palettes and font pairs"), group: 'Pages', run: (ed) => ed.openPanel('styles') },
+    { label: tr("Check the design for problems"), group: 'File', run: (ed) => ed.openPanel('check') },
+    { label: tr("Pen tool"), group: 'Add', kbd: 'P', run: (ed) => ed.ui.set({ tool: 'pen', selection: [] }) },
+    { label: tr("Tidy up into a grid"), group: 'Arrange', run: (ed) => ed.tidy() },
+    { label: tr("Align left"), group: 'Arrange', run: (ed) => ed.align('left') },
+    { label: tr("Align centre"), group: 'Arrange', run: (ed) => ed.align('hcenter') },
+    { label: tr("Align right"), group: 'Arrange', run: (ed) => ed.align('right') },
+    { label: tr("Align top"), group: 'Arrange', run: (ed) => ed.align('top') },
+    { label: tr("Align middle"), group: 'Arrange', run: (ed) => ed.align('vcenter') },
+    { label: tr("Align bottom"), group: 'Arrange', run: (ed) => ed.align('bottom') },
+    { label: tr("Distribute horizontally"), group: 'Arrange', run: (ed) => ed.distribute('x') },
+    { label: tr("Distribute vertically"), group: 'Arrange', run: (ed) => ed.distribute('y') },
+    { label: tr("Bring to front"), group: 'Arrange', run: (ed) => ed.reorder('front') },
+    { label: tr("Send to back"), group: 'Arrange', run: (ed) => ed.reorder('back') },
+    { label: tr("Flip horizontal"), group: 'Arrange', run: (ed) => ed.flip('x') },
+    { label: tr("Flip vertical"), group: 'Arrange', run: (ed) => ed.flip('y') },
+    { label: tr("Lock or unlock"), group: 'Arrange', run: (ed) => ed.toggleLock() },
+    { label: tr("Add page"), group: 'Pages', run: (ed) => ed.addPage() },
+    { label: tr("Duplicate page"), group: 'Pages', run: (ed) => ed.duplicatePage() },
+    { label: tr("Delete page"), group: 'Pages', run: (ed) => ed.deletePage() },
+    { label: tr("Page background"), group: 'Pages', run: (ed) => ed.openPanel('background') },
+    { label: tr("Export"), group: 'File', kbd: '⌘E', run: (ed) => ed.ui.set({ exportOpen: true }) },
+    { label: tr("Present"), group: 'File', kbd: '⌘⌥P', run: (ed) => ed.ui.set({ presenting: true }) },
+    { label: tr("Share live"), group: 'File', run: (ed) => ed.ui.set({ shareOpen: true }) },
+    { label: tr("Resize design"), group: 'File', run: (ed) => ed.openPanel('resize') },
+    { label: tr("Bulk create"), group: 'File', run: (ed) => ed.openPanel('bulk') },
+    { label: tr("Version history"), group: 'File', run: (ed) => ed.openPanel('history') },
+    { label: tr("All designs"), group: 'File', run: () => navigate('/') },
+    { label: tr("Toggle rulers"), group: 'View', kbd: '⌘⇧R', run: (ed) => ed.ui.set({ showRulers: !ed.state.showRulers }) },
+    { label: tr("Toggle layout grid"), group: 'View', kbd: "⌘'", run: (ed) => ed.ui.set({ showGrid: !ed.state.showGrid }) },
+    { label: tr("Toggle snapping"), group: 'View', run: (ed) => ed.ui.set({ snap: !ed.state.snap }) },
+    { label: tr("Fit page to screen"), group: 'View', kbd: '⌘0', run: () => window.dispatchEvent(new Event('tavla:fit')) },
+    { label: tr("Keyboard shortcuts"), group: 'View', kbd: '?', run: (ed) => ed.ui.set({ shortcutsOpen: true }) },
   ];
   const panels: [string, Parameters<Editor['openPanel']>[0]][] = [
     ['Templates', 'templates'],
@@ -132,13 +133,13 @@ export function CommandPalette() {
   };
   return (
     <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="cmdk" role="dialog" aria-label="Command palette">
+      <div className="cmdk" role="dialog" aria-label={tr("Command palette")}>
         <div className="cmdk-input">
           <Icon name="search" />
           <input
             ref={inputRef}
             value={q}
-            placeholder="Type a command, a shape, a tool"
+            placeholder={tr("Type a command, a shape, a tool")}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               e.stopPropagation();
@@ -163,7 +164,7 @@ export function CommandPalette() {
               {c.kbd ? <kbd>{c.kbd}</kbd> : null}
             </button>
           ))}
-          {!list.length ? <div className="hint" style={{ padding: 16 }}>Nothing matches. Try “chart”, “align” or “background”.</div> : null}
+          {!list.length ? <div className="hint" style={{ padding: 16 }}>{tr("Nothing matches. Try “chart”, “align” or “background”.")}</div> : null}
         </div>
       </div>
     </div>

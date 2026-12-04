@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useSyncExternalStore } from 'react';
 import { db } from '../io/db';
 import type { Asset } from '../doc/types';
@@ -17,7 +18,7 @@ export interface BrandKit {
 
 export const DEFAULT_KIT: BrandKit = {
   id: 'default',
-  name: 'My brand',
+  name: tr("My brand"),
   colors: ['#0B0B0D', COBALT, '#FF4B39', '#FFE600', '#EDEDF0'],
   fonts: { heading: UI_FONT, subheading: UI_FONT, body: UI_FONT },
   logos: [],

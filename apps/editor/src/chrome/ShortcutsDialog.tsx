@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { Icon } from '../ui/icons';
 import { useEscape } from '../ui/useEscape';
@@ -10,10 +11,10 @@ export function ShortcutsDialog() {
   const groups = [...new Set(SHORTCUTS.map((s) => s.group))];
   return (
     <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="dialog" role="dialog" aria-label="Keyboard shortcuts" style={{ width: 'min(760px, 100%)' }}>
+      <div className="dialog" role="dialog" aria-label={tr("Keyboard shortcuts")} style={{ width: 'min(760px, 100%)' }}>
         <div className="dialog-head">
-          <h2>Keyboard shortcuts</h2>
-          <button className="icon-btn" onClick={close} title="Close">
+          <h2>{tr("Keyboard shortcuts")}</h2>
+          <button className="icon-btn" onClick={close} title={tr("Close")}>
             <Icon name="close" />
           </button>
         </div>

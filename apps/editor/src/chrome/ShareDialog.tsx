@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { Icon } from '../ui/icons';
@@ -50,22 +51,22 @@ export function ShareDialog() {
   };
   return (
     <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="dialog" role="dialog" aria-label="Share">
+      <div className="dialog" role="dialog" aria-label={tr("Share")}>
         <div className="dialog-head">
-          <h2>Share</h2>
-          <button className="icon-btn" onClick={close} title="Close">
+          <h2>{tr("Share")}</h2>
+          <button className="icon-btn" onClick={close} title={tr("Close")}>
             <Icon name="close" />
           </button>
         </div>
         <div className="dialog-body stack" style={{ gap: 18 }}>
           <div>
             <div className="label" style={{ marginBottom: 6 }}>
-              Your name
+              {tr("Your name")}
             </div>
             <div className="field">
               <input
                 value={name}
-                placeholder="Your name"
+                placeholder={tr("Your name")}
                 maxLength={32}
                 onChange={(e) => {
                   setName(e.target.value);
@@ -77,7 +78,7 @@ export function ShareDialog() {
             {name ? null : <p className="hint" style={{ margin: '6px 0 0' }}>Others see you as {localName()} until you add one.</p>}
           </div>
           <div className="share-card">
-            <div className="share-card-title">Share a link</div>
+            <div className="share-card-title">{tr("Share a link")}</div>
             <p className="hint share-card-text">
               Anyone with this link can edit. Changes sync through an encrypted relay, so they arrive even when you're offline. The relay can't read your design.
             </p>
@@ -96,22 +97,22 @@ export function ShareDialog() {
                 <button className="btn btn-outline" style={{ alignSelf: 'flex-start' }} onClick={stop} disabled={stopping}>
                   {stopping ? 'Stopping' : 'Stop sharing'}
                 </button>
-                <p className="hint" style={{ margin: 0 }}>Stopping deletes the encrypted copy on the relay. Everyone keeps the version already on their device.</p>
+                <p className="hint" style={{ margin: 0 }}>{tr("Stopping deletes the encrypted copy on the relay. Everyone keeps the version already on their device.")}</p>
               </div>
             ) : (
               <button className="btn btn-outline" onClick={start}>
-                <Icon name="link" /> Copy link
+                <Icon name="link" /> {tr("Copy link")}
               </button>
             )}
           </div>
           <div className="share-card">
-            <div className="share-card-title">Send a copy</div>
-            <p className="hint share-card-text">An .opentempl file holds every page, photo and font choice. The other person opens it from the File menu.</p>
+            <div className="share-card-title">{tr("Send a copy")}</div>
+            <p className="hint share-card-text">{tr("An .opentempl file holds every page, photo and font choice. The other person opens it from the File menu.")}</p>
             <button
               className="btn btn-outline"
               onClick={async () => (await import('../export/exporters')).exportDesign(editor.doc, { format: 'tavla', pageIds: [], scale: 1, transparent: false, quality: 0.9, pdfQuality: 'standard' })}
             >
-              <Icon name="download" /> Download .opentempl file
+              <Icon name="download" /> {tr("Download .opentempl file")}
             </button>
           </div>
         </div>

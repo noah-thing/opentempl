@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Editor, EditorContext } from './Editor';
 import { openDesign, type OpenDesign } from '../io/designs';
@@ -80,7 +81,7 @@ export function EditorScreen({ id }: { id: string }) {
       if (collab && fresh) {
         await Promise.race([collab.relayReady, new Promise((r) => setTimeout(r, 6000))]);
         if (cancelled) return;
-        if (collab.relay?.status === 'gone') editor.toast('The owner stopped sharing this design.');
+        if (collab.relay?.status === 'gone') editor.toast(tr("The owner stopped sharing this design."));
         const arrived = Object.values(opened.doc.snapshot.elements).flatMap((el) => ('fontFamily' in el ? [el.fontFamily] : []));
         preloadFonts(arrived).then(() => editor.refitAllText());
       }
@@ -102,15 +103,15 @@ export function EditorScreen({ id }: { id: string }) {
     return (
       <div style={{ height: '100%', display: 'grid', placeItems: 'center', background: 'var(--paper)' }}>
         <div style={{ display: 'grid', justifyItems: 'center', gap: 14, textAlign: 'center' }}>
-          <h2 style={{ margin: 0, fontSize: 28, fontWeight: 500, letterSpacing: '-0.03em' }}>This design is on another device</h2>
-          <p className="muted" style={{ margin: '0 0 6px', maxWidth: 380 }}>Designs stay in the browser that made them. Ask for an .opentempl file or a live link.</p>
+          <h2 style={{ margin: 0, fontSize: 28, fontWeight: 500, letterSpacing: '-0.03em' }}>{tr("This design is on another device")}</h2>
+          <p className="muted" style={{ margin: '0 0 6px', maxWidth: 380 }}>{tr("Designs stay in the browser that made them. Ask for an .opentempl file or a live link.")}</p>
           <button className="btn btn-ink" onClick={() => navigate('/')}>
-            Back to your designs
+            {tr("Back to your designs")}
           </button>
         </div>
       </div>
     );
-  if (!state) return <Loading label="Opening your design" />;
+  if (!state) return <Loading label={tr("Opening your design")} />;
   return (
     <EditorContext.Provider value={state.editor}>
       <EditorLayout />

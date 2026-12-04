@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Icon } from '../ui/icons';
 import { getSettings, MODELS, saveSettings, type AiSettings } from './openai';
@@ -26,7 +27,7 @@ export function KeyDialog({ onClose }: { onClose: () => void }) {
     <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="dialog">
         <div className="dialog-head">
-          <h2>Connect OpenAI</h2>
+          <h2>{tr("Connect OpenAI")}</h2>
           <button className="icon-btn" onClick={onClose}>
             <Icon name="close" />
           </button>
@@ -40,7 +41,7 @@ export function KeyDialog({ onClose }: { onClose: () => void }) {
             . It is saved on this computer only and sent to nobody but OpenAI.
           </p>
           <label className="fld">
-            <span>API key</span>
+            <span>{tr("API key")}</span>
             <input type="password" autoComplete="off" value={s.key} placeholder="sk-..." onChange={(e) => setS({ ...s, key: e.target.value })} />
           </label>
           <label className="fld">
@@ -54,7 +55,7 @@ export function KeyDialog({ onClose }: { onClose: () => void }) {
             </select>
           </label>
           <div className="fld">
-            <span>Quality</span>
+            <span>{tr("Quality")}</span>
             <div className="seg">
               {(['low', 'medium', 'high'] as const).map((q) => (
                 <button key={q} className={s.quality === q ? 'is-on' : ''} onClick={() => setS({ ...s, quality: q })}>
@@ -62,12 +63,12 @@ export function KeyDialog({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
             </div>
-            <small>Draft is quick and costs about a tenth of Best. Use it to find the idea, then make the final in Best.</small>
+            <small>{tr("Draft is quick and costs about a tenth of Best. Use it to find the idea, then make the final in Best.")}</small>
           </div>
           {check ? <p className="muted">{check}</p> : null}
           <div className="row">
             <button className="btn btn-outline" disabled={!s.key.trim()} onClick={test}>
-              Test the key
+              {tr("Test the key")}
             </button>
             {getSettings().key ? (
               <button
@@ -77,7 +78,7 @@ export function KeyDialog({ onClose }: { onClose: () => void }) {
                   onClose();
                 }}
               >
-                Forget the key
+                {tr("Forget the key")}
               </button>
             ) : null}
             <button

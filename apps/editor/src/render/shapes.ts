@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { PenNode, ShapeElement, ShapeKind } from '../doc/types';
 
 // Every shape is a path inside a w x h box, so it stretches like Canva's shapes
@@ -314,8 +315,8 @@ export const SHAPE_KINDS: { kind: ShapeKind; label: string }[] = [
   { kind: 'rect', label: 'Square' },
   { kind: 'pill', label: 'Pill' },
   { kind: 'squircle', label: 'Squircle' },
-  { kind: 'ellipse', label: 'Circle' },
-  { kind: 'halfcircle', label: 'Half circle' },
+  { kind: 'ellipse', label: tr("Circle") },
+  { kind: 'halfcircle', label: tr("Half circle") },
   { kind: 'arch', label: 'Arch' },
   { kind: 'triangle', label: 'Triangle' },
   { kind: 'diamond', label: 'Diamond' },
@@ -326,10 +327,10 @@ export const SHAPE_KINDS: { kind: ShapeKind; label: string }[] = [
   { kind: 'star4', label: 'Sparkle' },
   { kind: 'burst', label: 'Burst' },
   { kind: 'heart', label: 'Heart' },
-  { kind: 'arrow', label: 'Arrow' },
+  { kind: 'arrow', label: tr("Arrow") },
   { kind: 'chevron', label: 'Chevron' },
   { kind: 'cross', label: 'Plus' },
-  { kind: 'speech', label: 'Speech bubble' },
+  { kind: 'speech', label: tr("Speech bubble") },
   { kind: 'ticket', label: 'Ticket' },
   { kind: 'flower', label: 'Flower' },
   { kind: 'cloud', label: 'Cloud' },

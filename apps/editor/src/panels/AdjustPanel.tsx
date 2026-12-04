@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -26,7 +27,7 @@ export default function AdjustPanel() {
   const sel = useUI((s) => s.selection);
   const el = useDoc((s) => s.elements[sel[0]]) as ImageElement | undefined;
   const [busy, setBusy] = useState<string | null>(null);
-  if (!el || el.type !== 'image') return <div className="hint">Select a photo to edit it.</div>;
+  if (!el || el.type !== 'image') return <div className="hint">{tr("Select a photo to edit it.")}</div>;
   const url = editor.doc.assetUrl(el.assetId);
   const f = el.filters;
   const set = (patch: Partial<ImageFilters>) => editor.update(el.id, { filters: { ...f, ...patch } } as Partial<ImageElement>);
@@ -63,7 +64,7 @@ export default function AdjustPanel() {
             setBusy(null);
           }}
         >
-          <Icon name="layers" /> Magic layers
+          <Icon name="layers" /> {tr("Magic layers")}
         </button>
         <p className="hint" style={{ margin: '6px 0 0' }}>
           Magic layers lifts the words off a picture as editable text boxes and rebuilds what was behind them. Both run on your machine with open models; the first run downloads them once.{hasKey() ? ' With your OpenAI key connected, what was behind the words is repainted by GPT Image.' : ''}
@@ -96,7 +97,7 @@ export default function AdjustPanel() {
           </div>
         ))}
       </Section>
-      <Section title="Duotone" action={f.duotone ? <button onClick={() => set({ duotone: null })}>Remove</button> : null}>
+      <Section title="Duotone" action={f.duotone ? <button onClick={() => set({ duotone: null })}>{tr("Remove")}</button> : null}>
         <div className="grid-3">
           {DUOTONES.map((d) => (
             <button

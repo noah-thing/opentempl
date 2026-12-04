@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { newId } from './design';
 import type {
   ChartElement,
@@ -45,7 +46,7 @@ export function makeText(p: Partial<TextElement> = {}): TextElement {
     y: 0,
     w: 400,
     h: 60,
-    text: 'Add a little bit of body text',
+    text: tr("Add a little bit of body text"),
     fontFamily: UI_FONT,
     fontSize: 32,
     fontWeight: 400,
@@ -65,9 +66,9 @@ export function makeText(p: Partial<TextElement> = {}): TextElement {
 }
 
 export const TEXT_PRESETS = {
-  heading: { text: 'Add a heading', fontSize: 96, fontWeight: 700, lineHeight: 1.0, letterSpacing: -30, role: 'heading' as const },
-  subheading: { text: 'Add a subheading', fontSize: 48, fontWeight: 500, lineHeight: 1.15, letterSpacing: -10, role: 'subheading' as const },
-  body: { text: 'Add a little bit of body text', fontSize: 28, fontWeight: 400, lineHeight: 1.4, role: 'body' as const },
+  heading: { text: tr("Add a heading"), fontSize: 96, fontWeight: 700, lineHeight: 1.0, letterSpacing: -30, role: 'heading' as const },
+  subheading: { text: tr("Add a subheading"), fontSize: 48, fontWeight: 500, lineHeight: 1.15, letterSpacing: -10, role: 'subheading' as const },
+  body: { text: tr("Add a little bit of body text"), fontSize: 28, fontWeight: 400, lineHeight: 1.4, role: 'body' as const },
 };
 
 export function makeShape(shape: ShapeKind, p: Partial<ShapeElement> = {}): ShapeElement {
@@ -171,10 +172,10 @@ export function makeChart(kind: ChartElement['kind'], p: Partial<ChartElement> =
     series: progress
       ? [{ name: 'Progress', values: [72], color: COBALT }]
       : pie
-        ? [{ name: 'Share', values: [42, 28, 18, 12], color: COBALT }]
+        ? [{ name: tr("Share"), values: [42, 28, 18, 12], color: COBALT }]
         : [
-            { name: 'This year', values: [12, 19, 15, 26, 31, 38], color: COBALT },
-            { name: 'Last year', values: [8, 11, 14, 13, 20, 22], color: '#FF4B39' },
+            { name: tr("This year"), values: [12, 19, 15, 26, 31, 38], color: COBALT },
+            { name: tr("Last year"), values: [8, 11, 14, 13, 20, 22], color: '#FF4B39' },
           ],
     fontFamily: UI_FONT,
     textColor: '#0B0B0D',

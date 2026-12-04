@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { addLibraryItem, dragProps, type LibraryItem } from './library';
@@ -85,7 +86,7 @@ export default function PhotosPanel() {
 
   return (
     <>
-      <Search value={q} onChange={setQ} placeholder="Search free photos" />
+      <Search value={q} onChange={setQ} placeholder={tr("Search free photos")} />
       {!q ? (
         <div className="chips" style={{ margin: '10px 0 0' }}>
           {SUGGEST.map((s) => (
@@ -97,19 +98,19 @@ export default function PhotosPanel() {
       ) : null}
       {status === 'not_connected' ? (
         <p className="hint" style={{ marginTop: 14 }}>
-          Photos are not connected yet.
+          {tr("Photos are not connected yet.")}
         </p>
       ) : status === 'failed' ? (
         <p className="hint" style={{ marginTop: 14 }}>
-          Photos could not load. Check your connection.
+          {tr("Photos could not load. Check your connection.")}
         </p>
       ) : status === 'loading' ? (
         <p className="hint" style={{ marginTop: 14 }}>
-          Loading photos
+          {tr("Loading photos")}
         </p>
       ) : photos.length === 0 ? (
         <p className="hint" style={{ marginTop: 14 }}>
-          No photos for that search.
+          {tr("No photos for that search.")}
         </p>
       ) : (
         <>
@@ -120,7 +121,7 @@ export default function PhotosPanel() {
           </div>
           {hasMore ? (
             <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => setPage((n) => n + 1)}>
-              More photos
+              {tr("More photos")}
             </button>
           ) : null}
           <p className="hint" style={{ marginTop: 12 }}>

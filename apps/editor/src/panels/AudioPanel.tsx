@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { Soundtrack } from '../doc/types';
 import { useEditor } from '../editor/Editor';
@@ -40,18 +41,18 @@ export default function AudioPanel() {
             if (f) await importSoundtrack(editor, f);
           }}
         >
-          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Drop a song or a voice over</div>
+          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>{tr("Drop a song or a voice over")}</div>
           <div className="hint" style={{ marginBottom: 12 }}>
-            MP3, M4A, WAV, OGG or FLAC. It plays under every page when you present, and goes into MP4 exports.
+            {tr("MP3, M4A, WAV, OGG or FLAC. It plays under every page when you present, and goes into MP4 exports.")}
           </div>
           <button className="btn btn-ink" onClick={choose}>
-            <Icon name="music" /> Choose a sound file
+            <Icon name="music" /> {tr("Choose a sound file")}
           </button>
         </div>
       )}
-      <Section title="OpenTempl tones">
+      <Section title={tr("OpenTempl tones")}>
         <p className="hint" style={{ margin: '0 0 10px' }}>
-          Four little loops OpenTempl plays itself, made on your machine when you pick one. Free to use anywhere.
+          {tr("Four little loops OpenTempl plays itself, made on your machine when you pick one. Free to use anywhere.")}
         </p>
         <div className="tones">
           {TONES.map((t) => (
@@ -78,7 +79,7 @@ export default function AudioPanel() {
           ))}
         </div>
       </Section>
-      <Section title="How it mixes">
+      <Section title={tr("How it mixes")}>
         <p className="hint" style={{ margin: 0 }}>
           The soundtrack starts on page one and loops if the design runs longer. Sound from video clips plays on top. Use your own music or something you have the rights to.
         </p>
@@ -108,7 +109,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
       return;
     }
     const src = await mediaUrl(track.mediaId);
-    if (!src) return editor.toast('This sound file is not on this device');
+    if (!src) return editor.toast(tr("This sound file is not on this device"));
     const a = audio.current ?? new Audio();
     audio.current = a;
     a.src = src;
@@ -164,7 +165,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
           </div>
         </div>
       </div>
-      <div className="track-wave" ref={wave} onPointerDown={onTrim} title="Drag to choose where the music starts">
+      <div className="track-wave" ref={wave} onPointerDown={onTrim} title={tr("Drag to choose where the music starts")}>
         <svg viewBox={`0 0 ${n} 100`} preserveAspectRatio="none" aria-hidden="true">
           {track.peaks.map((p, i) => {
             const h = Math.max(4, p * 96);
@@ -175,18 +176,18 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
         {head !== null ? <span className="track-head-line" style={{ left: `${(head / track.duration) * 100}%` }} /> : null}
       </div>
       <div className="label" style={{ marginTop: 14 }}>
-        Volume
+        {tr("Volume")}
       </div>
       <Slider value={Math.round(track.volume * 100)} min={0} max={100} unit="%" onChange={(v) => set({ volume: v / 100 })} />
       <div className="row-between" style={{ margin: '4px 0 14px' }}>
         <span className="label" style={{ margin: 0 }}>
-          Fade out at the end
+          {tr("Fade out at the end")}
         </span>
-        <button className={`switch ${track.fadeOut ? 'is-on' : ''}`} onClick={() => set({ fadeOut: !track.fadeOut })} aria-label="Fade out at the end" />
+        <button className={`switch ${track.fadeOut ? 'is-on' : ''}`} onClick={() => set({ fadeOut: !track.fadeOut })} aria-label={tr("Fade out at the end")} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <button className="btn btn-outline" onClick={onReplace}>
-          <Icon name="upload" /> Replace
+          <Icon name="upload" /> {tr("Replace")}
         </button>
         <button
           className="btn btn-outline"
@@ -195,7 +196,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
             editor.doc.setMeta({ soundtrack: null });
           }}
         >
-          <Icon name="trash" /> Remove
+          <Icon name="trash" /> {tr("Remove")}
         </button>
       </div>
     </div>

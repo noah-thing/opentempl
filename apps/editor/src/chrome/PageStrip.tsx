@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useFontsVersion, useUI } from '../editor/hooks';
@@ -50,7 +51,7 @@ export function PageStrip() {
           </button>
         ))}
       </RenderContext.Provider>
-      <button className="strip-add" title="Add page" onClick={() => editor.addPage(order[order.length - 1])}>
+      <button className="strip-add" title={tr("Add page")} onClick={() => editor.addPage(order[order.length - 1])}>
         <Icon name="plus" />
       </button>
     </div>

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect } from 'react';
 import { useEditor } from '../editor/Editor';
 import { makeText, NO_EFFECT, TEXT_PRESETS, UI_FONT } from '../doc/factory';
@@ -92,7 +93,7 @@ export const COMBOS: Combo[] = [
     name: 'Workshop ticket',
     els: [
       t({ text: 'Workshop #023', fontFamily: 'Space Grotesk', fontSize: 72, fontWeight: 700, letterSpacing: -20, w: 620, x: 0, y: 0 }),
-      t({ text: 'Visual storytelling: how to say it without words', fontFamily: 'Space Grotesk', fontSize: 24, w: 520, x: 4, y: 88, lineHeight: 1.3 }),
+      t({ text: tr("Visual storytelling: how to say it without words"), fontFamily: 'Space Grotesk', fontSize: 24, w: 520, x: 4, y: 88, lineHeight: 1.3 }),
     ],
   },
   {
@@ -117,22 +118,22 @@ export default function TextPanel() {
   }, []);
 
   const presets: { label: string; size: number; weight: number; item: LibraryItem }[] = [
-    { label: 'Add a heading', size: 26, weight: 700, item: { kind: 'text', patch: { ...TEXT_PRESETS.heading, fontFamily: brand.fonts.heading } } },
-    { label: 'Add a subheading', size: 18, weight: 500, item: { kind: 'text', patch: { ...TEXT_PRESETS.subheading, fontFamily: brand.fonts.subheading } } },
-    { label: 'Add a little bit of body text', size: 13, weight: 400, item: { kind: 'text', patch: { ...TEXT_PRESETS.body, fontFamily: brand.fonts.body } } },
+    { label: tr("Add a heading"), size: 26, weight: 700, item: { kind: 'text', patch: { ...TEXT_PRESETS.heading, fontFamily: brand.fonts.heading } } },
+    { label: tr("Add a subheading"), size: 18, weight: 500, item: { kind: 'text', patch: { ...TEXT_PRESETS.subheading, fontFamily: brand.fonts.subheading } } },
+    { label: tr("Add a little bit of body text"), size: 13, weight: 400, item: { kind: 'text', patch: { ...TEXT_PRESETS.body, fontFamily: brand.fonts.body } } },
   ];
 
   return (
     <>
       <button className="btn btn-ink btn-block" style={{ height: 40, marginBottom: 14 }} onClick={() => editor.ui.set({ tool: 'text' })}>
-        <Icon name="text" /> Draw a text box <kbd style={{ marginLeft: 6, background: 'rgba(255,255,255,.14)', color: '#fff', boxShadow: 'none' }}>T</kbd>
+        <Icon name="text" /> {tr("Draw a text box")} <kbd style={{ marginLeft: 6, background: 'rgba(255,255,255,.14)', color: '#fff', boxShadow: 'none' }}>T</kbd>
       </button>
       {presets.map((p) => (
         <button key={p.label} className="text-preset" onClick={() => addLibraryItem(editor, p.item)} {...dragProps(p.item)} style={{ fontSize: p.size, fontWeight: p.weight, letterSpacing: p.size > 20 ? '-0.02em' : undefined }}>
           {p.label}
         </button>
       ))}
-      <Section title="Font combinations">
+      <Section title={tr("Font combinations")}>
         <div className="grid-2">
           {COMBOS.map((c) => {
             const item: LibraryItem = { kind: 'elements', elements: comboElements(c) };

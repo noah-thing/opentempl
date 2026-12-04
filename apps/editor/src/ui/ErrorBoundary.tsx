@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Component, type ReactNode } from 'react';
 
 // If something in the editor throws while rendering, show a calm card instead of
@@ -18,13 +19,13 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
     return (
       <div style={{ height: '100%', display: 'grid', placeItems: 'center', background: 'var(--paper)', padding: 24 }}>
         <div style={{ display: 'grid', justifyItems: 'center', gap: 14, textAlign: 'center', maxWidth: 420 }}>
-          <h2 style={{ margin: 0, fontSize: 28, fontWeight: 500, letterSpacing: '-0.03em' }}>Something went wrong</h2>
+          <h2 style={{ margin: 0, fontSize: 28, fontWeight: 500, letterSpacing: '-0.03em' }}>{tr("Something went wrong")}</h2>
           <p className="muted" style={{ margin: 0 }}>
-            Your design is saved. Reload and you will be right where you were.
+            {tr("Your design is saved. Reload and you will be right where you were.")}
           </p>
           <code style={{ fontSize: 12, color: 'var(--ink-3)' }}>{this.state.error.message}</code>
           <button className="btn btn-ink" onClick={() => window.location.reload()}>
-            Reload
+            {tr("Reload")}
           </button>
         </div>
       </div>

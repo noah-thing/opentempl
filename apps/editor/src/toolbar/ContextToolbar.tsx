@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -92,12 +93,12 @@ function Transparency({ els }: { els: Element[] }) {
   const v = Math.round((els[0]?.opacity ?? 1) * 100);
   return (
     <>
-      <TBtn icon="transparency" title="Transparency" onClick={pop.toggle} />
+      <TBtn icon="transparency" title={tr("Transparency")} onClick={pop.toggle} />
       {pop.anchor ? (
         <Popover anchor={pop.anchor} onClose={pop.close} placement="bottom-end" width={260}>
           <div style={{ padding: 14 }}>
             <div className="label" style={{ marginBottom: 6 }}>
-              Transparency
+              {tr("Transparency")}
             </div>
             <Slider value={v} min={0} max={100} onChange={(n) => editor.updateSelected({ opacity: n / 100 })} />
             <div className="label" style={{ margin: '10px 0 6px' }}>
@@ -155,7 +156,7 @@ function LinkButton({ el }: { el: Element }) {
             }}
           >
             <div className="field" style={{ flex: 1 }}>
-              <input autoFocus value={v} placeholder="Paste a link" onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+              <input autoFocus value={v} placeholder={tr("Paste a link")} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
             </div>
             <button className="btn btn-ink btn-sm" style={{ height: 34 }}>
               Done
@@ -178,19 +179,19 @@ function PageTools() {
   const TRANS: PageTransition[] = ['none', 'fade', 'slide', 'zoom', 'flip', 'circle'];
   return (
     <>
-      <TBtn label="Background" title="Page background" lead={<span className="bg-dot" style={{ background: fillCss(page.background) }} />} onClick={() => editor.openPanel('background')} />
+      <TBtn label={tr("Background")} title={tr("Page background")} lead={<span className="bg-dot" style={{ background: fillCss(page.background) }} />} onClick={() => editor.openPanel('background')} />
       <Div />
       <TBtn icon="animate" label={page.transition === 'none' ? 'Transition' : `Transition: ${page.transition}`} onClick={pop.toggle} />
       <Div />
       <TBtn icon="palette" label="Styles" onClick={() => editor.openPanel('styles')} />
       <Div />
-      <TBtn icon="ruler" label="Rulers" title="Rulers and guides" on={editor.state.showRulers} onClick={() => editor.ui.set({ showRulers: !editor.state.showRulers })} />
-      <TBtn icon="grid" label="Grid" title="Layout grid" on={editor.state.showGrid} onClick={() => editor.ui.set({ showGrid: !editor.state.showGrid })} />
-      <TBtn icon="magnet" label="Snap" title="Snap to guides and edges" on={editor.state.snap} onClick={() => editor.ui.set({ snap: !editor.state.snap })} />
+      <TBtn icon="ruler" label="Rulers" title={tr("Rulers and guides")} on={editor.state.showRulers} onClick={() => editor.ui.set({ showRulers: !editor.state.showRulers })} />
+      <TBtn icon="grid" label="Grid" title={tr("Layout grid")} on={editor.state.showGrid} onClick={() => editor.ui.set({ showGrid: !editor.state.showGrid })} />
+      <TBtn icon="magnet" label="Snap" title={tr("Snap to guides and edges")} on={editor.state.snap} onClick={() => editor.ui.set({ snap: !editor.state.snap })} />
       {pop.anchor ? (
         <Popover anchor={pop.anchor} onClose={pop.close} width={280}>
           <div style={{ padding: 14 }} className="stack">
-            <div className="label">Transition into this page</div>
+            <div className="label">{tr("Transition into this page")}</div>
             <div className="chips">
               {TRANS.map((t) => (
                 <button key={t} className={`chip ${page.transition === t ? 'is-on' : ''}`} onClick={() => editor.doc.updatePage(page.id, { transition: t })}>
@@ -198,10 +199,10 @@ function PageTools() {
                 </button>
               ))}
             </div>
-            <div className="label">Page duration when playing</div>
+            <div className="label">{tr("Page duration when playing")}</div>
             <Slider value={page.duration} min={1} max={30} step={0.5} unit="s" onChange={(n) => editor.doc.updatePage(page.id, { duration: n })} />
             <button className="btn btn-sm btn-outline" onClick={() => editor.s.pageOrder.forEach((p) => editor.doc.updatePage(p, { transition: page.transition, duration: page.duration }))}>
-              Apply to every page
+              {tr("Apply to every page")}
             </button>
           </div>
         </Popover>
@@ -252,13 +253,13 @@ function TextTools({ els }: { els: TextElement[]; editing: boolean }) {
             if (n > 0) setAll({ fontSize: Math.min(2000, n) });
           }}
           onKeyDown={(e) => e.stopPropagation()}
-          aria-label="Font size"
+          aria-label={tr("Font size")}
         />
         <button title="Bigger" onClick={() => editor.updateSelected((e) => (e.type === 'text' ? { fontSize: Math.round(e.fontSize + 1) } : null))}>
           <Icon name="plus" size={12} />
         </button>
       </div>
-      <button className="swatch-btn" title="Text colour" onClick={() => editor.openPanel('color', 'text')}>
+      <button className="swatch-btn" title={tr("Text colour")} onClick={() => editor.openPanel('color', 'text')}>
         <span className="letter">
           A<i style={{ background: t.gradient ? fillCss(t.gradient) : t.color }} />
         </span>
@@ -283,15 +284,15 @@ function TextTools({ els }: { els: TextElement[]; editing: boolean }) {
       <TBtn icon={t.list === 'number' ? 'list-number' : 'list-bullet'} title="List" on={t.list !== 'none'} onClick={() => setAll({ list: lists[(lists.indexOf(t.list) + 1) % lists.length] })} />
       <TBtn icon="spacing" title="Spacing" onClick={spacing.toggle} />
       <Div />
-      <TBtn label="Effects" icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
+      <TBtn label={tr("Effects")} icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
       {spacing.anchor ? (
         <Popover anchor={spacing.anchor} onClose={spacing.close} width={280}>
           <div style={{ padding: 14 }}>
-            <div className="label">Letter spacing</div>
+            <div className="label">{tr("Letter spacing")}</div>
             <Slider value={t.letterSpacing} min={-200} max={800} onChange={(n) => setAll({ letterSpacing: n })} />
-            <div className="label">Line spacing</div>
+            <div className="label">{tr("Line spacing")}</div>
             <Slider value={t.lineHeight} min={0.5} max={3} step={0.01} onChange={(n) => setAll({ lineHeight: n })} />
-            <div className="label">Curve</div>
+            <div className="label">{tr("Curve")}</div>
             <Slider value={t.curve} min={-100} max={100} onChange={(n) => setAll({ curve: n })} />
           </div>
         </Popover>
@@ -308,12 +309,12 @@ function BorderPopover({ stroke, radius, showRadius, onStroke, onRadius }: { str
   const s = stroke ?? { color: '#0B0B0D', width: 0, dash: 'solid' as const };
   return (
     <>
-      <TBtn icon="stroke" title="Border and corners" onClick={pop.toggle} />
+      <TBtn icon="stroke" title={tr("Border and corners")} onClick={pop.toggle} />
       {pop.anchor ? (
         <Popover anchor={pop.anchor} onClose={pop.close} width={290}>
           <div style={{ padding: 14 }}>
             <div className="label" style={{ marginBottom: 6 }}>
-              Border style
+              {tr("Border style")}
             </div>
             <div className="seg" style={{ marginBottom: 12 }}>
               {(['solid', 'dash', 'dot'] as const).map((d) => (
@@ -322,15 +323,15 @@ function BorderPopover({ stroke, radius, showRadius, onStroke, onRadius }: { str
                 </button>
               ))}
             </div>
-            <div className="label">Border weight</div>
+            <div className="label">{tr("Border weight")}</div>
             <Slider value={s.width} min={0} max={80} onChange={(n) => onStroke(n > 0 ? { ...s, width: n } : null)} />
             <div className="row-between" style={{ marginBottom: 10 }}>
-              <span className="label">Border colour</span>
-              <Swatch fill={s.color} title="Border colour" onClick={() => editor.openPanel('color', 'stroke')} />
+              <span className="label">{tr("Border colour")}</span>
+              <Swatch fill={s.color} title={tr("Border colour")} onClick={() => editor.openPanel('color', 'stroke')} />
             </div>
             {showRadius ? (
               <>
-                <div className="label">Corner rounding</div>
+                <div className="label">{tr("Corner rounding")}</div>
                 <Slider value={radius} min={0} max={400} onChange={onRadius} />
               </>
             ) : null}
@@ -347,7 +348,7 @@ function ShapeTools({ el }: { el: ShapeElement }) {
   const swap = usePopover();
   return (
     <>
-      <Swatch fill={el.fill} title="Fill colour" onClick={() => editor.openPanel('color', 'fill')} />
+      <Swatch fill={el.fill} title={tr("Fill colour")} onClick={() => editor.openPanel('color', 'fill')} />
       <BorderPopover
         stroke={el.stroke}
         radius={el.radius}
@@ -355,15 +356,15 @@ function ShapeTools({ el }: { el: ShapeElement }) {
         onStroke={(stroke) => editor.update(el.id, { stroke } as Partial<Element>)}
         onRadius={(radius) => editor.update(el.id, { radius } as Partial<Element>)}
       />
-      <TBtn label="Edit points" icon="bezier" title="Edit points: drag anchors and handles, Alt click to switch corner and curve" onClick={() => editor.editPoints(el.id)} />
-      <TBtn title="Change shape" onClick={swap.toggle}>
+      <TBtn label={tr("Edit points")} icon="bezier" title={tr("Edit points: drag anchors and handles, Alt click to switch corner and curve")} onClick={() => editor.editPoints(el.id)} />
+      <TBtn title={tr("Change shape")} onClick={swap.toggle}>
         <svg width="16" height="16" viewBox="0 0 16 16">
           <path d={elementPath(el, 14, 14)} transform="translate(1 1)" fill="currentColor" fillRule="evenodd" />
         </svg>
       </TBtn>
       <Div />
-      <TBtn label="Effects" icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
-      <TBtn icon="flip-h" title="Flip" onClick={() => editor.flip('x')} />
+      <TBtn label={tr("Effects")} icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
+      <TBtn icon="flip-h" title={tr("Flip")} onClick={() => editor.flip('x')} />
       {swap.anchor ? (
         <Popover anchor={swap.anchor} onClose={swap.close} width={300}>
           <div className="grid-4" style={{ padding: 12 }}>
@@ -398,12 +399,12 @@ function ImageTools({ el }: { el: ImageElement }) {
   const flip = usePopover();
   return (
     <>
-      <TBtn label="Edit photo" icon="adjust" on={panel === 'adjust'} onClick={() => editor.openPanel('adjust')} />
-      <TBtn label="Crop" icon="crop" onClick={() => el.assetId && editor.ui.set({ cropId: el.id })} />
+      <TBtn label={tr("Edit photo")} icon="adjust" on={panel === 'adjust'} onClick={() => editor.openPanel('adjust')} />
+      <TBtn label={tr("Crop")} icon="crop" onClick={() => el.assetId && editor.ui.set({ cropId: el.id })} />
       <TBtn
-        label="Replace"
+        label={tr("Replace")}
         icon="upload"
-        title="Replace the photo, keep the frame"
+        title={tr("Replace the photo, keep the frame")}
         onClick={async () => {
           const { pickFiles, prepareImage } = await import('../io/upload');
           const { addUpload } = await import('../io/uploads');
@@ -415,8 +416,8 @@ function ImageTools({ el }: { el: ImageElement }) {
           editor.replaceImage(el.id, a.id, a.width, a.height);
         }}
       />
-      <TBtn icon="flip-h" title="Flip" onClick={flip.toggle} />
-      <TBtn label="Shape" title="Mask with a shape" onClick={mask.toggle}>
+      <TBtn icon="flip-h" title={tr("Flip")} onClick={flip.toggle} />
+      <TBtn label={tr("Shape")} title={tr("Mask with a shape")} onClick={mask.toggle}>
         <Icon name="chevron-down" size={12} />
       </TBtn>
       <BorderPopover
@@ -427,11 +428,11 @@ function ImageTools({ el }: { el: ImageElement }) {
         onRadius={(radius) => editor.update(el.id, { radius } as Partial<Element>)}
       />
       <Div />
-      <TBtn label="Effects" icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
+      <TBtn label={tr("Effects")} icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />
       {mask.anchor ? (
         <Popover anchor={mask.anchor} onClose={mask.close} width={300}>
           <div className="grid-4" style={{ padding: 12 }}>
-            <button className="shape-tile" title="No mask" onClick={() => (editor.update(el.id, { mask: null } as Partial<Element>), mask.close())}>
+            <button className="shape-tile" title={tr("No mask")} onClick={() => (editor.update(el.id, { mask: null } as Partial<Element>), mask.close())}>
               <svg viewBox="0 0 40 40">
                 <rect width="40" height="40" fill="#0B0B0D" />
               </svg>
@@ -449,10 +450,10 @@ function ImageTools({ el }: { el: ImageElement }) {
       {flip.anchor ? (
         <Popover anchor={flip.anchor} onClose={flip.close} className="menu">
           <button className="menu-item" onClick={() => (editor.flip('x'), flip.close())}>
-            Flip horizontal
+            {tr("Flip horizontal")}
           </button>
           <button className="menu-item" onClick={() => (editor.flip('y'), flip.close())}>
-            Flip vertical
+            {tr("Flip vertical")}
           </button>
         </Popover>
       ) : null}
@@ -501,12 +502,12 @@ function LineTools({ el }: { el: LineElement }) {
   const set = (p: Partial<LineElement>) => editor.update(el.id, p as Partial<Element>);
   return (
     <>
-      <Swatch fill={el.color} title="Line colour" onClick={() => editor.openPanel('color', 'line')} />
-      <TBtn icon="stroke" title="Line style" onClick={pop.toggle} />
+      <Swatch fill={el.color} title={tr("Line colour")} onClick={() => editor.openPanel('color', 'line')} />
+      <TBtn icon="stroke" title={tr("Line style")} onClick={pop.toggle} />
       <CapPicker value={el.start} onChange={(start) => set({ start })} flip />
       <CapPicker value={el.end} onChange={(end) => set({ end })} />
       <Div />
-      <TBtn label="Effects" icon="effects" onClick={() => editor.openPanel('effects')} />
+      <TBtn label={tr("Effects")} icon="effects" onClick={() => editor.openPanel('effects')} />
       {pop.anchor ? (
         <Popover anchor={pop.anchor} onClose={pop.close} width={280}>
           <div style={{ padding: 14 }}>
@@ -517,9 +518,9 @@ function LineTools({ el }: { el: LineElement }) {
                 </button>
               ))}
             </div>
-            <div className="label">Weight</div>
+            <div className="label">{tr("Weight")}</div>
             <Slider value={el.width} min={1} max={60} onChange={(width) => set({ width, h: Math.max(24, width * 4) })} />
-            <div className="label">Bend</div>
+            <div className="label">{tr("Bend")}</div>
             <Slider value={el.curve} min={-100} max={100} onChange={(curve) => set({ curve, h: Math.max(24, el.width * 4, (Math.abs(curve) / 100) * el.w * 1.1) })} />
           </div>
         </Popover>
@@ -537,7 +538,7 @@ function SvgTools({ el }: { el: SvgElement }) {
     <>
       {colors.length ? (
         colors.map((c) => (
-          <Swatch key={c} fill={el.colors[c] ?? (c === 'currentColor' ? '#0B0B0D' : c)} title="Graphic colour" onClick={() => editor.openPanel('color', `svg:${c}`)} />
+          <Swatch key={c} fill={el.colors[c] ?? (c === 'currentColor' ? '#0B0B0D' : c)} title={tr("Graphic colour")} onClick={() => editor.openPanel('color', `svg:${c}`)} />
         ))
       ) : (
         <span className="hint" style={{ padding: '0 8px' }}>
@@ -545,8 +546,8 @@ function SvgTools({ el }: { el: SvgElement }) {
         </span>
       )}
       <Div />
-      <TBtn label="Effects" icon="effects" onClick={() => editor.openPanel('effects')} />
-      <TBtn icon="flip-h" title="Flip horizontal" onClick={() => editor.flip('x')} />
+      <TBtn label={tr("Effects")} icon="effects" onClick={() => editor.openPanel('effects')} />
+      <TBtn icon="flip-h" title={tr("Flip horizontal")} onClick={() => editor.flip('x')} />
     </>
   );
 }
@@ -556,14 +557,14 @@ function DrawTools({ el }: { el: DrawElement }) {
   const pop = usePopover();
   return (
     <>
-      <Swatch fill={el.paths[0]?.color ?? '#000'} title="Ink colour" onClick={() => editor.openPanel('color', 'draw')} />
-      <TBtn icon="stroke" title="Stroke weight" onClick={pop.toggle} />
+      <Swatch fill={el.paths[0]?.color ?? '#000'} title={tr("Ink colour")} onClick={() => editor.openPanel('color', 'draw')} />
+      <TBtn icon="stroke" title={tr("Stroke weight")} onClick={pop.toggle} />
       <Div />
-      <TBtn label="Effects" icon="effects" onClick={() => editor.openPanel('effects')} />
+      <TBtn label={tr("Effects")} icon="effects" onClick={() => editor.openPanel('effects')} />
       {pop.anchor ? (
         <Popover anchor={pop.anchor} onClose={pop.close} width={260}>
           <div style={{ padding: 14 }}>
-            <div className="label">Weight</div>
+            <div className="label">{tr("Weight")}</div>
             <Slider
               value={el.paths[0]?.width ?? 8}
               min={1}
@@ -582,7 +583,7 @@ function ChartTools({ el }: { el: ChartElement }) {
   const kinds: ChartElement['kind'][] = ['column', 'bar', 'line', 'area', 'pie', 'donut', 'progress'];
   return (
     <>
-      <TBtn label="Edit data" icon="table" onClick={() => editor.openPanel('chart')} />
+      <TBtn label={tr("Edit data")} icon="table" onClick={() => editor.openPanel('chart')} />
       <select className="num" style={{ width: 120 }} value={el.kind} onChange={(e) => editor.update(el.id, { kind: e.target.value } as Partial<Element>)}>
         {kinds.map((k) => (
           <option key={k} value={k}>
@@ -599,7 +600,7 @@ function ChartTools({ el }: { el: ChartElement }) {
 
 function TableTools() {
   const editor = useEditor();
-  return <TBtn label="Edit table" icon="table" onClick={() => editor.openPanel('table')} />;
+  return <TBtn label={tr("Edit table")} icon="table" onClick={() => editor.openPanel('table')} />;
 }
 
 function QrTools({ el }: { el: QrElement }) {
@@ -610,8 +611,8 @@ function QrTools({ el }: { el: QrElement }) {
         <Icon name="link" />
         <input value={el.value} onChange={(e) => editor.update(el.id, { value: e.target.value } as Partial<Element>)} onKeyDown={(e) => e.stopPropagation()} />
       </div>
-      <Swatch fill={el.color} title="Code colour" onClick={() => editor.openPanel('color', 'qr')} />
-      <Swatch fill={el.background} title="Background" onClick={() => editor.openPanel('color', 'qrbg')} />
+      <Swatch fill={el.color} title={tr("Code colour")} onClick={() => editor.openPanel('color', 'qr')} />
+      <Swatch fill={el.background} title={tr("Background")} onClick={() => editor.openPanel('color', 'qrbg')} />
     </>
   );
 }
@@ -629,22 +630,22 @@ function MultiTools() {
       {editor.canCombine() ? (
         <>
           <Div />
-          <TBtn icon="union" title="Union: merge into one shape" onClick={() => editor.combine('union')} />
-          <TBtn icon="subtract" title="Subtract: cut the top shapes out of the bottom one" onClick={() => editor.combine('subtract')} />
-          <TBtn icon="intersect" title="Intersect: keep only where they overlap" onClick={() => editor.combine('intersect')} />
-          <TBtn icon="exclude" title="Exclude: keep everything but the overlap" onClick={() => editor.combine('exclude')} />
+          <TBtn icon="union" title={tr("Union: merge into one shape")} onClick={() => editor.combine('union')} />
+          <TBtn icon="subtract" title={tr("Subtract: cut the top shapes out of the bottom one")} onClick={() => editor.combine('subtract')} />
+          <TBtn icon="intersect" title={tr("Intersect: keep only where they overlap")} onClick={() => editor.combine('intersect')} />
+          <TBtn icon="exclude" title={tr("Exclude: keep everything but the overlap")} onClick={() => editor.combine('exclude')} />
         </>
       ) : null}
       <Div />
-      <TBtn icon="align-left-obj" title="Align left" onClick={() => editor.align('left')} />
-      <TBtn icon="align-hcenter-obj" title="Align centre" onClick={() => editor.align('hcenter')} />
-      <TBtn icon="align-right-obj" title="Align right" onClick={() => editor.align('right')} />
-      <TBtn icon="align-top-obj" title="Align top" onClick={() => editor.align('top')} />
-      <TBtn icon="align-vcenter-obj" title="Align middle" onClick={() => editor.align('vcenter')} />
-      <TBtn icon="align-bottom-obj" title="Align bottom" onClick={() => editor.align('bottom')} />
-      <TBtn icon="distribute-h" title="Space evenly across" onClick={() => editor.distribute('x')} />
-      <TBtn icon="distribute-v" title="Space evenly down" onClick={() => editor.distribute('y')} />
-      <TBtn icon="tidy" title="Tidy up" onClick={() => editor.tidy()} />
+      <TBtn icon="align-left-obj" title={tr("Align left")} onClick={() => editor.align('left')} />
+      <TBtn icon="align-hcenter-obj" title={tr("Align centre")} onClick={() => editor.align('hcenter')} />
+      <TBtn icon="align-right-obj" title={tr("Align right")} onClick={() => editor.align('right')} />
+      <TBtn icon="align-top-obj" title={tr("Align top")} onClick={() => editor.align('top')} />
+      <TBtn icon="align-vcenter-obj" title={tr("Align middle")} onClick={() => editor.align('vcenter')} />
+      <TBtn icon="align-bottom-obj" title={tr("Align bottom")} onClick={() => editor.align('bottom')} />
+      <TBtn icon="distribute-h" title={tr("Space evenly across")} onClick={() => editor.distribute('x')} />
+      <TBtn icon="distribute-v" title={tr("Space evenly down")} onClick={() => editor.distribute('y')} />
+      <TBtn icon="tidy" title={tr("Tidy up")} onClick={() => editor.tidy()} />
     </>
   );
 }

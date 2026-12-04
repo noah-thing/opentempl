@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { ImageElement } from '../doc/types';
 import { useEditor, coverCrop } from '../editor/Editor';
 import { startDrag, useDoc } from '../editor/hooks';
@@ -92,7 +93,7 @@ export function CropOverlay({ id, zoom }: { id: string; zoom: number; toLocal: (
         style={{ left: (el.x + el.w / 2) * zoom, top: (el.y + el.h) * zoom + 18 }}
         onPointerDown={(e) => e.stopPropagation()}
       >
-        <span>Zoom</span>
+        <span>{tr("Zoom")}</span>
         <input type="range" min={1} max={5} step={0.01} value={z} onChange={(e) => setZoom(Number(e.target.value))} />
         <button onClick={() => asset && editor.doc.updateElement(el.id, { crop: coverCrop(asset.width, asset.height, el.w, el.h) } as Partial<ImageElement>)}>Reset</button>
         <button className="primary" onClick={() => editor.ui.set({ cropId: null })}>

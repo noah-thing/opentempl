@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { SHAPE_KINDS, shapePath } from '../render/shapes';
@@ -31,10 +32,10 @@ function gridElements(g: [number, number, number, number][]) {
 // be recoloured or resized. Drop a screenshot onto the screen to fill it.
 type Device = 'phone' | 'tablet' | 'laptop' | 'browser';
 const DEVICES: { id: Device; label: string }[] = [
-  { id: 'phone', label: 'Phone' },
-  { id: 'tablet', label: 'Tablet' },
-  { id: 'laptop', label: 'Laptop' },
-  { id: 'browser', label: 'Browser window' },
+  { id: 'phone', label: tr("Phone") },
+  { id: 'tablet', label: tr("Tablet") },
+  { id: 'laptop', label: tr("Laptop") },
+  { id: 'browser', label: tr("Browser window") },
 ];
 
 function deviceElements(d: Device): Element[] {
@@ -43,29 +44,29 @@ function deviceElements(d: Device): Element[] {
   const g = <T extends Element>(e: T) => ({ ...e, groupId: gid, name: e.name });
   if (d === 'phone')
     return [
-      g(makeShape('rect', { x: 0, y: 0, w: 400, h: 820, radius: 64, fill: ink, name: 'Phone' })),
-      g(makeImage({ x: 18, y: 18, w: 364, h: 784, radius: 48, name: 'Screen' })),
-      g(makeShape('pill', { x: 140, y: 34, w: 120, h: 32, fill: ink, name: 'Camera' })),
+      g(makeShape('rect', { x: 0, y: 0, w: 400, h: 820, radius: 64, fill: ink, name: tr("Phone") })),
+      g(makeImage({ x: 18, y: 18, w: 364, h: 784, radius: 48, name: tr("Screen") })),
+      g(makeShape('pill', { x: 140, y: 34, w: 120, h: 32, fill: ink, name: tr("Camera") })),
     ];
   if (d === 'tablet')
     return [
-      g(makeShape('rect', { x: 0, y: 0, w: 900, h: 660, radius: 48, fill: ink, name: 'Tablet' })),
-      g(makeImage({ x: 30, y: 30, w: 840, h: 600, radius: 20, name: 'Screen' })),
+      g(makeShape('rect', { x: 0, y: 0, w: 900, h: 660, radius: 48, fill: ink, name: tr("Tablet") })),
+      g(makeImage({ x: 30, y: 30, w: 840, h: 600, radius: 20, name: tr("Screen") })),
     ];
   if (d === 'laptop')
     return [
-      g(makeShape('rect', { x: 80, y: 0, w: 900, h: 590, radius: 28, fill: ink, name: 'Lid' })),
-      g(makeImage({ x: 104, y: 24, w: 852, h: 534, radius: 6, name: 'Screen' })),
-      g(makeShape('rect', { x: 0, y: 590, w: 1060, h: 34, radius: 17, fill: { type: 'solid', color: '#C9CCD6' }, name: 'Base' })),
-      g(makeShape('rect', { x: 450, y: 590, w: 160, h: 10, radius: 5, fill: { type: 'solid', color: '#A3A6B2' }, name: 'Opening' })),
+      g(makeShape('rect', { x: 80, y: 0, w: 900, h: 590, radius: 28, fill: ink, name: tr("Lid") })),
+      g(makeImage({ x: 104, y: 24, w: 852, h: 534, radius: 6, name: tr("Screen") })),
+      g(makeShape('rect', { x: 0, y: 590, w: 1060, h: 34, radius: 17, fill: { type: 'solid', color: '#C9CCD6' }, name: tr("Base") })),
+      g(makeShape('rect', { x: 450, y: 590, w: 160, h: 10, radius: 5, fill: { type: 'solid', color: '#A3A6B2' }, name: tr("Opening") })),
     ];
   return [
-    g(makeShape('rect', { x: 0, y: 0, w: 1000, h: 680, radius: 20, fill: { type: 'solid', color: '#EDEDF0' }, name: 'Window' })),
-    g(makeShape('ellipse', { x: 22, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#FF4B39' }, name: 'Close' })),
-    g(makeShape('ellipse', { x: 46, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#FFE600' }, name: 'Minimise' })),
-    g(makeShape('ellipse', { x: 70, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#3EDD8A' }, name: 'Zoom' })),
-    g(makeShape('pill', { x: 240, y: 13, w: 520, h: 30, fill: { type: 'solid', color: '#FFFFFF' }, name: 'Address bar' })),
-    g(makeImage({ x: 12, y: 56, w: 976, h: 612, radius: 10, name: 'Page' })),
+    g(makeShape('rect', { x: 0, y: 0, w: 1000, h: 680, radius: 20, fill: { type: 'solid', color: '#EDEDF0' }, name: tr("Window") })),
+    g(makeShape('ellipse', { x: 22, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#FF4B39' }, name: tr("Close") })),
+    g(makeShape('ellipse', { x: 46, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#FFE600' }, name: tr("Minimise") })),
+    g(makeShape('ellipse', { x: 70, y: 20, w: 16, h: 16, fill: { type: 'solid', color: '#3EDD8A' }, name: tr("Zoom") })),
+    g(makeShape('pill', { x: 240, y: 13, w: 520, h: 30, fill: { type: 'solid', color: '#FFFFFF' }, name: tr("Address bar") })),
+    g(makeImage({ x: 12, y: 56, w: 976, h: 612, radius: 10, name: tr("Page") })),
   ];
 }
 
@@ -117,22 +118,22 @@ export default function ElementsPanel() {
   if (all === 'shapes') return <AllShapes back={() => setAll(null)} />;
 
   const lines: { label: string; patch: Partial<LineElement> }[] = [
-    { label: 'Line', patch: {} },
-    { label: 'Arrow', patch: { end: 'arrow' } },
-    { label: 'Pointer', patch: { end: 'triangle' } },
-    { label: 'Dashed', patch: { dash: 'dash' } },
-    { label: 'Dotted', patch: { dash: 'dot', width: 6 } },
-    { label: 'Both ends', patch: { start: 'circle', end: 'circle' } },
-    { label: 'Bend', patch: { curve: 40, end: 'arrow', h: 120 } },
-    { label: 'Thick', patch: { width: 16 } },
+    { label: tr("Line"), patch: {} },
+    { label: tr("Arrow"), patch: { end: 'arrow' } },
+    { label: tr("Pointer"), patch: { end: 'triangle' } },
+    { label: tr("Dashed"), patch: { dash: 'dash' } },
+    { label: tr("Dotted"), patch: { dash: 'dot', width: 6 } },
+    { label: tr("Both ends"), patch: { start: 'circle', end: 'circle' } },
+    { label: tr("Bend"), patch: { curve: 40, end: 'arrow', h: 120 } },
+    { label: tr("Thick"), patch: { width: 16 } },
   ];
   const frames: ShapeKind[] = ['rect', 'ellipse', 'arch', 'squircle', 'blob', 'heart', 'star', 'hexagon', 'flower', 'triangle', 'diamond', 'cloud'];
   const charts: ChartElement['kind'][] = ['column', 'bar', 'line', 'area', 'pie', 'donut', 'progress'];
 
   return (
     <>
-      <Search value={q} onChange={setQ} placeholder="Search icons and graphics" />
-      <Section title="Shapes" action={<button onClick={() => setAll('shapes')}>See all</button>}>
+      <Search value={q} onChange={setQ} placeholder={tr("Search icons and graphics")} />
+      <Section title={tr("Shapes")} action={<button onClick={() => setAll('shapes')}>{tr("See all")}</button>}>
         <div className="grid-4">
           {SHAPE_KINDS.slice(0, 8).map((s, i) => {
             const item: LibraryItem = { kind: 'shape', shape: s.kind, color: SHAPE_COLORS[i % SHAPE_COLORS.length] };
@@ -146,13 +147,13 @@ export default function ElementsPanel() {
           })}
         </div>
         <button className="btn btn-ink btn-block" style={{ height: 36, marginTop: 10 }} onClick={() => editor.ui.set({ tool: 'pen', penEditId: null, selection: [] })}>
-          <Icon name="bezier" /> Draw your own shape
+          <Icon name="bezier" /> {tr("Draw your own shape")}
         </button>
         <p className="hint" style={{ marginTop: 8 }}>
-          Click for corners, drag for curves, press P any time. Select two shapes to merge, cut or overlap them.
+          {tr("Click for corners, drag for curves, press P any time. Select two shapes to merge, cut or overlap them.")}
         </p>
       </Section>
-      <Section title="Lines and arrows">
+      <Section title={tr("Lines and arrows")}>
         <div className="grid-4">
           {lines.map((l) => {
             const el = makeLine({ w: 400, ...l.patch });
@@ -182,12 +183,12 @@ export default function ElementsPanel() {
           })}
         </div>
       </Section>
-      <Section title="Collage grids">
+      <Section title={tr("Collage grids")}>
         <div className="grid-3">
           {GRIDS.map((g, i) => {
             const item = (): LibraryItem => ({ kind: 'elements', elements: gridElements(g) });
             return (
-              <button key={i} className="shape-tile" title="Collage grid" onClick={() => addLibraryItem(editor, item())} {...dragProps(item)}>
+              <button key={i} className="shape-tile" title={tr("Collage grid")} onClick={() => addLibraryItem(editor, item())} {...dragProps(item)}>
                 <svg viewBox="0 0 40 40">
                   {g.map(([x, y, w, h], j) => (
                     <rect key={j} x={4 + x * 32 + 1} y={4 + y * 32 + 1} width={w * 32 - 2} height={h * 32 - 2} rx="1.5" fill="#C9C9D3" />
@@ -198,9 +199,9 @@ export default function ElementsPanel() {
           })}
         </div>
       </Section>
-      <Section title="Device frames">
+      <Section title={tr("Device frames")}>
         <p className="hint" style={{ margin: '-2px 0 8px' }}>
-          Drop a screenshot onto the screen.
+          {tr("Drop a screenshot onto the screen.")}
         </p>
         <div className="grid-4">
           {DEVICES.map((d) => {
@@ -215,15 +216,15 @@ export default function ElementsPanel() {
           })}
         </div>
       </Section>
-      <Section title="Photo frames">
+      <Section title={tr("Photo frames")}>
         <p className="hint" style={{ margin: '-2px 0 8px' }}>
-          Drop a photo onto a frame and it fills the shape.
+          {tr("Drop a photo onto a frame and it fills the shape.")}
         </p>
         <div className="grid-4">
           {frames.map((k) => {
             const item: LibraryItem = { kind: 'elements', elements: [makeImage({ w: 400, h: k === 'arch' ? 520 : 400, mask: k === 'rect' ? null : k, radius: k === 'rect' ? 24 : 0 })] };
             return (
-              <button key={k} className="shape-tile" title="Frame" onClick={() => addLibraryItem(editor, item)} {...dragProps(item)}>
+              <button key={k} className="shape-tile" title={tr("Frame")} onClick={() => addLibraryItem(editor, item)} {...dragProps(item)}>
                 <svg viewBox="0 0 40 40">
                   <path d={shapePath(k, 40, k === 'arch' ? 40 : 40, k === 'rect' ? 6 : 4)} fill="#D6D6DE" />
                   <path d="M10 28 l7 -8 l5 5 l4 -4 l6 7 z" fill="#A6A6B2" />
@@ -247,12 +248,12 @@ export default function ElementsPanel() {
         </div>
       </Section>
       ))}
-      <Section title="Graphics" action={<button onClick={() => setQ('sparkle')}>Search</button>}>
+      <Section title={tr("Graphics")} action={<button onClick={() => setQ('sparkle')}>{tr("Search")}</button>}>
         <IconRow query="doodle" />
         <IconRow query="emoji face" collection="fluent-emoji-flat" />
         <IconRow query="arrow" collection="ph" />
       </Section>
-      <Section title="Charts">
+      <Section title={tr("Charts")}>
         <div className="grid-4">
           {charts.map((k) => {
             const item: LibraryItem = { kind: 'elements', elements: [makeChart(k)] };
@@ -264,13 +265,13 @@ export default function ElementsPanel() {
           })}
         </div>
       </Section>
-      <Section title="Tables and codes">
+      <Section title={tr("Tables and codes")}>
         <div className="grid-2">
           <button className="btn btn-outline" onClick={() => addLibraryItem(editor, { kind: 'elements', elements: [makeTable()] })}>
-            <Icon name="table" /> Table
+            <Icon name="table" /> {tr("Table")}
           </button>
           <button className="btn btn-outline" onClick={() => addLibraryItem(editor, { kind: 'elements', elements: [makeQr('https://opentempl.org')] })}>
-            <Icon name="qr" /> QR code
+            <Icon name="qr" /> {tr("QR code")}
           </button>
         </div>
       </Section>
@@ -328,7 +329,7 @@ function AllShapes({ back }: { back: () => void }) {
   return (
     <>
       <button className="btn btn-sm" onClick={back} style={{ marginBottom: 10 }}>
-        <Icon name="chevron-left" /> Elements
+        <Icon name="chevron-left" /> {tr("Elements")}
       </button>
       <div className="grid-4">
         {SHAPE_KINDS.map((s, i) => {
@@ -394,7 +395,7 @@ function IconSearch({ q, setQ }: { q: string; setQ: (v: string) => void }) {
   ];
   return (
     <>
-      <Search value={q} onChange={setQ} placeholder="Search icons and graphics" />
+      <Search value={q} onChange={setQ} placeholder={tr("Search icons and graphics")} />
       <div className="chips" style={{ margin: '10px 0 12px' }}>
         {sets.map(([id, label]) => (
           <button key={id} className={`chip ${set === id ? 'is-on' : ''}`} onClick={() => setSet(id)}>
@@ -403,7 +404,7 @@ function IconSearch({ q, setQ }: { q: string; setQ: (v: string) => void }) {
         ))}
       </div>
       {icons === null ? (
-        <div className="hint">Searching</div>
+        <div className="hint">{tr("Searching")}</div>
       ) : icons.length ? (
         <div className="grid-4">
           {icons.map((id) => (
@@ -413,11 +414,11 @@ function IconSearch({ q, setQ }: { q: string; setQ: (v: string) => void }) {
       ) : (
         <div className="empty">
           <h4>Nothing called “{q}”</h4>
-          <span className="hint">Try a simpler word, in English.</span>
+          <span className="hint">{tr("Try a simpler word, in English.")}</span>
         </div>
       )}
       <p className="hint" style={{ marginTop: 16 }}>
-        Icons come from Iconify’s open source sets. Each keeps its own licence, mostly MIT, Apache and CC BY.
+        {tr("Icons come from Iconify’s open source sets. Each keeps its own licence, mostly MIT, Apache and CC BY.")}
       </p>
     </>
   );

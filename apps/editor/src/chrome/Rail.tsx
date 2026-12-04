@@ -1,18 +1,19 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useUI } from '../editor/hooks';
 import type { PanelId } from '../editor/state';
 import { Icon } from '../ui/icons';
 
 const ITEMS: { id: PanelId; label: string; icon: string }[] = [
-  { id: 'templates', label: 'Templates', icon: 'nav-templates' },
-  { id: 'elements', label: 'Elements', icon: 'nav-elements' },
-  { id: 'text', label: 'Text', icon: 'nav-text' },
-  { id: 'photos', label: 'Photos', icon: 'nav-photos' },
-  { id: 'uploads', label: 'Uploads', icon: 'nav-uploads' },
-  { id: 'draw', label: 'Draw', icon: 'nav-draw' },
+  { id: 'templates', label: tr("Templates"), icon: 'nav-templates' },
+  { id: 'elements', label: tr("Elements"), icon: 'nav-elements' },
+  { id: 'text', label: tr("Text"), icon: 'nav-text' },
+  { id: 'photos', label: tr("Photos"), icon: 'nav-photos' },
+  { id: 'uploads', label: tr("Uploads"), icon: 'nav-uploads' },
+  { id: 'draw', label: tr("Draw"), icon: 'nav-draw' },
   { id: 'audio', label: 'Audio', icon: 'nav-audio' },
-  { id: 'brand', label: 'Brand', icon: 'nav-brand' },
-  { id: 'layers', label: 'Layers', icon: 'nav-layers' },
+  { id: 'brand', label: tr("Brand"), icon: 'nav-brand' },
+  { id: 'layers', label: tr("Layers"), icon: 'nav-layers' },
   { id: 'apps', label: 'Tools', icon: 'nav-tools' },
 ];
 

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { listVersions, restoreVersion, saveVersion, versionSnapshot, type Version } from '../io/versions';
@@ -50,18 +51,18 @@ export default function HistoryPanel() {
         onClick={async () => {
           await saveVersion(editor.doc, 'Saved by hand');
           load();
-          editor.toast('Version saved');
+          editor.toast(tr("Version saved"));
         }}
       >
-        <Icon name="history" /> Save this moment
+        <Icon name="history" /> {tr("Save this moment")}
       </button>
-      <p className="hint">OpenTempl also keeps a version every ten minutes you spend editing. The newest 40 stay.</p>
+      <p className="hint">{tr("OpenTempl also keeps a version every ten minutes you spend editing. The newest 40 stay.")}</p>
       {list === null ? (
-        <div className="hint">Loading</div>
+        <div className="hint">{tr("Loading")}</div>
       ) : !list.length ? (
         <div className="empty">
-          <h4>No versions yet</h4>
-          <span className="hint">Keep working, or save one by hand.</span>
+          <h4>{tr("No versions yet")}</h4>
+          <span className="hint">{tr("Keep working, or save one by hand.")}</span>
         </div>
       ) : (
         list.map((v) => (
@@ -81,10 +82,10 @@ export default function HistoryPanel() {
                 await restoreVersion(editor.doc, v);
                 editor.ui.set({ selection: [], activePageId: editor.s.pageOrder[0] });
                 load();
-                editor.toast('Restored. The version before it was saved too.');
+                editor.toast(tr("Restored. The version before it was saved too."));
               }}
             >
-              Restore
+              {tr("Restore")}
             </button>
           </div>
         ))

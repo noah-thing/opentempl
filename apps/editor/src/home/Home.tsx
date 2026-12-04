@@ -1,3 +1,5 @@
+import { t as tr } from '../i18n';
+import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Wordmark } from '../ui/Logo';
 import { Credit, GitHubLink, SHOW_SOURCE } from '../ui/Credit';
@@ -36,10 +38,10 @@ const BLANKS = [
 
 function ago(t: number) {
   const s = (Date.now() - t) / 1000;
-  if (s < 60) return 'just now';
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  if (s < 86400 * 7) return `${Math.floor(s / 86400)} d ago`;
+  if (s < 60) return tr('just now');
+  if (s < 3600) return tr('{n} min ago', { n: Math.floor(s / 60) });
+  if (s < 86400) return tr('{n} h ago', { n: Math.floor(s / 3600) });
+  if (s < 86400 * 7) return tr('{n} d ago', { n: Math.floor(s / 86400) });
   return new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
@@ -140,35 +142,36 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
       }}
     >
       <header ref={barRef} className={`home-top ${onHero ? 'is-on-hero' : ''}`}>
-        <a className="home-brand" href="#/" aria-label="OpenTempl home">
+        <a className="home-brand" href="#/" aria-label={tr("OpenTempl home")}>
           <Wordmark size={21} />
         </a>
         <nav className="home-nav">
-          <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>Templates</button>
-          <a href="#/generate">Generate</a>
-          {DESKTOP_LINK ? <a href="/download">Desktop app</a> : null}
-          <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>Your designs</button>
+          <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>{tr("Templates")}</button>
+          <a href="#/generate">{tr("Generate")}</a>
+          {DESKTOP_LINK ? <a href="/download">{tr("Desktop app")}</a> : null}
+          <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>{tr("Your designs")}</button>
         </nav>
         <div className="grow" />
         <span className="home-gh">
           <GitHubLink />
         </span>
+        <LanguageSwitch />
         <button className="btn btn-outline home-open" onClick={openPicked}>
-          <Icon name="folder" /> Open a file
+          <Icon name="folder" /> {tr("Open a file")}
         </button>
         <a className="btn btn-primary" href="#/start">
-          Start designing
+          {tr("Start designing")}
         </a>
-        <button className="home-menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+        <button className="home-menu-btn" aria-label={tr("Menu")} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
           <Icon name={menu ? 'close' : 'menu'} />
         </button>
         {menu ? (
           <nav className="home-sheet" onClick={() => setMenu(false)}>
-            <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>Templates</button>
-            <a href="#/generate">Generate</a>
-            <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>Your designs</button>
-            <button onClick={openPicked}>Open a file</button>
-            {DESKTOP_LINK ? <a href="/download">Desktop app</a> : null}
+            <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>{tr("Templates")}</button>
+            <a href="#/generate">{tr("Generate")}</a>
+            <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>{tr("Your designs")}</button>
+            <button onClick={openPicked}>{tr("Open a file")}</button>
+            {DESKTOP_LINK ? <a href="/download">{tr("Desktop app")}</a> : null}
             {SHOW_SOURCE ? (
               <a href={REPO_URL} target="_blank" rel="noreferrer">
                 GitHub
@@ -188,21 +191,23 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
                 <Icon name="image" size={22} />
                 <Icon name="present" size={22} />
               </div>
-              <h1>Design that’s free, open and yours.</h1>
+              <h1>{tr("Design that’s free, open and yours.")}</h1>
               <p>
-                Posters, posts, slides and menus. {total || 'Hundreds of'} templates, an editor that runs on your computer, and nothing behind a paywall.
+                {tr('Posters, posts, slides and menus. {n} templates, an editor that runs on your computer, and nothing behind a paywall.', {
+                  n: total || tr('Hundreds of'),
+                })}
               </p>
               <div className="hero-actions">
                 <a className="hero-btn" href="#/start">
-                  Start designing
+                  {tr("Start designing")}
                 </a>
                 <button className="hero-btn is-ghost" onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>
-                  Browse templates
+                  {tr("Browse templates")}
                 </button>
               </div>
               {DESKTOP_LINK ? (
                 <a className="hero-desktop" href="/download">
-                  <Icon name="download" size={15} /> Desktop app for Mac, Windows and Linux
+                  <Icon name="download" size={15} /> {tr("Desktop app for Mac, Windows and Linux")}
                 </a>
               ) : null}
               <div className="hero-credit">
@@ -220,24 +225,24 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
                 wallRef.current?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              <label htmlFor="hero-q">What are you making?</label>
+              <label htmlFor="hero-q">{tr("What are you making?")}</label>
               <div className="hero-ask-row">
-                <input id="hero-q" value={tq} onChange={(e) => setTq(e.target.value)} placeholder="A gig poster, a menu" autoComplete="off" />
-                <button aria-label="Find templates">
+                <input id="hero-q" value={tq} onChange={(e) => setTq(e.target.value)} placeholder={tr("A gig poster, a menu")} autoComplete="off" />
+                <button aria-label={tr("Find templates")}>
                   <Step dir={1} />
                 </button>
               </div>
             </form>
             <div className="hero-col">
               <span className="hero-n">01</span>
-              <b>Start blank</b>
+              <b>{tr("Start blank")}</b>
               <div className="hero-blanks">
                 {BLANKS.map(([id, name]) => (
                   <button key={id} onClick={() => navigate(`/new?format=${id}`)}>
                     {name}
                   </button>
                 ))}
-                <button onClick={() => setCustom((c) => !c)}>Custom</button>
+                <button onClick={() => setCustom((c) => !c)}>{tr("Custom")}</button>
               </div>
               {custom ? (
                 <form
@@ -247,23 +252,23 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
                     navigate(`/new?w=${cw}&h=${ch}`);
                   }}
                 >
-                  <input value={cw} onChange={(e) => setCw(Number(e.target.value) || 0)} aria-label="Width in pixels" />
+                  <input value={cw} onChange={(e) => setCw(Number(e.target.value) || 0)} aria-label={tr("Width in pixels")} />
                   <span>×</span>
-                  <input value={ch} onChange={(e) => setCh(Number(e.target.value) || 0)} aria-label="Height in pixels" />
-                  <button>Create</button>
+                  <input value={ch} onChange={(e) => setCh(Number(e.target.value) || 0)} aria-label={tr("Height in pixels")} />
+                  <button>{tr("Create")}</button>
                 </form>
               ) : null}
             </div>
             <div className="hero-col">
               <span className="hero-n">02</span>
-              <b>{total || 'Hundreds of'} templates</b>
-              <span>In {vibeOrder.length || 'many'} vibes, from Swiss grids to pixel art. Every part can be changed.</span>
-              {usage && usage.installs30d >= SHOW_USAGE_FROM ? <span>Used by {usage.installs30d.toLocaleString('en')} people this month.</span> : null}
+              <b>{tr('{n} templates', { n: total || tr('Hundreds of') })}</b>
+              <span>{tr('In {n} vibes, from Swiss grids to pixel art. Every part can be changed.', { n: vibeOrder.length || tr('many') })}</span>
+              {usage && usage.installs30d >= SHOW_USAGE_FROM ? <span>{tr('Used by {n} people this month.', { n: usage.installs30d.toLocaleString('en') })}</span> : null}
             </div>
             <div className="hero-col">
               <span className="hero-n">03</span>
-              <b>Yours, offline</b>
-              <span>No account, no paywall. Open source, and what you make stays on this computer.</span>
+              <b>{tr("Yours, offline")}</b>
+              <span>{tr("No account, no paywall. Open source, and what you make stays on this computer.")}</span>
             </div>
           </div>
         </div>
@@ -272,22 +277,22 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
       <main>
         <section className="home-section" id="your-designs">
           <div className="home-section-head">
-            <h2>Your designs</h2>
+            <h2>{tr("Your designs")}</h2>
             <div className="row">
               {designs?.some((d) => d.starred) ? (
                 <div className="chips">
                   <button className={`chip ${!starredOnly ? 'is-on' : ''}`} onClick={() => setStarredOnly(false)}>
-                    All
+                    {tr("All")}
                   </button>
                   <button className={`chip ${starredOnly ? 'is-on' : ''}`} onClick={() => setStarredOnly(true)}>
-                    Starred
+                    {tr("Starred")}
                   </button>
                 </div>
               ) : null}
               {designs?.length ? (
                 <div className="field home-search">
                   <Icon name="search" />
-                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your designs" />
+                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Search your designs")} />
                 </div>
               ) : null}
             </div>
@@ -307,11 +312,11 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
           <section className="home-section looks-band">
             <div className="home-section-head">
               <div>
-                <h2>Generate</h2>
-                <p className="muted">Thirty two styles taken from real print work. Pick one, say what it is for, and it is made in that style with your own words.</p>
+                <h2>{tr("Generate")}</h2>
+                <p className="muted">{tr("Thirty two styles taken from real print work. Pick one, say what it is for, and it is made in that style with your own words.")}</p>
               </div>
               <a className="text-link" href="#/generate">
-                All styles
+                {tr("All styles")}
               </a>
             </div>
             <div className="looks-strip">
@@ -336,7 +341,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
 
         <section className="home-section" ref={wallRef}>
           <div className="home-section-head">
-            <h2>Templates</h2>
+            <h2>{tr("Templates")}</h2>
             {query ? (
               <button className="chip is-on" onClick={() => setTq('')}>
                 “{tq.trim()}” <Icon name="close" size={12} />
@@ -360,7 +365,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
                 </span>
                 <span className="wall-meta">
                   <b>{t.name}</b>
-                  <span>Classics</span>
+                  <span>{tr("Classics")}</span>
                 </span>
               </button>
             ))}
@@ -373,11 +378,11 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
             <Subscribe source="footer" />
           </div>
           <Wordmark size={15} />
-          <span>Free and open source. Everything you make stays on this computer.</span>
+          <span>{tr("Free and open source. Everything you make stays on this computer.")}</span>
           <span className="grow" />
           {DESKTOP_LINK ? (
             <a className="home-foot-link" href="/download">
-              Desktop app
+              {tr("Desktop app")}
             </a>
           ) : null}
           <GitHubLink label />
@@ -386,7 +391,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
       </main>
       {drop ? (
         <div className="home-drop">
-          <span>Drop an .opentempl file, PDF or PowerPoint file to open it</span>
+          <span>{tr("Drop an .opentempl file, PDF or PowerPoint file to open it")}</span>
         </div>
       ) : null}
     </div>
@@ -556,13 +561,13 @@ function DesignCard({ d }: { d: DesignEntry }) {
     };
   }, [d.id, d.updatedAt]);
   const items: MenuItem[] = [
-    { label: 'Open', icon: 'file', onClick: () => navigate(`/d/${d.id}`) },
-    { label: 'Rename', icon: 'text', onClick: () => setRenaming(true) },
-    { label: 'Make a copy', icon: 'duplicate', onClick: () => duplicateDesign(d.id) },
+    { label: tr("Open"), icon: 'file', onClick: () => navigate(`/d/${d.id}`) },
+    { label: tr("Rename"), icon: 'text', onClick: () => setRenaming(true) },
+    { label: tr("Make a copy"), icon: 'duplicate', onClick: () => duplicateDesign(d.id) },
     { label: d.starred ? 'Unstar' : 'Star', icon: 'star', onClick: () => updateEntry(d.id, { starred: !d.starred }) },
     { separator: true },
     {
-      label: 'Delete',
+      label: tr("Delete"),
       icon: 'trash',
       danger: true,
       onClick: () => {
@@ -610,7 +615,7 @@ function DesignCard({ d }: { d: DesignEntry }) {
             {d.width} × {d.height} · {d.pages} {d.pages === 1 ? 'page' : 'pages'} · {ago(d.updatedAt)}
           </div>
         </div>
-        <button className="icon-btn" onClick={(e) => setMenu((e.currentTarget as HTMLElement).getBoundingClientRect())} title="More">
+        <button className="icon-btn" onClick={(e) => setMenu((e.currentTarget as HTMLElement).getBoundingClientRect())} title={tr("More")}>
           <Icon name="more" />
         </button>
       </div>

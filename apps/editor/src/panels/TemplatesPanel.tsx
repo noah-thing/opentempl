@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { blended, byScore, loadPackTemplate, loadTemplateIndex, thumbUrl, type TemplateIndex } from '../templates/packs';
 import { useEditor } from '../editor/Editor';
@@ -13,7 +14,7 @@ import { Menu, Popover, usePopover } from '../ui/Popover';
 // Applying a template: the template is rescaled to this design's size, then its
 // pages either replace an empty current page or are added after it.
 async function applyTemplate(editor: ReturnType<typeof useEditor>, t: Template) {
-  editor.toast('Laying out the template');
+  editor.toast(tr("Laying out the template"));
   const { snapshot, assets } = await t.build();
   const W = editor.s.meta.width;
   const H = editor.s.meta.height;
@@ -71,17 +72,17 @@ export default function TemplatesPanel() {
   const cats = [...new Set(list.map((t) => t.category))];
   return (
     <>
-      <Search value={q} onChange={setQ} placeholder="Search templates" />
+      <Search value={q} onChange={setQ} placeholder={tr("Search templates")} />
       <div className="chips" style={{ margin: '10px 0 4px' }}>
         <button className={`chip ${!onlyFit ? 'is-on' : ''}`} onClick={() => setOnlyFit(false)}>
-          All sizes
+          {tr("All sizes")}
         </button>
         <button className={`chip ${onlyFit ? 'is-on' : ''}`} onClick={() => setOnlyFit(true)}>
-          Fits this design
+          {tr("Fits this design")}
         </button>
       </div>
       <p className="hint" style={{ margin: '6px 0 0' }}>
-        Any template adapts to your page size. Click to add it.
+        {tr("Any template adapts to your page size. Click to add it.")}
       </p>
       {vibes.length ? (
         <>
@@ -97,7 +98,7 @@ export default function TemplatesPanel() {
               <Menu
                 onClose={vibeMenu.close}
                 items={[
-                  { label: 'Every vibe', checked: vibe === 'all', onClick: () => setVibe('all') },
+                  { label: tr("Every vibe"), checked: vibe === 'all', onClick: () => setVibe('all') },
                   ...vibes.map(([id, v]) => ({ label: v.name, checked: vibe === id, onClick: () => setVibe(id) })),
                 ]}
               />
@@ -121,7 +122,7 @@ export default function TemplatesPanel() {
           </div>
           {vibe === 'all' && !q && lib.length > 60 ? <p className="hint">Pick a vibe or search to see all {lib.length}.</p> : null}
           <div className="panel-section">
-            <h3>Classics</h3>
+            <h3>{tr("Classics")}</h3>
           </div>
         </>
       ) : null}

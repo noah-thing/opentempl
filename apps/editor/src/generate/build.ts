@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Asset, DesignSnapshot, Element, ImageElement, Page, TextElement } from '../doc/types';
 import { makeImage, makeShape, makeText, NO_EFFECT } from '../doc/factory';
 import { newId } from '../doc/design';
@@ -48,7 +49,7 @@ export async function layerElements(result: LayerResult, look: Look | null, W: n
   const elements: Element[] = [];
   const bg = await prepareImage(result.background, 'Background');
   assets.push(bg);
-  elements.push(makeImage({ assetId: bg.id, x: 0, y: 0, w: W, h: H, crop: coverCrop(bg.width, bg.height, W, H), name: 'Background' }) as ImageElement);
+  elements.push(makeImage({ assetId: bg.id, x: 0, y: 0, w: W, h: H, crop: coverCrop(bg.width, bg.height, W, H), name: tr("Background") }) as ImageElement);
   // The picture is stretched to cover the page: map image pixels to page units the same way.
   const crop = coverCrop(result.width, result.height, W, H);
   const sx = W / (result.width * crop.w), sy = H / (result.height * crop.h);

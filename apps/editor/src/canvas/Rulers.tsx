@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useRef } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useUI } from '../editor/hooks';
@@ -146,9 +147,9 @@ export function Rulers() {
 
   return (
     <>
-      <canvas ref={top} className="ruler ruler-top" onPointerDown={startGuide('y')} title="Drag down to add a guide" />
-      <canvas ref={left} className="ruler ruler-left" onPointerDown={startGuide('x')} title="Drag right to add a guide" />
-      <button className="ruler-corner" title="Clear guides on this page" onClick={() => active && editor.ui.set({ pageGuides: { ...editor.state.pageGuides, [active]: { x: [], y: [] } } })} />
+      <canvas ref={top} className="ruler ruler-top" onPointerDown={startGuide('y')} title={tr("Drag down to add a guide")} />
+      <canvas ref={left} className="ruler ruler-left" onPointerDown={startGuide('x')} title={tr("Drag right to add a guide")} />
+      <button className="ruler-corner" title={tr("Clear guides on this page")} onClick={() => active && editor.ui.set({ pageGuides: { ...editor.state.pageGuides, [active]: { x: [], y: [] } } })} />
     </>
   );
 }

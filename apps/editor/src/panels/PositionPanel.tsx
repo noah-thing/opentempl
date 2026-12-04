@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -43,13 +44,13 @@ export default function PositionPanel() {
   const sel = useUI((s) => s.selection);
   const els = useDoc((s) => sel.map((id) => s.elements[id]).filter(Boolean)) as Element[];
   const [ratio, setRatio] = useState(true);
-  if (!els.length) return <div className="hint">Select something to arrange it.</div>;
+  if (!els.length) return <div className="hint">{tr("Select something to arrange it.")}</div>;
   const one = els.length === 1 ? els[0] : null;
   const multi = els.length > 1 && !editor.isGrouped();
 
   return (
     <>
-      <Section title="Layer order">
+      <Section title={tr("Layer order")}>
         <div className="grid-2">
           <button className="btn btn-outline" onClick={() => editor.reorder('forward')}>
             <Icon name="forward" /> Forward
@@ -58,10 +59,10 @@ export default function PositionPanel() {
             <Icon name="backward" /> Backward
           </button>
           <button className="btn btn-outline" onClick={() => editor.reorder('front')}>
-            <Icon name="front" /> To front
+            <Icon name="front" /> {tr("To front")}
           </button>
           <button className="btn btn-outline" onClick={() => editor.reorder('back')}>
-            <Icon name="back" /> To back
+            <Icon name="back" /> {tr("To back")}
           </button>
         </div>
       </Section>
@@ -98,7 +99,7 @@ export default function PositionPanel() {
       </Section>
       {one ? (
         <Section
-          title="Size and position"
+          title={tr("Size and position")}
           action={
             <button onClick={() => setRatio((r) => !r)} style={{ color: ratio ? 'var(--cobalt)' : undefined }}>
               {ratio ? 'Ratio locked' : 'Ratio free'}
@@ -142,24 +143,24 @@ export default function PositionPanel() {
                 editor.update(one.id, { rotation: (one.rotation + 90) % 360 });
               }}
             >
-              <Icon name="rotate" /> Turn 90°
+              <Icon name="rotate" /> {tr("Turn 90°")}
             </button>
           </div>
         </Section>
       ) : null}
       {one && (one.type === 'image' || one.type === 'svg' || one.type === 'chart' || one.type === 'draw' || one.type === 'shape') ? (
-        <Section title="Alternative text">
+        <Section title={tr("Alternative text")}>
           <textarea
             defaultValue={one.alt ?? ''}
             key={one.id}
-            placeholder="Describe this for people using screen readers. It travels with SVG and PDF exports."
+            placeholder={tr("Describe this for people using screen readers. It travels with SVG and PDF exports.")}
             onBlur={(e) => editor.update(one.id, { alt: e.target.value.trim() || undefined })}
             onKeyDown={(e) => e.stopPropagation()}
             style={{ width: '100%', height: 72, borderRadius: 10, border: 0, boxShadow: 'inset 0 0 0 1px var(--line)', padding: 10, resize: 'vertical', background: 'var(--sheet)' }}
           />
         </Section>
       ) : null}
-      <Section title="Lock">
+      <Section title={tr("Lock")}>
         <button className="btn btn-outline btn-block" onClick={() => editor.toggleLock()}>
           <Icon name={els.every((e) => e.locked) ? 'unlock' : 'lock'} /> {els.every((e) => e.locked) ? 'Unlock' : 'Lock in place'}
         </button>

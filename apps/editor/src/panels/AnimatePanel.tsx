@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -72,7 +73,7 @@ export default function AnimatePanel() {
   return (
     <>
       {el ? (
-        <Section title="Selected element">
+        <Section title={tr("Selected element")}>
           <div className="effect-grid">
             {ANIMATIONS.map((a) => (
               <button
@@ -97,9 +98,9 @@ export default function AnimatePanel() {
           ) : null}
         </Section>
       ) : null}
-      <Section title="Whole page">
+      <Section title={tr("Whole page")}>
         <p className="hint" style={{ margin: '0 0 8px' }}>
-          Every element enters in reading order, one after another.
+          {tr("Every element enters in reading order, one after another.")}
         </p>
         <div className="chips">
           {ANIMATIONS.map((a) => (
@@ -109,7 +110,7 @@ export default function AnimatePanel() {
           ))}
         </div>
         <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => editor.ui.set({ presenting: true, presentStart: editor.s.pageOrder.indexOf(pageId ?? '') })}>
-          Preview in Present mode
+          {tr("Preview in Present mode")}
         </button>
       </Section>
     </>

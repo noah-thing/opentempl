@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -193,7 +194,7 @@ export function Viewport() {
         ))}
         {view === 'scroll' ? (
           <button className="add-page" style={{ width: meta.w * zoom }} onClick={() => editor.addPage(pageOrder[pageOrder.length - 1])}>
-            <Icon name="plus" /> Add page
+            <Icon name="plus" /> {tr("Add page")}
           </button>
         ) : null}
       </div>
@@ -212,27 +213,27 @@ function PageBlock({ pageId, index, total, zoom, active }: { pageId: Id; index: 
         <input
           className="name"
           value={name}
-          placeholder="Add page title"
+          placeholder={tr("Add page title")}
           onChange={(e) => editor.doc.updatePage(pageId, { name: e.target.value })}
           onKeyDown={(e) => e.stopPropagation()}
         />
         <div className="actions">
-          <button className="icon-btn" title="Move up" disabled={index === 0} onClick={() => editor.doc.movePage(pageId, index - 1)}>
+          <button className="icon-btn" title={tr("Move up")} disabled={index === 0} onClick={() => editor.doc.movePage(pageId, index - 1)}>
             <Icon name="chevron-up" />
           </button>
-          <button className="icon-btn" title="Move down" disabled={index === total - 1} onClick={() => editor.doc.movePage(pageId, index + 1)}>
+          <button className="icon-btn" title={tr("Move down")} disabled={index === total - 1} onClick={() => editor.doc.movePage(pageId, index + 1)}>
             <Icon name="chevron-down" />
           </button>
           <button className="icon-btn" title={hidden ? 'Show page in present and export' : 'Hide page from present and export'} onClick={() => editor.doc.updatePage(pageId, { hidden: !hidden })}>
             <Icon name={hidden ? 'eye-off' : 'eye'} />
           </button>
-          <button className="icon-btn" title="Duplicate page" onClick={() => editor.duplicatePage(pageId)}>
+          <button className="icon-btn" title={tr("Duplicate page")} onClick={() => editor.duplicatePage(pageId)}>
             <Icon name="duplicate" />
           </button>
-          <button className="icon-btn" title="Delete page" disabled={total <= 1} onClick={() => editor.deletePage(pageId)}>
+          <button className="icon-btn" title={tr("Delete page")} disabled={total <= 1} onClick={() => editor.deletePage(pageId)}>
             <Icon name="trash" />
           </button>
-          <button className="icon-btn" title="Add page after" onClick={() => editor.addPage(pageId)}>
+          <button className="icon-btn" title={tr("Add page after")} onClick={() => editor.addPage(pageId)}>
             <Icon name="page-add" />
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import JSZip from 'jszip';
 import { createDesign } from './designs';
 import { newId } from '../doc/design';
@@ -123,7 +124,7 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
       const blip = first(bg, 'a', 'blip');
       if (blip) {
         const asset = await mediaAsset(ctx, r[blip.getAttributeNS(NS.r, 'embed') ?? ''] ?? '');
-        if (asset) add([makeImage({ assetId: asset.id, x: 0, y: 0, w: W, h: H, locked: true, name: 'Slide background' })]);
+        if (asset) add([makeImage({ assetId: asset.id, x: 0, y: 0, w: W, h: H, locked: true, name: tr("Slide background") })]);
       }
       break;
     }

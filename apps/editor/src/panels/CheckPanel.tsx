@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import type { Element } from '../doc/types';
 import { useEditor } from '../editor/Editor';
@@ -7,11 +8,11 @@ import { Icon } from '../ui/icons';
 import { Section } from './controls';
 
 const GROUPS: { kind: IssueKind; title: string; icon: string }[] = [
-  { kind: 'contrast', title: 'Hard to read', icon: 'eye' },
-  { kind: 'tiny', title: 'Small text', icon: 'text' },
+  { kind: 'contrast', title: tr("Hard to read"), icon: 'eye' },
+  { kind: 'tiny', title: tr("Small text"), icon: 'text' },
   { kind: 'soft', title: 'Soft photos', icon: 'image' },
-  { kind: 'alt', title: 'Alt text', icon: 'comment' },
-  { kind: 'offpage', title: 'Off the page', icon: 'page' },
+  { kind: 'alt', title: tr("Alt text"), icon: 'comment' },
+  { kind: 'offpage', title: tr("Off the page"), icon: 'page' },
   { kind: 'empty', title: 'Empty text boxes', icon: 'text' },
 ];
 
@@ -43,8 +44,8 @@ export default function CheckPanel() {
   if (!issues.length)
     return (
       <div className="empty">
-        <h4>Nothing to fix</h4>
-        <span className="hint">Text is readable, photos are sharp and have alt text.</span>
+        <h4>{tr("Nothing to fix")}</h4>
+        <span className="hint">{tr("Text is readable, photos are sharp and have alt text.")}</span>
       </div>
     );
 
@@ -82,14 +83,14 @@ function IssueRow({ issue, page, onShow, onFix }: { issue: Issue; page: number; 
   const [alt, setAlt] = useState('');
   return (
     <div className={`issue is-${issue.severity}`}>
-      <button className="issue-text" onClick={onShow} title="Show it">
+      <button className="issue-text" onClick={onShow} title={tr("Show it")}>
         <span className="issue-page">p{page}</span>
         {issue.text}
       </button>
       {issue.kind === 'alt' ? (
         <div className="field" style={{ height: 32, marginTop: 6 }}>
           <input
-            placeholder="Describe it in a few words"
+            placeholder={tr("Describe it in a few words")}
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
             onKeyDown={(e) => {

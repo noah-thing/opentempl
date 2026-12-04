@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import { Icon } from '../ui/icons';
@@ -20,8 +21,8 @@ export default function CommentsPanel() {
       <div className="row-between" style={{ margin: '12px 0' }}>
         <span className="label">{list.length} {list.length === 1 ? 'thread' : 'threads'}</span>
         <label className="row" style={{ gap: 8, fontSize: 12 }}>
-          <button className={`switch ${showResolved ? 'is-on' : ''}`} onClick={() => editor.ui.set({ showResolved: !showResolved })} aria-label="Show resolved" />
-          Show resolved
+          <button className={`switch ${showResolved ? 'is-on' : ''}`} onClick={() => editor.ui.set({ showResolved: !showResolved })} aria-label={tr("Show resolved")} />
+          {tr("Show resolved")}
         </label>
       </div>
       {list.length ? (

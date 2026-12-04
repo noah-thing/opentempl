@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { TableElement } from '../doc/types';
@@ -8,7 +9,7 @@ export default function TablePanel() {
   const editor = useEditor();
   const sel = useUI((s) => s.selection);
   const el = useDoc((s) => s.elements[sel[0]]) as TableElement | undefined;
-  if (!el || el.type !== 'table') return <div className="hint">Select a table to edit it.</div>;
+  if (!el || el.type !== 'table') return <div className="hint">{tr("Select a table to edit it.")}</div>;
   const set = (p: Partial<TableElement>) => editor.update(el.id, p);
   const resize = (rows: number, cols: number) => {
     const cells = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => el.cells[r]?.[c] ?? ''));
@@ -36,7 +37,7 @@ export default function TablePanel() {
       }}
     >
       <p className="hint" style={{ margin: '0 0 10px' }}>
-        Edit cells here, or paste a range from a spreadsheet.
+        {tr("Edit cells here, or paste a range from a spreadsheet.")}
       </p>
       <div className="table-grid">
         <table style={{ borderCollapse: 'collapse', tableLayout: 'fixed', width: '100%', minWidth: el.cols * 56 }}>
@@ -61,20 +62,20 @@ export default function TablePanel() {
       </div>
       <div style={{ marginTop: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
         <button className="btn btn-sm btn-outline" onClick={() => resize(el.rows + 1, el.cols)}>
-          <Icon name="plus" size={12} /> Row
+          <Icon name="plus" size={12} /> {tr("Row")}
         </button>
         <button className="btn btn-sm btn-outline" disabled={el.rows < 2} onClick={() => resize(el.rows - 1, el.cols)}>
-          <Icon name="minus" size={12} /> Row
+          <Icon name="minus" size={12} /> {tr("Row")}
         </button>
         <button className="btn btn-sm btn-outline" onClick={() => resize(el.rows, el.cols + 1)}>
-          <Icon name="plus" size={12} /> Column
+          <Icon name="plus" size={12} /> {tr("Column")}
         </button>
         <button className="btn btn-sm btn-outline" disabled={el.cols < 2} onClick={() => resize(el.rows, el.cols - 1)}>
-          <Icon name="minus" size={12} /> Column
+          <Icon name="minus" size={12} /> {tr("Column")}
         </button>
       </div>
-      <Section title="Style">
-        <span className="label">Text size</span>
+      <Section title={tr("Style")}>
+        <span className="label">{tr("Text size")}</span>
         <Slider value={el.fontSize} min={8} max={64} onChange={(fontSize) => set({ fontSize })} />
         <span className="label">Corners</span>
         <Slider value={el.radius} min={0} max={48} onChange={(radius) => set({ radius })} />

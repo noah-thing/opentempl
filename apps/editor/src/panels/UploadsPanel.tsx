@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { importFiles, pickFiles } from '../io/upload';
@@ -41,17 +42,17 @@ export default function UploadsPanel() {
           importFiles(editor, [...e.dataTransfer.files]);
         }}
       >
-        <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Drop photos and videos here</div>
+        <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>{tr("Drop photos and videos here")}</div>
         <div className="hint" style={{ marginBottom: 12 }}>
-          PNG, JPG, WebP, GIF, SVG, MP4, MOV and WebM. They stay on this device.
+          {tr("PNG, JPG, WebP, GIF, SVG, MP4, MOV and WebM. They stay on this device.")}
         </div>
         <button className="btn btn-ink" onClick={async () => importFiles(editor, await pickFiles())}>
-          <Icon name="upload" /> Upload files
+          <Icon name="upload" /> {tr("Upload files")}
         </button>
       </div>
-      <Section title="Your uploads">
+      <Section title={tr("Your uploads")}>
         {items === null ? (
-          <div className="hint">Loading</div>
+          <div className="hint">{tr("Loading")}</div>
         ) : items.length ? (
           <div className="grid-2">
             {items.map((a) => (
@@ -69,7 +70,7 @@ export default function UploadsPanel() {
                 />
                 <button
                   className="icon-btn"
-                  title="Remove from uploads"
+                  title={tr("Remove from uploads")}
                   onClick={() => removeUpload(a.id)}
                   style={{ position: 'absolute', top: 4, right: 4, background: 'rgba(255,255,255,.9)', width: 26, height: 26 }}
                 >
@@ -79,12 +80,12 @@ export default function UploadsPanel() {
             ))}
           </div>
         ) : (
-          <p className="hint">Nothing yet. Uploads appear here and in every design.</p>
+          <p className="hint">{tr("Nothing yet. Uploads appear here and in every design.")}</p>
         )}
       </Section>
-      <Section title="Your fonts">
+      <Section title={tr("Your fonts")}>
         <p className="hint" style={{ margin: '0 0 8px' }}>
-          Add a font file you own. It works in every design on this device.
+          {tr("Add a font file you own. It works in every design on this device.")}
         </p>
         <button
           className="btn btn-outline btn-block"
@@ -101,7 +102,7 @@ export default function UploadsPanel() {
             setFonts(await listCustomFonts());
           }}
         >
-          <Icon name="font" /> Upload a font
+          <Icon name="font" /> {tr("Upload a font")}
         </button>
         {fonts.map((f) => (
           <div key={f} className="menu-item" style={{ fontFamily: `"${f}"`, fontSize: 17 }}>

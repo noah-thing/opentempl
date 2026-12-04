@@ -1,3 +1,5 @@
+import { t as tr } from '../i18n';
+import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { useEffect, useMemo, useState } from 'react';
 import { navigate } from '../App';
 import { FORMATS, type Format } from '../doc/formats';
@@ -17,21 +19,21 @@ const GROUPS = ['Social', 'Print', 'Slides', 'Video', 'Web', 'Personal'];
 // What the editor does, in the order people reach for it. `panel` opens that rail
 // panel in a fresh design; tools without one start a blank design.
 const TOOLS: { icon: string; name: string; text: string; panel?: string }[] = [
-  { icon: 'templates', name: 'Templates', text: '337 templates in 34 styles. Every part can be changed.', panel: 'templates' },
-  { icon: 'text', name: 'Text', text: 'Headings, text styles and the whole Google Fonts library.', panel: 'text' },
-  { icon: 'photos', name: 'Photos', text: 'A free photo library, and your own pictures.', panel: 'photos' },
-  { icon: 'elements', name: 'Elements', text: 'Shapes, lines, icons, stickers and frames.', panel: 'elements' },
-  { icon: 'draw', name: 'Draw', text: 'Pen, marker and highlighter, right on the page.', panel: 'draw' },
-  { icon: 'chart', name: 'Charts and tables', text: 'Bar, line and pie charts and tables that stay editable.', panel: 'apps' },
-  { icon: 'wand', name: 'Remove background', text: 'Cut people and objects out of photos.', panel: 'apps' },
-  { icon: 'qr', name: 'QR codes', text: 'A code for any link, in your colours.', panel: 'apps' },
-  { icon: 'brand', name: 'Brand kit', text: 'Your colours, fonts and logos in one place.', panel: 'brand' },
-  { icon: 'video', name: 'Video and music', text: 'Clips, sound and a timeline for designs that move.', panel: 'audio' },
-  { icon: 'bulk', name: 'Bulk create', text: 'One page per spreadsheet row: name tags, certificates.', panel: 'apps' },
-  { icon: 'upload', name: 'Open PDF and PowerPoint', text: 'Bring in a file and keep editing it.', panel: 'uploads' },
-  { icon: 'present', name: 'Present', text: 'Slides full screen, with speaker notes on a second screen.' },
-  { icon: 'users', name: 'Work together', text: 'Edit live with others through a share link.' },
-  { icon: 'download', name: 'Export', text: 'PNG, JPG, PDF, SVG, PowerPoint and GIF.' },
+  { icon: 'templates', name: tr("Templates"), text: tr("337 templates in 34 styles. Every part can be changed."), panel: 'templates' },
+  { icon: 'text', name: tr("Text"), text: tr("Headings, text styles and the whole Google Fonts library."), panel: 'text' },
+  { icon: 'photos', name: tr("Photos"), text: tr("A free photo library, and your own pictures."), panel: 'photos' },
+  { icon: 'elements', name: tr("Elements"), text: tr("Shapes, lines, icons, stickers and frames."), panel: 'elements' },
+  { icon: 'draw', name: tr("Draw"), text: tr("Pen, marker and highlighter, right on the page."), panel: 'draw' },
+  { icon: 'chart', name: tr("Charts and tables"), text: tr("Bar, line and pie charts and tables that stay editable."), panel: 'apps' },
+  { icon: 'wand', name: tr("Remove background"), text: tr("Cut people and objects out of photos."), panel: 'apps' },
+  { icon: 'qr', name: tr("QR codes"), text: tr("A code for any link, in your colours."), panel: 'apps' },
+  { icon: 'brand', name: tr("Brand kit"), text: tr("Your colours, fonts and logos in one place."), panel: 'brand' },
+  { icon: 'video', name: tr("Video and music"), text: tr("Clips, sound and a timeline for designs that move."), panel: 'audio' },
+  { icon: 'bulk', name: tr("Bulk create"), text: tr("One page per spreadsheet row: name tags, certificates."), panel: 'apps' },
+  { icon: 'upload', name: tr("Open PDF and PowerPoint"), text: tr("Bring in a file and keep editing it."), panel: 'uploads' },
+  { icon: 'present', name: tr("Present"), text: tr("Slides full screen, with speaker notes on a second screen.") },
+  { icon: 'users', name: tr("Work together"), text: tr("Edit live with others through a share link.") },
+  { icon: 'download', name: tr("Export"), text: tr("PNG, JPG, PDF, SVG, PowerPoint and GIF.") },
 ];
 
 function size(f: Format) {
@@ -51,7 +53,7 @@ export function Start() {
   const [h, setH] = useState(900);
 
   useEffect(() => {
-    document.title = 'Start a design · OpenTempl';
+    document.title = `${tr('Start a design')} · OpenTempl`;
     loadTemplateIndex().then(setIndex);
   }, []);
 
@@ -71,26 +73,28 @@ export function Start() {
   return (
     <div className="home start">
       <header className="home-top">
-        <a className="home-brand" href="#/" aria-label="OpenTempl home">
+        <a className="home-brand" href="#/" aria-label={tr("OpenTempl home")}>
           <Wordmark size={21} />
         </a>
         <nav className="home-nav">
-          <a href="#/templates">Templates</a>
-          <a href="#/generate">Generate</a>
+          <a href="#/templates">{tr("Templates")}</a>
+          <a href="#/generate">{tr("Generate")}</a>
         </nav>
+        <div className="grow" />
+        <LanguageSwitch />
       </header>
 
       <main>
         <section className="start-head">
-          <h1>Start a design</h1>
-          <p>Pick a size and you get a blank page. Every size can be changed later, and any template can start you off.</p>
+          <h1>{tr("Start a design")}</h1>
+          <p>{tr("Pick a size and you get a blank page. Every size can be changed later, and any template can start you off.")}</p>
         </section>
 
         <section className="start-block">
           <div className="start-tabs" role="tablist">
             {GROUPS.map((g) => (
               <button key={g} role="tab" aria-selected={group === g} className={`chip ${group === g ? 'is-on' : ''}`} onClick={() => setGroup(g)}>
-                {g}
+                {tr(g)}
               </button>
             ))}
           </div>
@@ -111,14 +115,14 @@ export function Start() {
                 if (w > 0 && h > 0) navigate(`/new?w=${w}&h=${h}`);
               }}
             >
-              <b>Custom size</b>
+              <b>{tr("Custom size")}</b>
               <div className="start-wh">
-                <input value={w} inputMode="numeric" onChange={(e) => setW(Number(e.target.value.replace(/\D/g, '')) || 0)} aria-label="Width in pixels" />
+                <input value={w} inputMode="numeric" onChange={(e) => setW(Number(e.target.value.replace(/\D/g, '')) || 0)} aria-label={tr("Width in pixels")} />
                 <span>×</span>
-                <input value={h} inputMode="numeric" onChange={(e) => setH(Number(e.target.value.replace(/\D/g, '')) || 0)} aria-label="Height in pixels" />
+                <input value={h} inputMode="numeric" onChange={(e) => setH(Number(e.target.value.replace(/\D/g, '')) || 0)} aria-label={tr("Height in pixels")} />
                 <span>px</span>
               </div>
-              <button className="btn btn-primary">Create</button>
+              <button className="btn btn-primary">{tr("Create")}</button>
             </form>
           </div>
         </section>
@@ -126,9 +130,9 @@ export function Start() {
         {templates.length ? (
           <section className="start-block">
             <div className="home-section-head">
-              <h2>{group} templates</h2>
+              <h2>{tr('{n} templates', { n: tr(group) })}</h2>
               <a className="text-link" href="#/templates">
-                All templates
+                {tr("All templates")}
               </a>
             </div>
             <div className="start-templates">
@@ -144,7 +148,7 @@ export function Start() {
 
         <section className="start-block">
           <div className="home-section-head">
-            <h2>Everything in the editor</h2>
+            <h2>{tr("Everything in the editor")}</h2>
           </div>
           <div className="start-tools">
             {TOOLS.map((t) => (
@@ -164,7 +168,7 @@ export function Start() {
             <Subscribe source="footer" />
           </div>
           <Wordmark size={15} />
-          <span>Free and open source. Everything you make stays on this computer.</span>
+          <span>{tr("Free and open source. Everything you make stays on this computer.")}</span>
           <span className="grow" />
           <GitHubLink label />
           <Credit />

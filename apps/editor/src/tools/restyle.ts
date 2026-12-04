@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { DesignSnapshot, Element, Fill, Id, Page } from '../doc/types';
 import { parseSvg } from '../render/ElementView';
 import { COBALT } from '../doc/colors';
@@ -19,12 +20,12 @@ export const PALETTES: Palette[] = [
   { name: 'Lingonberry', colors: ['#3A0D12', '#8E1B2C', '#D94A56', '#F2C4C0', '#FBF3F1'] },
   { name: 'Fog', colors: ['#2E3338', '#5C6670', '#9AA5AE', '#D5DBDF', '#F2F4F5'] },
   { name: 'Tram', colors: ['#101010', '#3A3A3A', '#F5C400', '#F2EFE6', '#FFFFFF'] },
-  { name: 'Pine and snow', colors: ['#0F2A24', '#24574A', '#7FA89A', '#DDE8E3', '#FBFDFC'] },
+  { name: tr("Pine and snow"), colors: ['#0F2A24', '#24574A', '#7FA89A', '#DDE8E3', '#FBFDFC'] },
   { name: 'Night bus', colors: ['#0D0221', '#261447', '#F6019D', '#FF3864', '#2DE2E6'] },
   { name: 'Clay', colors: ['#3D2B24', '#A0522D', '#D98E5F', '#EAD2BE', '#F7EFE7'] },
   { name: 'Lilac hour', colors: ['#2A2440', '#5B4B8A', '#9AA2EA', '#E0DDF7', '#FAF9FF'] },
   { name: 'Mint print', colors: ['#0B3D2E', '#1E8F6A', '#3EDD8A', '#C9F5DE', '#F4FFF9'] },
-  { name: 'Ink and paper', colors: ['#0B0B0D', '#3D3D45', '#8A8A96', '#E4E4E9', '#FFFFFF'] },
+  { name: tr("Ink and paper"), colors: ['#0B0B0D', '#3D3D45', '#8A8A96', '#E4E4E9', '#FFFFFF'] },
   { name: 'Saffron', colors: ['#2B1A05', '#B5531B', '#F29F05', '#F7D488', '#FFF8E7'] },
   { name: 'Sea glass', colors: ['#0E3B43', '#357266', '#A3BBAD', '#E4EFE9', '#F7FBF9'] },
   { name: 'Bubblegum', colors: ['#3F0D2E', '#C2185B', '#FF6FB5', '#FFD1E8', '#FFF5FA'] },
@@ -45,7 +46,7 @@ export const FONT_PAIRS: FontPair[] = [
   { name: 'Friendly', heading: 'Fredoka', headingWeight: 600, body: 'Nunito' },
   { name: 'Workshop', heading: 'Space Grotesk', headingWeight: 700, body: 'Space Mono' },
   { name: 'Gallery', heading: 'Playfair Display', headingWeight: 700, body: 'Lato' },
-  { name: 'Poster', heading: 'Bebas Neue', headingWeight: 400, body: 'Work Sans' },
+  { name: tr("Poster"), heading: 'Bebas Neue', headingWeight: 400, body: 'Work Sans' },
   { name: 'Soft serif', heading: 'DM Serif Display', headingWeight: 400, body: 'DM Sans' },
   { name: 'Loud', heading: 'Unbounded', headingWeight: 800, body: 'Manrope' },
   { name: 'Studio', heading: 'Bricolage Grotesque', headingWeight: 700, body: 'Instrument Sans' },
