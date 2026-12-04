@@ -2,6 +2,7 @@
 // direction (public/looks/looks.json) plus a sample image made from it
 // (public/looks/samples/<id>.jpg). The prompt composer turns a Look and the
 // user's brief into one long, specific prompt for an image model.
+import { t as tr } from '../i18n';
 
 export type LookFormat = 'post' | 'square' | 'story' | 'poster' | 'slide' | 'flyer';
 export type TextRole = 'headline' | 'subline' | 'details';
@@ -70,10 +71,10 @@ export function sampleUrl(id: string) {
 // Page sizes per format: what the design is, and the size the image model is asked for
 // (GPT image models want both sides divisible by 16).
 export const LOOK_FORMATS: Record<LookFormat, { name: string; width: number; height: number; formatId: string; api: string; aspect: string; zones: 'poster' | 'post' | 'story' }> = {
-  post: { name: 'Instagram post', width: 1080, height: 1350, formatId: 'ig-post', api: '1088x1360', aspect: '4:5 portrait', zones: 'post' },
-  square: { name: 'Square post', width: 1080, height: 1080, formatId: 'ig-square', api: '1024x1024', aspect: '1:1 square', zones: 'post' },
-  story: { name: 'Story', width: 1080, height: 1920, formatId: 'story', api: '1088x1936', aspect: '9:16 tall portrait', zones: 'story' },
-  poster: { name: 'Poster', width: 1123, height: 1587, formatId: 'a3-poster', api: '1152x1632', aspect: 'A3 portrait (1:1.41)', zones: 'poster' },
+  post: { name: tr("Instagram post"), width: 1080, height: 1350, formatId: 'ig-post', api: '1088x1360', aspect: '4:5 portrait', zones: 'post' },
+  square: { name: tr("Square post"), width: 1080, height: 1080, formatId: 'ig-square', api: '1024x1024', aspect: '1:1 square', zones: 'post' },
+  story: { name: tr("Story"), width: 1080, height: 1920, formatId: 'story', api: '1088x1936', aspect: '9:16 tall portrait', zones: 'story' },
+  poster: { name: tr("Poster"), width: 1123, height: 1587, formatId: 'a3-poster', api: '1152x1632', aspect: 'A3 portrait (1:1.41)', zones: 'poster' },
   flyer: { name: 'Flyer', width: 559, height: 794, formatId: 'a5-flyer', api: '1152x1632', aspect: 'A5 portrait (1:1.41)', zones: 'poster' },
   slide: { name: 'Slide', width: 1920, height: 1080, formatId: 'slides', api: '1920x1088', aspect: '16:9 landscape', zones: 'post' },
 };

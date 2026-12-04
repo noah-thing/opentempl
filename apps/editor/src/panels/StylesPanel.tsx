@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import type { ImageElement } from '../doc/types';
 import { useEditor } from '../editor/Editor';
@@ -52,20 +53,20 @@ export default function StylesPanel() {
       <div className="row-between" style={{ marginBottom: 12 }}>
         <div className="seg">
           <button className={scope === 'page' ? 'is-on' : ''} onClick={() => setScope('page')}>
-            This page
+            {tr("This page")}
           </button>
           <button className={scope === 'all' ? 'is-on' : ''} onClick={() => setScope('all')}>
-            All pages
+            {tr("All pages")}
           </button>
         </div>
         <button className="btn btn-sm btn-ink" onClick={shuffle} disabled={busy} title="A random palette and font pair">
-          <Icon name="shuffle" size={14} /> Shuffle
+          <Icon name="shuffle" size={14} /> {tr("Shuffle")}
         </button>
       </div>
       <p className="hint" style={{ margin: '0 0 6px' }}>
-        Colours swap by brightness, darkest for darkest, so text keeps its contrast. ⌘Z takes a step back.
+        {tr("Colours swap by brightness, darkest for darkest, so text keeps its contrast. ⌘Z takes a step back.")}
       </p>
-      <div className="style-now" title="Colours in use now">
+      <div className="style-now" title={tr("Colours in use now")}>
         {current
           .slice()
           .sort((a, b) => luminance(a) - luminance(b))
@@ -75,7 +76,7 @@ export default function StylesPanel() {
       </div>
 
       {kits.length ? (
-        <Section title="Your brand">
+        <Section title={tr("Your brand")}>
           {kits.map((k) => (
             <div key={k.id} className="brand-style">
               <PaletteRow name={k.name} colors={k.colors.slice(0, 6)} onClick={() => palette(k.colors)} />
@@ -85,14 +86,14 @@ export default function StylesPanel() {
                 onClick={() => fonts({ name: k.name, heading: k.fonts.heading, headingWeight: 700, body: k.fonts.body })}
                 title={`${k.fonts.heading} and ${k.fonts.body}`}
               >
-                Use its fonts
+                {tr("Use its fonts")}
               </button>
             </div>
           ))}
         </Section>
       ) : null}
 
-      <Section title="From a photo">
+      <Section title={tr("From a photo")}>
         {photo ? (
           <>
             <button
@@ -108,12 +109,12 @@ export default function StylesPanel() {
           </>
         ) : (
           <p className="hint" style={{ margin: 0 }}>
-            Put a photo on the page, or select one, and OpenTempl pulls five colours out of it.
+            {tr("Put a photo on the page, or select one, and OpenTempl pulls five colours out of it.")}
           </p>
         )}
       </Section>
 
-      <Section title="Palettes">
+      <Section title={tr("Palettes")}>
         <div className="palette-list">
           {PALETTES.map((p) => (
             <PaletteRow key={p.name} name={p.name} colors={p.colors} onClick={() => palette(p.colors)} />
@@ -121,7 +122,7 @@ export default function StylesPanel() {
         </div>
       </Section>
 
-      <Section title="Font pairs">
+      <Section title={tr("Font pairs")}>
         <div className="pair-grid">
           {FONT_PAIRS.map((p) => (
             <button key={p.name} className="pair" disabled={busy} onClick={() => fonts(p)} title={`${p.heading} with ${p.body}`}>

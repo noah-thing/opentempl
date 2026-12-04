@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createContext, useContext } from 'react';
 import { DesignDoc, LOCAL, cloneElements, newId } from '../doc/design';
 import { staleConnectors } from '../canvas/connectors';
@@ -374,12 +375,12 @@ export class Editor {
     const style: Record<string, unknown> = { opacity: el.opacity, shadow: el.shadow ?? null, blur: el.blur, blend: el.blend };
     for (const k of keys[el.type] ?? []) style[k] = structuredClone((el as unknown as Record<string, unknown>)[k]);
     this.styleClipboard = { type: el.type, style };
-    this.toast('Style copied. Select something and paste it with ⌥⌘V.');
+    this.toast(tr("Style copied. Select something and paste it with ⌥⌘V."));
   }
 
   pasteStyle() {
     const clip = this.styleClipboard;
-    if (!clip) return this.toast('Copy a style first with ⌥⌘C');
+    if (!clip) return this.toast(tr("Copy a style first with ⌥⌘C"));
     this.updateSelected((el) => {
       const common = { opacity: clip.style.opacity, shadow: clip.style.shadow, blur: clip.style.blur, blend: clip.style.blend } as Partial<Element>;
       if (el.type !== clip.type) {
@@ -478,7 +479,7 @@ export class Editor {
     if (el?.type !== 'shape' || el.locked) return;
     if (!el.nodes?.length) {
       const nodes = pathToNodes(elementPath(el));
-      if (!nodes || nodes.length > 400) return this.toast('This shape has more than one outline. Redraw it with the pen, or edit it as it is.');
+      if (!nodes || nodes.length > 400) return this.toast(tr("This shape has more than one outline. Redraw it with the pen, or edit it as it is."));
       this.doc.undo.stopCapturing();
       this.doc.updateElement(id, { shape: 'path', path: penPath(nodes, true), nodes, w0: el.w, h0: el.h, radius: 0 } as Partial<Element>);
     }
@@ -493,14 +494,14 @@ export class Editor {
 
   // The polygon maths loads the first time someone combines shapes.
   async combine(op: BooleanOp) {
-    if (!this.canCombine()) return this.toast('Select two or more shapes to combine');
-    if (this.selected().some((e) => e.locked)) return this.toast('Unlock the shapes first, then combine them');
+    if (!this.canCombine()) return this.toast(tr("Select two or more shapes to combine"));
+    if (this.selected().some((e) => e.locked)) return this.toast(tr("Unlock the shapes first, then combine them"));
     const { combineShapes } = await import('../lib/pathops');
     const pageId = this.s.elementPage[this.state.selection[0]];
     const order = this.s.pages[pageId].elementIds;
     const shapes = (this.selected() as ShapeElement[]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     const result = combineShapes(shapes, op);
-    if (!result) return this.toast('Those shapes leave nothing behind');
+    if (!result) return this.toast(tr("Those shapes leave nothing behind"));
     const at = order.indexOf(shapes[0].id);
     this.doc.undo.stopCapturing();
     this.doc.transact(() => {

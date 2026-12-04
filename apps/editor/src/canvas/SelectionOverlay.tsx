@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Element, Id, LineElement } from '../doc/types';
 import { makeLine } from '../doc/factory';
@@ -290,7 +291,7 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
                 key={s.side}
                 data-overlay-control
                 className={`connect-dot ${near ? 'is-near' : ''}`}
-                title="Drag to connect"
+                title={tr("Drag to connect")}
                 style={{ left: s.x * z + s.dx * 20, top: s.y * z + s.dy * 20 }}
                 onPointerDown={onConnect}
               />
@@ -349,10 +350,10 @@ function QuickBar({ box, zoom, locked, lifted }: { box: { x: number; y: number; 
           <button onClick={() => editor.duplicateSelected()} title="Duplicate (⌘D)">
             <Icon name="duplicate" size={15} />
           </button>
-          <button onClick={() => editor.toggleLock()} title="Lock">
+          <button onClick={() => editor.toggleLock()} title={tr("Lock")}>
             <Icon name="lock" size={15} />
           </button>
-          <button onClick={() => editor.deleteSelected()} title="Delete">
+          <button onClick={() => editor.deleteSelected()} title={tr("Delete")}>
             <Icon name="trash" size={15} />
           </button>
           <button
@@ -360,7 +361,7 @@ function QuickBar({ box, zoom, locked, lifted }: { box: { x: number; y: number; 
               const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
               window.dispatchEvent(new CustomEvent('tavla:contextmenu', { detail: { x: r.left, y: r.bottom + 6, pageId: editor.state.activePageId } }));
             }}
-            title="More"
+            title={tr("More")}
           >
             <Icon name="more" size={15} />
           </button>

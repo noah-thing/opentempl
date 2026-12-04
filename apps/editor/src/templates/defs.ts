@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Element, Fill, ImageElement, ShapeKind, TextElement, ChartElement, LineElement, ShapeElement } from '../doc/types';
 import { makeChart, makeImage, makeLine, makeShape, makeText, NO_EFFECT, UI_FONT } from '../doc/factory';
 import { coverCrop } from '../editor/Editor';
@@ -88,7 +89,7 @@ export const DEFS: TemplateDef[] = [
   },
   {
     id: 'open-studio',
-    name: 'Open studio',
+    name: tr("Open studio"),
     category: 'Social',
     width: 1080,
     height: 1350,
@@ -207,7 +208,7 @@ export const DEFS: TemplateDef[] = [
         transition: 'slide',
         elements: [
           text('Revenue by month', 120, 110, 1200, { fontFamily: G, fontSize: 72, fontWeight: 600, letterSpacing: -25, color: INK }),
-          { ...makeChart('column', { x: 120, y: 260, w: 1100, h: 700, labels: ['Jul', 'Aug', 'Sep'], series: [{ name: 'This year', values: [420, 510, 640], color: COBALT }, { name: 'Last year', values: [300, 340, 360], color: '#C9CCD6' }], rounded: 14 }) } as ChartElement,
+          { ...makeChart('column', { x: 120, y: 260, w: 1100, h: 700, labels: ['Jul', 'Aug', 'Sep'], series: [{ name: tr("This year"), values: [420, 510, 640], color: COBALT }, { name: tr("Last year"), values: [300, 340, 360], color: '#C9CCD6' }], rounded: 14 }) } as ChartElement,
           text('September was our best month ever, mostly thanks to the autumn collection.', 1340, 420, 460, { fontFamily: G, fontSize: 40, fontWeight: 500, lineHeight: 1.25, letterSpacing: -10, color: INK }),
         ],
       },
@@ -457,7 +458,7 @@ export const DEFS: TemplateDef[] = [
   },
   scaled({
     id: 'business-card',
-    name: 'Business card',
+    name: tr("Business card"),
     category: 'Print',
     width: 321,
     height: 208,

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
@@ -31,7 +32,7 @@ export default function BrandPanel() {
     Object.values(kit.fonts).forEach((f) => ensureFont(f));
     editor.doc.updateElements(patches);
     setTimeout(() => editor.refitAllText(), 300);
-    editor.toast('Brand fonts applied to every text box');
+    editor.toast(tr("Brand fonts applied to every text box"));
   };
 
   return (
@@ -44,10 +45,10 @@ export default function BrandPanel() {
             </option>
           ))}
         </select>
-        <button className="icon-btn" title="New brand kit" onClick={() => addKit()}>
+        <button className="icon-btn" title={tr("New brand kit")} onClick={() => addKit()}>
           <Icon name="plus" />
         </button>
-        <button className="icon-btn" title="Delete this kit" disabled={state.kits.length < 2} onClick={() => removeKit(kit.id)}>
+        <button className="icon-btn" title={tr("Delete this kit")} disabled={state.kits.length < 2} onClick={() => removeKit(kit.id)}>
           <Icon name="trash" />
         </button>
       </div>
@@ -68,14 +69,14 @@ export default function BrandPanel() {
         </div>
       ) : (
         <button className="link-btn" onClick={() => setEditingName(true)}>
-          Rename kit
+          {tr("Rename kit")}
         </button>
       )}
       <Section title="Logos" action={<button onClick={async () => {
         const files = await pickFiles('image/*');
         const logos = await Promise.all(files.map((f) => prepareImage(f, f.name)));
         updateKit(kit.id, { logos: [...kit.logos, ...logos] });
-      }}>Add</button>}>
+      }}>{tr("Add")}</button>}>
         {kit.logos.length ? (
           <div className="grid-3">
             {kit.logos.map((l, i) => (
@@ -101,11 +102,11 @@ export default function BrandPanel() {
           </div>
         ) : (
           <p className="hint" style={{ margin: 0 }}>
-            Logos you add here are one click away in every design.
+            {tr("Logos you add here are one click away in every design.")}
           </p>
         )}
       </Section>
-      <Section title="Colours" action={docColors.length ? <button onClick={() => updateKit(kit.id, { colors: [...new Set([...kit.colors, ...docColors])].slice(0, 21) })}>Take from design</button> : null}>
+      <Section title={tr("Colours")} action={docColors.length ? <button onClick={() => updateKit(kit.id, { colors: [...new Set([...kit.colors, ...docColors])].slice(0, 21) })}>{tr("Take from design")}</button> : null}>
         <div className="swatches">
           {kit.colors.map((c, i) => (
             <label key={i} className="swatch" style={{ background: c, cursor: 'pointer' }} title={`${c}, right click to remove`} onContextMenu={(e) => {
@@ -115,7 +116,7 @@ export default function BrandPanel() {
               <input type="color" value={c.slice(0, 7)} style={{ opacity: 0, width: '100%', height: '100%' }} onChange={(e) => updateKit(kit.id, { colors: kit.colors.map((x, j) => (j === i ? e.target.value.toUpperCase() : x)) })} />
             </label>
           ))}
-          <button className="swatch add" title="Add colour" onClick={() => updateKit(kit.id, { colors: [...kit.colors, COBALT] })}>
+          <button className="swatch add" title={tr("Add colour")} onClick={() => updateKit(kit.id, { colors: [...kit.colors, COBALT] })}>
             <span className="inner">
               <Icon name="plus" size={12} />
             </span>
@@ -146,7 +147,7 @@ export default function BrandPanel() {
           </div>
         ))}
         <button className="btn btn-outline btn-block" onClick={applyToDesign}>
-          Apply brand fonts to this design
+          {tr("Apply brand fonts to this design")}
         </button>
       </Section>
     </>

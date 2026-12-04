@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { openDesign, type OpenDesign } from '../io/designs';
 import { PageView } from '../render/PageView';
@@ -29,7 +30,7 @@ export function Presenter({ id }: { id: string }) {
       o?.close();
     };
   }, [id]);
-  if (!open) return <Loading label="Opening presenter view" />;
+  if (!open) return <Loading label={tr("Opening presenter view")} />;
   return <PresenterView open={open} id={id} />;
 }
 
@@ -97,24 +98,24 @@ function PresenterView({ open, id }: { open: OpenDesign; id: string }) {
           ) : null}
           <div style={{ display: 'flex', gap: 8 }}>
             <button className="btn btn-outline" style={{ background: '#1F1F25', color: '#fff' }} onClick={() => go(index - 1)}>
-              <Icon name="chevron-left" /> Back
+              <Icon name="chevron-left" /> {tr("Back")}
             </button>
             <button className="btn btn-primary" onClick={() => go(index + 1)}>
-              Next <Icon name="chevron-right" />
+              {tr("Next")} <Icon name="chevron-right" />
             </button>
           </div>
         </div>
         <div style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
           <div style={{ fontSize: 64, fontWeight: 500, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{clock}</div>
-          <div style={{ fontSize: 13, color: '#8A8A96' }}>Next</div>
+          <div style={{ fontSize: 13, color: '#8A8A96' }}>{tr("Next")}</div>
           {next ? (
             <div style={{ boxShadow: '0 0 0 1px rgba(255,255,255,0.14)', width: W * small, lineHeight: 0 }}>
               <PageView page={next} elements={snap.elements} width={W} height={H} displayWidth={W * small} displayHeight={H * small} />
             </div>
           ) : (
-            <div style={{ color: '#8A8A96' }}>That was the last page.</div>
+            <div style={{ color: '#8A8A96' }}>{tr("That was the last page.")}</div>
           )}
-          <div style={{ fontSize: 13, color: '#8A8A96', marginTop: 8 }}>Notes</div>
+          <div style={{ fontSize: 13, color: '#8A8A96', marginTop: 8 }}>{tr("Notes")}</div>
           <div style={{ fontSize: 22, lineHeight: 1.45, whiteSpace: 'pre-wrap', maxWidth: 560 }}>{page?.notes || 'No notes for this page. Add them under Notes in the editor.'}</div>
         </div>
       </RenderContext.Provider>

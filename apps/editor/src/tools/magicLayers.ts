@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Editor } from '../editor/Editor';
 import type { ImageElement } from '../doc/types';
 import { newId } from '../doc/design';
@@ -26,7 +27,7 @@ export async function magicLayers(editor: Editor, el: ImageElement, opts: { subj
     onStatus,
   });
   if (!result.texts.length && !result.subject) {
-    editor.toast('Found no words and no clear subject in this picture');
+    editor.toast(tr("Found no words and no clear subject in this picture"));
     return;
   }
   const { elements, assets } = await layerElements(result, null, el.w, el.h);

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
@@ -14,9 +15,9 @@ const FORMATS: { id: ExportFormat; name: string; note: string }[] = [
   { id: 'pdf', name: 'PDF', note: 'For print, links stay clickable' },
   { id: 'svg', name: 'SVG', note: 'Vector, opens in Figma' },
   { id: 'pptx', name: 'PowerPoint', note: 'Editable slides, opens in Keynote' },
-  { id: 'video', name: 'MP4 video', note: 'Pages, animation and sound' },
+  { id: 'video', name: tr("MP4 video"), note: 'Pages, animation and sound' },
   { id: 'gif', name: 'GIF', note: 'A small looping animation' },
-  { id: 'tavla', name: 'OpenTempl file', note: 'The editable design, to keep or send' },
+  { id: 'tavla', name: tr("OpenTempl file"), note: 'The editable design, to keep or send' },
 ];
 
 export function ExportDialog() {
@@ -55,7 +56,7 @@ export function ExportDialog() {
       });
       setBusy(null);
       track('export');
-      editor.toast('Exported. Check your downloads.');
+      editor.toast(tr("Exported. Check your downloads."));
       // The email note is offered once per install, right after the first export, and never to someone already on the list.
       if (exportNoteSeen() || isSubscribed()) {
         editor.ui.set({ exportOpen: false });
@@ -72,21 +73,21 @@ export function ExportDialog() {
   const raster = format === 'png' || format === 'jpg' || format === 'webp';
   return (
     <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="dialog" role="dialog" aria-label="Export" style={{ width: 'min(620px, 100%)' }}>
+      <div className="dialog" role="dialog" aria-label={tr("Export")} style={{ width: 'min(620px, 100%)' }}>
         <div className="dialog-head">
-          <h2>Export</h2>
-          <button className="icon-btn" onClick={close} title="Close">
+          <h2>{tr("Export")}</h2>
+          <button className="icon-btn" onClick={close} title={tr("Close")}>
             <Icon name="close" />
           </button>
         </div>
         <div className="dialog-body">
           {note ? (
             <div style={{ display: 'grid', gap: 16, padding: '8px 0 4px' }}>
-              <p style={{ margin: 0, color: 'var(--ink-2)' }}>Your file is in your downloads.</p>
+              <p style={{ margin: 0, color: 'var(--ink-2)' }}>{tr("Your file is in your downloads.")}</p>
               <Subscribe source="export" onDone={() => setTimeout(() => editor.ui.set({ exportOpen: false }), 2200)} />
               <div>
                 <button className="btn btn-outline" onClick={() => editor.ui.set({ exportOpen: false })}>
-                  Not now
+                  {tr("Not now")}
                 </button>
               </div>
             </div>
@@ -116,13 +117,13 @@ export function ExportDialog() {
               </div>
               {format !== 'tavla' ? (
                 <div className="row-between">
-                  <span className="label">Pages</span>
+                  <span className="label">{tr("Pages")}</span>
                   <div className="seg" style={{ width: 240 }}>
                     <button className={which === 'all' ? 'is-on' : ''} onClick={() => setWhich('all')}>
                       All {pageOrder.length}
                     </button>
                     <button className={which === 'current' ? 'is-on' : ''} onClick={() => setWhich('current')}>
-                      Current page
+                      {tr("Current page")}
                     </button>
                   </div>
                 </div>
@@ -130,7 +131,7 @@ export function ExportDialog() {
               {raster || format === 'video' ? (
                 <div>
                   <div className="row-between">
-                    <span className="label">Size</span>
+                    <span className="label">{tr("Size")}</span>
                     <span className="tabular hint">
                       {scale}× · {Math.round(meta.width * scale)} × {Math.round(meta.height * scale)} px
                     </span>
@@ -150,14 +151,14 @@ export function ExportDialog() {
               ) : null}
               {format === 'png' || format === 'webp' || format === 'svg' ? (
                 <label className="row-between">
-                  <span className="label">Transparent background</span>
+                  <span className="label">{tr("Transparent background")}</span>
                   <button className={`switch ${transparent ? 'is-on' : ''}`} onClick={() => setTransparent((t) => !t)} aria-pressed={transparent} />
                 </label>
               ) : null}
               {format === 'jpg' || format === 'webp' ? (
                 <div>
                   <div className="row-between">
-                    <span className="label">Quality</span>
+                    <span className="label">{tr("Quality")}</span>
                     <span className="tabular hint">{Math.round(quality * 100)}</span>
                   </div>
                   <div className="slider-row is-bare">
@@ -167,10 +168,10 @@ export function ExportDialog() {
               ) : null}
               {format === 'pdf' ? (
                 <div className="row-between">
-                  <span className="label">Quality</span>
+                  <span className="label">{tr("Quality")}</span>
                   <div className="seg" style={{ width: 240 }}>
                     <button className={pdfQuality === 'standard' ? 'is-on' : ''} onClick={() => setPdfQuality('standard')}>
-                      Screen
+                      {tr("Screen")}
                     </button>
                     <button className={pdfQuality === 'print' ? 'is-on' : ''} onClick={() => setPdfQuality('print')}>
                       Print, 300 dpi
@@ -189,7 +190,7 @@ export function ExportDialog() {
                 <Icon name="download" /> Download {FORMATS.find((f) => f.id === format)?.name}
               </button>
               <p className="hint" style={{ margin: 0 }}>
-                Rendered on this computer.
+                {tr("Rendered on this computer.")}
               </p>
             </div>
           )}

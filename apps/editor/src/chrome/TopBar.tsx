@@ -1,3 +1,4 @@
+import { getLocale, t as tr, toggleLocale } from '../i18n';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -40,15 +41,15 @@ export function TopBar() {
   const fileItems: MenuItem[] = [
     ...(narrow
       ? [
-          { label: 'Resize', onClick: () => editor.openPanel('resize') },
-          { label: 'Share', onClick: () => editor.ui.set({ shareOpen: true }) },
-          { label: 'Present', onClick: present },
+          { label: tr("Resize"), onClick: () => editor.openPanel('resize') },
+          { label: tr("Share"), onClick: () => editor.ui.set({ shareOpen: true }) },
+          { label: tr("Present"), onClick: present },
           { separator: true },
         ]
       : []),
-    { label: 'New design', icon: 'plus', onClick: () => navigate('/start') },
+    { label: tr("New design"), icon: 'plus', onClick: () => navigate('/start') },
     {
-      label: 'Make a copy',
+      label: tr("Make a copy"),
       icon: 'duplicate',
       onClick: async () => {
         const id = await duplicateDesign(editor.s.meta.id);
@@ -56,71 +57,72 @@ export function TopBar() {
       },
     },
     {
-      label: 'Open an .opentempl file',
+      label: tr("Open an .opentempl file"),
       icon: 'folder',
       onClick: async () => {
         const [f] = await pickFiles('.opentempl,.tavla');
         if (!f) return;
         const id = await importDesign(f);
         if (id) navigate(`/d/${id}`);
-        else editor.toast('That file is not an OpenTempl design');
+        else editor.toast(tr("That file is not an OpenTempl design"));
       },
     },
-    { label: 'Upload photos or videos', icon: 'upload', onClick: async () => importFiles(editor, await pickFiles()) },
+    { label: tr("Upload photos or videos"), icon: 'upload', onClick: async () => importFiles(editor, await pickFiles()) },
     {
-      label: 'Import a PDF with editable text',
+      label: tr("Import a PDF with editable text"),
       icon: 'file',
       onClick: async () => {
         const [f] = await pickFiles('.pdf');
         if (!f) return;
-        editor.toast('Reading the PDF: pages, then every line of text');
+        editor.toast(tr("Reading the PDF: pages, then every line of text"));
         const { importPdf } = await import('../io/pdfImport');
         navigate(`/d/${await importPdf(f)}`);
       },
     },
     {
-      label: 'Import a PowerPoint',
+      label: tr("Import a PowerPoint"),
       icon: 'file',
       onClick: async () => {
         const [f] = await pickFiles('.pptx');
         if (!f) return;
-        editor.toast('Reading the slides');
+        editor.toast(tr("Reading the slides"));
         const { importPptx } = await import('../io/pptxImport');
         try {
           navigate(`/d/${await importPptx(f)}`);
         } catch {
-          editor.toast('That file could not be read as a PowerPoint presentation');
+          editor.toast(tr("That file could not be read as a PowerPoint presentation"));
         }
       },
     },
     {
-      label: 'Import a PDF as pictures',
+      label: tr("Import a PDF as pictures"),
       icon: 'file',
       onClick: async () => {
         const [f] = await pickFiles('.pdf');
         if (!f) return;
-        editor.toast('Importing PDF pages');
+        editor.toast(tr("Importing PDF pages"));
         const { importPdf } = await import('../io/pdfImport');
         navigate(`/d/${await importPdf(f, { editable: false })}`);
       },
     },
     { separator: true },
-    { label: 'Save version', icon: 'history', kbd: '', onClick: async () => (await saveVersion(editor.doc, 'Saved by hand'), editor.toast('Version saved')) },
-    { label: 'Version history', icon: 'history', onClick: () => editor.openPanel('history') },
-    { label: 'Bulk create from a table', icon: 'bulk', onClick: () => editor.openPanel('bulk') },
+    { label: tr("Save version"), icon: 'history', kbd: '', onClick: async () => (await saveVersion(editor.doc, 'Saved by hand'), editor.toast(tr("Version saved"))) },
+    { label: tr("Version history"), icon: 'history', onClick: () => editor.openPanel('history') },
+    { label: tr("Bulk create from a table"), icon: 'bulk', onClick: () => editor.openPanel('bulk') },
     { separator: true },
-    { label: 'Show rulers and guides', checked: showRulers, kbd: '⌘⇧R', onClick: () => editor.ui.set({ showRulers: !showRulers }) },
-    { label: 'Show layout grid', checked: editor.state.showGrid, kbd: "⌘'", onClick: () => editor.ui.set({ showGrid: !editor.state.showGrid }) },
-    { label: 'Snap to guides', checked: editor.state.snap, onClick: () => editor.ui.set({ snap: !editor.state.snap }) },
-    { label: 'Dark theme', checked: isDark(), onClick: () => toggleTheme() },
-    { label: 'Share anonymous counts', checked: sharingOn(), onClick: () => setSharing(!sharingOn()) },
-    { label: 'Find and replace', icon: 'search', kbd: '⌘F', onClick: () => editor.ui.set({ findOpen: true }) },
+    { label: tr("Show rulers and guides"), checked: showRulers, kbd: '⌘⇧R', onClick: () => editor.ui.set({ showRulers: !showRulers }) },
+    { label: tr("Show layout grid"), checked: editor.state.showGrid, kbd: "⌘'", onClick: () => editor.ui.set({ showGrid: !editor.state.showGrid }) },
+    { label: tr("Snap to guides"), checked: editor.state.snap, onClick: () => editor.ui.set({ snap: !editor.state.snap }) },
+    { label: tr("Dark theme"), checked: isDark(), onClick: () => toggleTheme() },
+    { label: tr('Switch language'), checked: getLocale() === 'zh-CN', onClick: toggleLocale },
+    { label: tr("Share anonymous counts"), checked: sharingOn(), onClick: () => setSharing(!sharingOn()) },
+    { label: tr("Find and replace"), icon: 'search', kbd: '⌘F', onClick: () => editor.ui.set({ findOpen: true }) },
     { separator: true },
-    { label: 'Download as .opentempl file', icon: 'download', onClick: async () => (await import('../export/exporters')).exportDesign(editor.doc, { format: 'tavla', pageIds: [], scale: 1, transparent: false, quality: 0.9, pdfQuality: 'standard' }) },
-    { label: 'Keyboard shortcuts', icon: 'keyboard', kbd: '?', onClick: () => editor.ui.set({ shortcutsOpen: true }) },
+    { label: tr("Download as .opentempl file"), icon: 'download', onClick: async () => (await import('../export/exporters')).exportDesign(editor.doc, { format: 'tavla', pageIds: [], scale: 1, transparent: false, quality: 0.9, pdfQuality: 'standard' }) },
+    { label: tr("Keyboard shortcuts"), icon: 'keyboard', kbd: '?', onClick: () => editor.ui.set({ shortcutsOpen: true }) },
     { separator: true },
     {
-      label: 'Delete this design',
+      label: tr("Delete this design"),
       icon: 'trash',
       onClick: async () => {
         if (!window.confirm(`Delete “${editor.s.meta.title || 'Untitled'}” from this device? This cannot be undone.`)) return;
@@ -129,19 +131,19 @@ export function TopBar() {
         await deleteDesign(id);
       },
     },
-    { label: 'Command palette', icon: 'command', kbd: '⌘K', onClick: () => editor.ui.set({ commandOpen: true }) },
+    { label: tr("Command palette"), icon: 'command', kbd: '⌘K', onClick: () => editor.ui.set({ commandOpen: true }) },
   ];
 
   return (
     <header className="topbar">
-      <button className="mark" onClick={() => navigate('/')} title="All designs">
+      <button className="mark" onClick={() => navigate('/')} title={tr("All designs")}>
         <Mark size={30} />
       </button>
       <button className="btn" onClick={file.toggle}>
-        <span className="btn-label">File</span> <Icon name="chevron-down" size={12} />
+        <span className="btn-label">{tr("File")}</span> <Icon name="chevron-down" size={12} />
       </button>
       <button className="btn topbar-wide" onClick={() => editor.openPanel('resize')}>
-        <Icon name="resize" /> <span className="btn-label">Resize</span>
+        <Icon name="resize" /> <span className="btn-label">{tr("Resize")}</span>
       </button>
       <div className="sep" />
       <button className="icon-btn" title="Undo (⌘Z)" disabled={!canUndo.undo} onClick={() => editor.undo()}>
@@ -161,10 +163,10 @@ export function TopBar() {
           if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
         }}
         onBlur={() => (document.title = `${editor.s.meta.title} · OpenTempl`)}
-        aria-label="Design title"
+        aria-label={tr("Design title")}
       />
       <span className="saved">
-        <Icon name="check" size={12} /> On this device
+        <Icon name="check" size={12} /> {tr("On this device")}
       </span>
       <SyncStatus />
       <div className="spacer" />
@@ -196,13 +198,13 @@ export function TopBar() {
       ) : null}
       <CommentsButton />
       <button className="btn topbar-wide" onClick={() => editor.ui.set({ shareOpen: true })}>
-        <Icon name="users" /> <span className="btn-label">Share</span>
+        <Icon name="users" /> <span className="btn-label">{tr("Share")}</span>
       </button>
       <button className="btn topbar-wide" onClick={present}>
-        <Icon name="play" /> <span className="btn-label">Present</span>
+        <Icon name="play" /> <span className="btn-label">{tr("Present")}</span>
       </button>
       <button className="btn btn-primary" onClick={() => editor.ui.set({ exportOpen: true })}>
-        <Icon name="download" /> <span className="btn-label">Export</span>
+        <Icon name="download" /> <span className="btn-label">{tr("Export")}</span>
       </button>
       {file.anchor ? (
         <Popover anchor={file.anchor} onClose={file.close} className="menu">
@@ -218,7 +220,7 @@ function CommentsButton() {
   const open = useDoc((s) => Object.values(s.comments).filter((c) => !c.resolved).length);
   const panel = useUI((s) => s.panel);
   return (
-    <button className={`icon-btn ${panel === 'comments' ? 'is-on' : ''}`} title="Comments" onClick={() => editor.openPanel('comments')}>
+    <button className={`icon-btn ${panel === 'comments' ? 'is-on' : ''}`} title={tr("Comments")} onClick={() => editor.openPanel('comments')}>
       <Icon name="comment" />
       {open ? <span className="badge-dot tabular">{open}</span> : null}
     </button>

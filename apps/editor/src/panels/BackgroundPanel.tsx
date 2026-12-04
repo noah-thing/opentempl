@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import { Section, Slider } from './controls';
@@ -42,24 +43,24 @@ export default function BackgroundPanel() {
           <div className="hint">{bg.type === 'solid' ? bg.color : bg.type === 'image' ? 'Photo' : bg.type === 'pattern' ? `${bg.kind[0].toUpperCase()}${bg.kind.slice(1)} pattern` : 'Gradient'}</div>
         </div>
         <button className="btn btn-sm btn-outline" onClick={() => editor.openPanel('color', 'bg')}>
-          Custom
+          {tr("Custom")}
         </button>
       </div>
-      <Section title="Colours">
+      <Section title={tr("Colours")}>
         <div className="swatches">
           {SOLIDS.map((c) => (
             <button key={c} className={`swatch ${bg.type === 'solid' && bg.color === c ? 'is-on' : ''}`} style={{ background: c }} onClick={() => set({ type: 'solid', color: c })} />
           ))}
         </div>
       </Section>
-      <Section title="Gradients">
+      <Section title={tr("Gradients")}>
         <div className="grid-3">
           {GRADS.map((g, i) => (
-            <button key={i} className="tile" style={{ aspectRatio: '4/3', background: fillCss(g) }} onClick={() => set(g)} aria-label="Gradient background" />
+            <button key={i} className="tile" style={{ aspectRatio: '4/3', background: fillCss(g) }} onClick={() => set(g)} aria-label={tr("Gradient background")} />
           ))}
         </div>
       </Section>
-      <Section title="Patterns" action={<button onClick={() => editor.openPanel('color', 'bg')}>Customise</button>}>
+      <Section title={tr("Patterns")} action={<button onClick={() => editor.openPanel('color', 'bg')}>Customise</button>}>
         <div className="grid-3">
           {PATTERN_PRESETS.map((f, i) => (
             <button key={i} className="tile" style={{ aspectRatio: '4/3' }} onClick={() => set(f)} aria-label={`${f.kind} pattern`}>
@@ -71,7 +72,7 @@ export default function BackgroundPanel() {
           ))}
         </div>
       </Section>
-      <Section title="Textures and light">
+      <Section title={tr("Textures and light")}>
         <div className="grid-2">
           {BACKGROUNDS.map((b) => (
             <button key={b.url} className="tile" style={{ aspectRatio: '16/10' }} onClick={() => placeBackgroundPhoto(editor, pageId, b.url, b.name)}>
@@ -81,7 +82,7 @@ export default function BackgroundPanel() {
         </div>
       </Section>
       {bg.type === 'image' ? (
-        <Section title="Photo background" action={<button onClick={() => set({ type: 'solid', color: '#FFFFFF' })}>Remove</button>}>
+        <Section title={tr("Photo background")} action={<button onClick={() => set({ type: 'solid', color: '#FFFFFF' })}>{tr("Remove")}</button>}>
           <div className="seg" style={{ marginBottom: 10 }}>
             {(['cover', 'contain', 'tile'] as const).map((f) => (
               <button key={f} className={bg.fit === f ? 'is-on' : ''} onClick={() => set({ ...bg, fit: f })}>
@@ -93,9 +94,9 @@ export default function BackgroundPanel() {
           <Slider value={Math.round(bg.opacity * 100)} min={0} max={100} onChange={(v) => set({ ...bg, opacity: v / 100 })} />
         </Section>
       ) : null}
-      <Section title="Every page">
+      <Section title={tr("Every page")}>
         <button className="btn btn-outline btn-block" onClick={() => editor.s.pageOrder.forEach((p) => editor.doc.updatePage(p, { background: bg }))}>
-          <Icon name="duplicate" /> Use this background on all pages
+          <Icon name="duplicate" /> {tr("Use this background on all pages")}
         </button>
       </Section>
     </>

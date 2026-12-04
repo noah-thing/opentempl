@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
@@ -59,8 +60,8 @@ export function FindReplace() {
     <div className="popover find" style={{ right: 20, bottom: 56, width: 340 }} onKeyDown={(e) => e.stopPropagation()}>
       <div style={{ padding: 14 }} className="stack">
         <div className="row-between">
-          <b>Find and replace</b>
-          <button className="icon-btn" onClick={close} title="Close">
+          <b>{tr("Find and replace")}</b>
+          <button className="icon-btn" onClick={close} title={tr("Close")}>
             <Icon name="close" />
           </button>
         </div>
@@ -84,28 +85,28 @@ export function FindReplace() {
           </span>
         </div>
         <div className="field">
-          <input value={replace} placeholder="Replace with" onChange={(e) => setReplace(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && close()} />
+          <input value={replace} placeholder={tr("Replace with")} onChange={(e) => setReplace(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && close()} />
         </div>
         <div className="row-between">
           <label className="row" style={{ gap: 8, fontSize: 12 }}>
-            <button className={`switch ${caseSensitive ? 'is-on' : ''}`} onClick={() => setCase((c) => !c)} aria-label="Match case" />
-            Match case
+            <button className={`switch ${caseSensitive ? 'is-on' : ''}`} onClick={() => setCase((c) => !c)} aria-label={tr("Match case")} />
+            {tr("Match case")}
           </label>
           <div className="row" style={{ gap: 4 }}>
-            <button className="icon-btn" title="Previous" onClick={() => go(index - 1)} disabled={!hits.length}>
+            <button className="icon-btn" title={tr("Previous")} onClick={() => go(index - 1)} disabled={!hits.length}>
               <Icon name="chevron-up" />
             </button>
-            <button className="icon-btn" title="Next" onClick={() => go(index + 1)} disabled={!hits.length}>
+            <button className="icon-btn" title={tr("Next")} onClick={() => go(index + 1)} disabled={!hits.length}>
               <Icon name="chevron-down" />
             </button>
           </div>
         </div>
         <div className="grid-2">
           <button className="btn btn-outline btn-sm" disabled={!hits.length} onClick={replaceOne}>
-            Replace
+            {tr("Replace")}
           </button>
           <button className="btn btn-ink btn-sm" disabled={!hits.length} onClick={replaceAll}>
-            Replace all
+            {tr("Replace all")}
           </button>
         </div>
       </div>

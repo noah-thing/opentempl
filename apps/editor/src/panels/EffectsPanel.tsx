@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { Element, TextEffectKind, TextElement } from '../doc/types';
@@ -32,7 +33,7 @@ export default function EffectsPanel() {
   const sel = useUI((s) => s.selection);
   const els = useDoc((s) => sel.map((id) => s.elements[id]).filter(Boolean)) as Element[];
   const el = els[0];
-  if (!el) return <div className="hint">Select something to add effects.</div>;
+  if (!el) return <div className="hint">{tr("Select something to add effects.")}</div>;
   const text = el.type === 'text' ? (el as TextElement) : null;
   const fx = text?.effect;
   const setFx = (patch: Partial<TextElement['effect']>) => editor.updateSelected((e) => (e.type === 'text' ? { effect: { ...e.effect, ...patch } } : null));
@@ -42,7 +43,7 @@ export default function EffectsPanel() {
     <>
       {text && fx ? (
         <>
-          <Section title="Text effects">
+          <Section title={tr("Text effects")}>
             <div className="effect-grid">
               {TEXT_FX.map((f) => (
                 <button
@@ -62,8 +63,8 @@ export default function EffectsPanel() {
             <div style={{ marginTop: 14 }}>
               {['shadow', 'splice', 'outline', 'echo', 'neon', 'highlight'].includes(fx.kind) ? (
                 <div className="row-between" style={{ marginBottom: 10 }}>
-                  <span className="label">Colour</span>
-                  <Swatch fill={fx.color} title="Effect colour" onClick={() => editor.openPanel('color', 'effect')} />
+                  <span className="label">{tr("Colour")}</span>
+                  <Swatch fill={fx.color} title={tr("Effect colour")} onClick={() => editor.openPanel('color', 'effect')} />
                 </div>
               ) : null}
               {fx.kind !== 'glitch' ? (
@@ -86,27 +87,27 @@ export default function EffectsPanel() {
               ) : null}
             </div>
           ) : null}
-          <Section title="Shape">
-            <span className="label">Curve</span>
+          <Section title={tr("Shape")}>
+            <span className="label">{tr("Curve")}</span>
             <Slider value={text.curve} min={-100} max={100} onChange={(curve) => editor.updateSelected((e) => (e.type === 'text' ? { curve } : null))} />
           </Section>
         </>
       ) : null}
       <Section
-        title="Drop shadow"
+        title={tr("Drop shadow")}
         action={
           shadow ? (
-            <button onClick={() => editor.updateSelected({ shadow: null })}>Remove</button>
+            <button onClick={() => editor.updateSelected({ shadow: null })}>{tr("Remove")}</button>
           ) : (
-            <button onClick={() => editor.updateSelected({ shadow: { x: 0, y: 16, blur: 40, color: 'rgba(11,11,13,0.28)' } })}>Add</button>
+            <button onClick={() => editor.updateSelected({ shadow: { x: 0, y: 16, blur: 40, color: 'rgba(11,11,13,0.28)' } })}>{tr("Add")}</button>
           )
         }
       >
         {shadow ? (
           <>
             <div className="row-between" style={{ marginBottom: 10 }}>
-              <span className="label">Colour</span>
-              <Swatch fill={shadow.color} title="Shadow colour" onClick={() => editor.openPanel('color', 'shadow')} />
+              <span className="label">{tr("Colour")}</span>
+              <Swatch fill={shadow.color} title={tr("Shadow colour")} onClick={() => editor.openPanel('color', 'shadow')} />
             </div>
             <span className="label">Blur</span>
             <Slider value={shadow.blur} min={0} max={200} onChange={(blur) => editor.updateSelected({ shadow: { ...shadow, blur } })} />
@@ -117,11 +118,11 @@ export default function EffectsPanel() {
           </>
         ) : (
           <p className="hint" style={{ margin: 0 }}>
-            A soft shadow lifts the element off the page.
+            {tr("A soft shadow lifts the element off the page.")}
           </p>
         )}
       </Section>
-      <Section title="Layer blur">
+      <Section title={tr("Layer blur")}>
         <Slider value={el.blur ?? 0} min={0} max={80} onChange={(blur) => editor.updateSelected({ blur: blur || undefined })} />
       </Section>
     </>

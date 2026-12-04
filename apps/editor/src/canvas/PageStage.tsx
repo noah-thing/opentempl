@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { memo, useMemo, useRef, useState } from 'react';
 import type { Element, Id, TextElement } from '../doc/types';
 import { cloneElements } from '../doc/design';
@@ -475,7 +476,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
       <div className="page-overlay">
         {page.elementIds.length === 0 && tool === 'select' && page.background.type === 'solid' ? (
           <div className="empty-sheet" style={{ fontSize: Math.max(13, Math.min(16, W * zoom * 0.024)) }}>
-            <span>Empty page. Add a template, drop in a photo, or press T to type.</span>
+            <span>{tr("Empty page. Add a template, drop in a photo, or press T to type.")}</span>
           </div>
         ) : null}
         {showGrid ? <div className="page-grid" style={{ backgroundSize: `${(W / 12) * zoom}px ${(W / 12) * zoom}px` }} /> : null}

@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { I18nProvider } from './i18n/I18nProvider';
 import './styles/app.css';
 import './styles/night.css';
 import { applyTheme } from './ui/theme';
@@ -17,4 +18,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !('tavlaDesktop' in 
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <I18nProvider>
+    <App />
+  </I18nProvider>,
+);

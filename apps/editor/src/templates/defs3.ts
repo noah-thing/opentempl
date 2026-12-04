@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Fill, ImageElement, ShapeElement, ShapeKind, TextElement } from '../doc/types';
 import { makeChart, makeImage, makeLine, makeQr, makeShape, makeTable, makeText, NO_EFFECT, UI_FONT } from '../doc/factory';
 import { coverCrop } from '../editor/Editor';
@@ -71,7 +72,7 @@ export const DEFS3: TemplateDef[] = [
   },
   {
     id: 'bread-thumb',
-    name: 'YouTube thumbnail',
+    name: tr("YouTube thumbnail"),
     category: 'Video',
     width: 1280,
     height: 720,
@@ -429,7 +430,7 @@ export const DEFS3: TemplateDef[] = [
   },
   {
     id: 'cold-water-poster',
-    name: 'Type poster',
+    name: tr("Type poster"),
     category: 'Posters',
     width: 1123,
     height: 1587,

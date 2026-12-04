@@ -57,6 +57,12 @@ Designs are saved in your browser or in the desktop app, as files you own. There
 
 Not here yet: team workspaces, a phone app, CMYK output.
 
+## Languages
+
+The editor ships with English and Simplified Chinese. Use the **中文 / EN** button on the home and start pages, or **File → Switch language** inside the editor. Your choice is saved on this device.
+
+Translations live in `apps/editor/src/i18n/`: `en.ts` is the source dictionary (each key is the English UI string), and `zh-CN.ts` is the Chinese pack. Anything missing from a pack falls back to English, so adding another language only needs a new dictionary plus one entry in `LOCALES`.
+
 ## Install the desktop app
 
 The whole editor in its own window, offline. One line installs the latest release, after checking it against the release checksums.

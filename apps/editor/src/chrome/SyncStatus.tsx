@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Icon } from '../ui/icons';
 import { useSyncStatus } from '../collab/collab';
 import type { RelayStatus } from '../collab/relayProvider';
@@ -23,7 +24,7 @@ export function SyncStatus() {
   const status = useSyncStatus();
   if (!status) return null;
   return (
-    <span className="saved" role="status" title="This design is shared. Changes sync through an encrypted relay.">
+    <span className="saved" role="status" title={tr("This design is shared. Changes sync through an encrypted relay.")}>
       <Icon name={status === 'synced' ? 'check' : 'share'} size={12} /> {syncLabel(status)}
     </span>
   );

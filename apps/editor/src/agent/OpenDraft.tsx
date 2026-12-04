@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Loading, navigate } from '../App';
 import { createDesign } from '../io/designs';
@@ -47,13 +48,13 @@ export function OpenDraft({ id }: { id: string }) {
     };
   }, [id]);
 
-  if (!error) return <Loading label="Opening the design" />;
+  if (!error) return <Loading label={tr("Opening the design")} />;
   return (
     <div style={{ height: '100%', display: 'grid', placeItems: 'center', background: 'var(--paper)' }}>
       <div style={{ display: 'grid', justifyItems: 'center', gap: 16, color: 'var(--ink-2)', fontWeight: 500, maxWidth: 360, textAlign: 'center' }}>
         {error}
         <button className="btn btn-primary" onClick={() => navigate('/')}>
-          Go to OpenTempl
+          {tr("Go to OpenTempl")}
         </button>
       </div>
     </div>

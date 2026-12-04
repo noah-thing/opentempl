@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { Element, VideoElement } from '../doc/types';
 import { useEditor } from '../editor/Editor';
@@ -31,8 +32,8 @@ export function VideoTools({ el, TBtn, Div }: { el: VideoElement; TBtn: TBtnType
   return (
     <>
       <TBtn icon={playing ? 'pause' : 'play'} label={playing ? 'Pause' : 'Play'} onClick={() => editor.ui.set({ playingVideoId: playing ? null : el.id })} />
-      <TBtn icon="trim" label={formatTime(len)} title="Trim" onClick={trim.toggle} />
-      <TBtn icon={el.muted ? 'mute' : 'sound'} title="Sound" onClick={sound.toggle} />
+      <TBtn icon="trim" label={formatTime(len)} title={tr("Trim")} onClick={trim.toggle} />
+      <TBtn icon={el.muted ? 'mute' : 'sound'} title={tr("Sound")} onClick={sound.toggle} />
       <TBtn icon="loop" title={el.loop ? 'Loops (click to play once)' : 'Plays once (click to loop)'} on={el.loop} onClick={() => set({ loop: !el.loop })} />
       <Div />
       {trim.anchor ? (
@@ -44,7 +45,7 @@ export function VideoTools({ el, TBtn, Div }: { el: VideoElement; TBtn: TBtnType
         <Popover anchor={sound.anchor} onClose={sound.close} width={260}>
           <div style={{ padding: 14 }}>
             <div className="row-between" style={{ marginBottom: 10 }}>
-              <span className="label">Sound</span>
+              <span className="label">{tr("Sound")}</span>
               <div className="seg">
                 <button className={!el.muted ? 'is-on' : ''} onClick={() => set({ muted: false })}>
                   On
@@ -54,7 +55,7 @@ export function VideoTools({ el, TBtn, Div }: { el: VideoElement; TBtn: TBtnType
                 </button>
               </div>
             </div>
-            <div className="label">Volume</div>
+            <div className="label">{tr("Volume")}</div>
             <Slider value={Math.round(el.volume * 100)} min={0} max={100} unit="%" onChange={(n) => set({ volume: n / 100, muted: n === 0 })} />
           </div>
         </Popover>
@@ -141,7 +142,7 @@ function Trimmer({ el }: { el: VideoElement }) {
     <div className="trimmer">
       <div className="row-between" style={{ marginBottom: 10 }}>
         <span className="label" style={{ margin: 0 }}>
-          Trim
+          {tr("Trim")}
         </span>
         <span className="trim-time">
           {formatTime(range.a)} to {formatTime(range.b)} · {(range.b - range.a).toFixed(1)} s
@@ -162,7 +163,7 @@ function Trimmer({ el }: { el: VideoElement }) {
       </div>
       <div className="row-between" style={{ marginTop: 10 }}>
         <span className="hint" style={{ margin: 0 }}>
-          Drag the ends, or the middle to slide the whole cut.
+          {tr("Drag the ends, or the middle to slide the whole cut.")}
         </span>
         <button
           className="btn btn-sm btn-outline"
@@ -171,7 +172,7 @@ function Trimmer({ el }: { el: VideoElement }) {
             commit({ a: 0, b: dur });
           }}
         >
-          <Icon name="undo" size={14} /> Whole clip
+          <Icon name="undo" size={14} /> {tr("Whole clip")}
         </button>
       </div>
     </div>

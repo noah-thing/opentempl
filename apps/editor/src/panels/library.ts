@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Editor } from '../editor/Editor';
 import type { Element, Id, ShapeKind } from '../doc/types';
 import { makeImage, makeShape, makeSvg, makeText } from '../doc/factory';
@@ -42,7 +43,7 @@ export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { ki
     photoCache.set(item.url, p);
   }
   try {
-    editor.toast('Placing photo');
+    editor.toast(tr("Placing photo"));
     const asset = await p;
     if (!editor.doc.getAsset(asset.id)) editor.doc.addAsset(asset);
     const target = replaceId ? editor.s.elements[replaceId] : null;
@@ -54,7 +55,7 @@ export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { ki
     editor.ui.set({ toast: null });
   } catch {
     photoCache.delete(item.url);
-    editor.toast('That photo could not be downloaded. Check your connection.');
+    editor.toast(tr("That photo could not be downloaded. Check your connection."));
   }
 }
 

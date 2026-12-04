@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -89,7 +90,7 @@ export default function BulkPanel() {
   return (
     <>
       <p className="hint" style={{ margin: '0 0 10px' }}>
-        Paste rows from a spreadsheet or a CSV. The first row names the columns. Then connect each column to a text box on this page, or write <b>{'{{name}}'}</b> inside a text box.
+        {tr("Paste rows from a spreadsheet or a CSV. The first row names the columns. Then connect each column to a text box on this page, or write")} <b>{'{{name}}'}</b> inside a text box.
       </p>
       <textarea
         value={raw}
@@ -101,13 +102,13 @@ export default function BulkPanel() {
       <div className="hint">
         {data.rows.length} rows, {data.header.length} columns
       </div>
-      <Section title="Connect columns">
+      <Section title={tr("Connect columns")}>
         {texts.length ? (
           texts.map((t) => (
             <div key={t.id} className="row-between" style={{ marginBottom: 8 }}>
               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.text.split('\n')[0] || 'Empty text'}</span>
               <select className="num" style={{ width: 130 }} value={mapping[t.id] ?? ''} onChange={(e) => setMap({ ...map, [t.id]: e.target.value })}>
-                <option value="">Keep as is</option>
+                <option value="">{tr("Keep as is")}</option>
                 {data.header.map((h) => (
                   <option key={h} value={h}>
                     {h}
@@ -117,7 +118,7 @@ export default function BulkPanel() {
             </div>
           ))
         ) : (
-          <p className="hint">Add some text boxes to this page first.</p>
+          <p className="hint">{tr("Add some text boxes to this page first.")}</p>
         )}
       </Section>
       <button className="btn btn-primary btn-block" style={{ marginTop: 16, height: 42 }} disabled={!connected.length || !data.rows.length} onClick={run}>

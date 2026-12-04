@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import * as Y from 'yjs';
 import { nanoid } from 'nanoid';
 import type { Asset, Comment, DesignMeta, DesignSnapshot, Element, Id, Page } from './types';
@@ -17,7 +18,7 @@ export interface Snapshot extends DesignSnapshot {
 }
 
 // Until a joining peer receives the real metadata, the design reads as an empty square.
-const PENDING_META: DesignMeta = { id: '', title: 'Shared design', width: 1080, height: 1080, unit: 'px', createdAt: 0, updatedAt: 0 };
+const PENDING_META: DesignMeta = { id: '', title: tr("Shared design"), width: 1080, height: 1080, unit: 'px', createdAt: 0, updatedAt: 0 };
 
 function readMeta(m: Y.Map<unknown>): DesignMeta {
   return { ...PENDING_META, ...(m.toJSON() as Partial<DesignMeta>) };

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { Comment, Id } from '../doc/types';
 import { useEditor } from '../editor/Editor';
@@ -78,7 +79,7 @@ function Thread({ c, zoom }: { c: Comment; zoom: number }) {
           <Icon name="check" /> {c.resolved ? 'Reopen' : 'Resolve'}
         </button>
         <button className="btn btn-sm" onClick={() => (editor.doc.deleteComment(c.id), editor.ui.set({ openCommentId: null }))}>
-          <Icon name="trash" /> Delete
+          <Icon name="trash" /> {tr("Delete")}
         </button>
       </div>
     </div>
@@ -108,7 +109,7 @@ export function CommentDraft({ at, zoom, onDone }: { at: { pageId: Id; x: number
             ref={input}
             autoFocus
             value={text}
-            placeholder="Leave a comment"
+            placeholder={tr("Leave a comment")}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               e.stopPropagation();
@@ -116,7 +117,7 @@ export function CommentDraft({ at, zoom, onDone }: { at: { pageId: Id; x: number
             }}
           />
           <button className="btn btn-sm btn-ink" disabled={!text.trim()}>
-            Post
+            {tr("Post")}
           </button>
         </div>
       </form>

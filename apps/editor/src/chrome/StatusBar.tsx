@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -25,10 +26,10 @@ export function StatusBar() {
       {strip === 'pages' ? <PageStrip /> : strip === 'timeline' ? <Timeline /> : null}
       <footer className="statusbar">
         <button className={`btn btn-sm ${notes ? 'is-on' : ''}`} onClick={() => setNotes((n) => !n)}>
-          <Icon name="notes" /> Notes
+          <Icon name="notes" /> {tr("Notes")}
         </button>
         <button className={`btn btn-sm ${strip === 'pages' ? 'is-on' : ''}`} onClick={() => setStrip((s) => (s === 'pages' ? null : 'pages'))}>
-          <Icon name="page" /> Pages
+          <Icon name="page" /> {tr("Pages")}
         </button>
         <button className={`btn btn-sm ${strip === 'timeline' ? 'is-on' : ''}`} onClick={() => setStrip((s) => (s === 'timeline' ? null : 'timeline'))}>
           <Icon name="video" /> Timeline
@@ -46,7 +47,7 @@ export function StatusBar() {
             value={toSlider(zoom)}
             style={{ ['--fill' as string]: `${toSlider(zoom) * 100}%` }}
             onChange={(e) => editor.ui.set({ zoom: fromSlider(Number(e.target.value)), autoFit: false })}
-            aria-label="Zoom"
+            aria-label={tr("Zoom")}
           />
           <span>{Math.round(zoom * 100)}%</span>
         </div>
@@ -55,7 +56,7 @@ export function StatusBar() {
         </button>
         <button
           className={`icon-btn ${view === 'grid' ? 'is-on' : ''}`}
-          title="Grid view"
+          title={tr("Grid view")}
           onClick={() => {
             editor.ui.set({ view: view === 'grid' ? 'scroll' : 'grid', autoFit: true });
             setTimeout(() => window.dispatchEvent(new Event('tavla:fit')));
@@ -63,7 +64,7 @@ export function StatusBar() {
         >
           <Icon name="grid" />
         </button>
-        <button className="icon-btn" title="Present" onClick={() => editor.ui.set({ presenting: true, presentStart: index - 1 })}>
+        <button className="icon-btn" title={tr("Present")} onClick={() => editor.ui.set({ presenting: true, presentStart: index - 1 })}>
           <Icon name="present" />
         </button>
       </footer>
@@ -78,7 +79,7 @@ function Notes({ pageId }: { pageId: string }) {
     <div style={{ background: 'var(--sheet)', borderTop: '1px solid var(--line)', padding: '10px 16px' }}>
       <textarea
         value={notes}
-        placeholder="Speaker notes for this page. They show in presenter view."
+        placeholder={tr("Speaker notes for this page. They show in presenter view.")}
         onChange={(e) => editor.doc.updatePage(pageId, { notes: e.target.value })}
         onKeyDown={(e) => e.stopPropagation()}
         style={{ width: '100%', height: 72, border: 0, outline: 0, resize: 'none', background: 'transparent' }}

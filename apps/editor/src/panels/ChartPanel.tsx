@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { ChartElement } from '../doc/types';
@@ -11,7 +12,7 @@ export default function ChartPanel() {
   const editor = useEditor();
   const sel = useUI((s) => s.selection);
   const el = useDoc((s) => s.elements[sel[0]]) as ChartElement | undefined;
-  if (!el || el.type !== 'chart') return <div className="hint">Select a chart to edit its data.</div>;
+  if (!el || el.type !== 'chart') return <div className="hint">{tr("Select a chart to edit its data.")}</div>;
   const set = (p: Partial<ChartElement>) => editor.update(el.id, p);
   const pie = el.kind === 'pie' || el.kind === 'donut' || el.kind === 'progress';
   const series = pie ? el.series.slice(0, 1) : el.series;
@@ -39,7 +40,7 @@ export default function ChartPanel() {
   return (
     <div onPaste={onPaste}>
       <p className="hint" style={{ margin: '0 0 10px' }}>
-        Type values below, or paste rows from a spreadsheet anywhere in this panel.
+        {tr("Type values below, or paste rows from a spreadsheet anywhere in this panel.")}
       </p>
       <div style={{ overflowX: 'auto', borderRadius: 12, boxShadow: 'inset 0 0 0 1px var(--line)' }}>
         <table style={{ borderCollapse: 'collapse', width: '100%', fontVariantNumeric: 'tabular-nums' }}>
@@ -84,35 +85,35 @@ export default function ChartPanel() {
       {el.kind !== 'progress' ? (
         <div className="row" style={{ marginTop: 10 }}>
           <button className="btn btn-sm btn-outline" onClick={() => set({ labels: [...el.labels, `Item ${el.labels.length + 1}`], series: el.series.map((s) => ({ ...s, values: [...s.values, 0] })) })}>
-            <Icon name="plus" size={12} /> Row
+            <Icon name="plus" size={12} /> {tr("Row")}
           </button>
           <button className="btn btn-sm btn-outline" disabled={el.labels.length < 2} onClick={() => set({ labels: el.labels.slice(0, -1), series: el.series.map((s) => ({ ...s, values: s.values.slice(0, -1) })) })}>
-            <Icon name="minus" size={12} /> Row
+            <Icon name="minus" size={12} /> {tr("Row")}
           </button>
           {!pie ? (
             <>
               <button className="btn btn-sm btn-outline" onClick={() => set({ series: [...el.series, { name: `Series ${el.series.length + 1}`, color: COLORS[el.series.length % COLORS.length], values: el.labels.map(() => 10) }] })}>
-                <Icon name="plus" size={12} /> Series
+                <Icon name="plus" size={12} /> {tr("Series")}
               </button>
               <button className="btn btn-sm btn-outline" disabled={el.series.length < 2} onClick={() => set({ series: el.series.slice(0, -1) })}>
-                <Icon name="minus" size={12} /> Series
+                <Icon name="minus" size={12} /> {tr("Series")}
               </button>
             </>
           ) : null}
         </div>
       ) : null}
-      <Section title="Style">
+      <Section title={tr("Style")}>
         <Toggle label="Legend" on={el.showLegend} onChange={(showLegend) => set({ showLegend })} />
-        <Toggle label="Values on the chart" on={el.showValues} onChange={(showValues) => set({ showValues })} />
-        {!pie ? <Toggle label="Grid lines" on={el.showGrid} onChange={(showGrid) => set({ showGrid })} /> : null}
+        <Toggle label={tr("Values on the chart")} on={el.showValues} onChange={(showValues) => set({ showValues })} />
+        {!pie ? <Toggle label={tr("Grid lines")} on={el.showGrid} onChange={(showGrid) => set({ showGrid })} /> : null}
         {el.kind === 'column' || el.kind === 'bar' ? (
           <>
-            <span className="label">Rounded bars</span>
+            <span className="label">{tr("Rounded bars")}</span>
             <Slider value={el.rounded} min={0} max={40} onChange={(rounded) => set({ rounded })} />
           </>
         ) : null}
         <div className="row-between">
-          <span className="label">Text colour</span>
+          <span className="label">{tr("Text colour")}</span>
           <input type="color" value={el.textColor} onChange={(e) => set({ textColor: e.target.value })} />
         </div>
       </Section>

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import * as Y from 'yjs';
 import { IndexeddbPersistence } from 'y-indexeddb';
 import { DesignDoc, newId } from '../doc/design';
@@ -51,7 +52,7 @@ export async function createDesign(init: { snapshot?: DesignSnapshot; assets?: A
   const now = Date.now();
   const meta: DesignMeta = {
     id,
-    title: 'Untitled design',
+    title: tr("Untitled design"),
     width: 1080,
     height: 1080,
     unit: 'px',
@@ -125,7 +126,7 @@ export async function openDesign(id: string, opts: { joining?: boolean } = {}): 
   const doc = new DesignDoc(ydoc);
   if (opts.joining && !entry) {
     // Joining someone else's live design: start empty and let the peers fill it in.
-    await db.set('designs', id, { id, title: 'Shared design', width: 1080, height: 1080, createdAt: Date.now(), updatedAt: Date.now(), pages: 0 });
+    await db.set('designs', id, { id, title: tr("Shared design"), width: 1080, height: 1080, createdAt: Date.now(), updatedAt: Date.now(), pages: 0 });
   } else if (!doc.snapshot.pageOrder.length) {
     if (!entry) {
       await persistence.destroy();

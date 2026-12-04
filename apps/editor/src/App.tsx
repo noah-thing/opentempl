@@ -1,3 +1,4 @@
+import { t as tr } from './i18n';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Home } from './home/Home';
 import { Start } from './start/Start';
@@ -70,7 +71,7 @@ export function App() {
   if (path === '/icons') return <IconSheet />;
   if (path.startsWith('/generate'))
     return (
-      <Suspense fallback={<Loading label="Opening the looks" />}>
+      <Suspense fallback={<Loading label={tr("Opening the looks")} />}>
         <Studio query={path.split('?')[1] ?? ''} />
       </Suspense>
     );
@@ -107,13 +108,13 @@ function NewDesign({ query }: { query: string }) {
           meta: fmt
             ? { width: fmt.width, height: fmt.height, title: fmt.name, formatId: fmt.id }
             : w && h
-              ? { width: w, height: h, title: 'Custom size' }
+              ? { width: w, height: h, title: tr("Custom size") }
               : {},
         });
       window.location.replace(`#/d/${id}`);
     })();
   }, [query]);
-  return <Loading label="Laying out a fresh sheet" />;
+  return <Loading label={tr("Laying out a fresh sheet")} />;
 }
 
 export function Loading({ label }: { label: string }) {

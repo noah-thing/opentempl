@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect } from 'react';
 import { useEditor, type Editor } from './Editor';
 import { isTyping, ZOOM_MAX, ZOOM_MIN } from '../canvas/Viewport';
@@ -14,46 +15,46 @@ export interface Shortcut {
 }
 
 export const SHORTCUTS: Shortcut[] = [
-  { keys: '⌘ Z', label: 'Undo', group: 'Edit' },
-  { keys: '⌘ ⇧ Z', label: 'Redo', group: 'Edit' },
-  { keys: '⌘ C / X / V', label: 'Copy, cut, paste', group: 'Edit' },
-  { keys: '⌘ D', label: 'Duplicate', group: 'Edit' },
-  { keys: '⌘ A', label: 'Select everything on the page', group: 'Edit' },
-  { keys: 'Delete', label: 'Delete', group: 'Edit' },
-  { keys: '⌥ drag', label: 'Duplicate while dragging', group: 'Edit' },
-  { keys: '⌘ K', label: 'Command palette', group: 'Edit' },
-  { keys: '⌥ ⌘ C / V', label: 'Copy or paste style', group: 'Edit' },
-  { keys: '⌘ F', label: 'Find and replace', group: 'Edit' },
-  { keys: '⌘ G', label: 'Group', group: 'Arrange' },
-  { keys: '⌘ ⇧ G', label: 'Ungroup', group: 'Arrange' },
-  { keys: '⌘ ]', label: 'Bring forward', group: 'Arrange' },
-  { keys: '⌘ [', label: 'Send backward', group: 'Arrange' },
-  { keys: '⌘ ⌥ ]', label: 'Bring to front', group: 'Arrange' },
-  { keys: '⌘ ⌥ [', label: 'Send to back', group: 'Arrange' },
-  { keys: '⌘ ⇧ L', label: 'Lock or unlock', group: 'Arrange' },
-  { keys: 'Arrows', label: 'Nudge 1 px, with ⇧ 10 px', group: 'Arrange' },
-  { keys: '⌥ ⇧ H / V', label: 'Flip horizontal or vertical', group: 'Arrange' },
-  { keys: 'T', label: 'Text box', group: 'Tools' },
+  { keys: '⌘ Z', label: tr("Undo"), group: 'Edit' },
+  { keys: '⌘ ⇧ Z', label: tr("Redo"), group: 'Edit' },
+  { keys: '⌘ C / X / V', label: tr("Copy, cut, paste"), group: 'Edit' },
+  { keys: '⌘ D', label: tr("Duplicate"), group: 'Edit' },
+  { keys: '⌘ A', label: tr("Select everything on the page"), group: 'Edit' },
+  { keys: 'Delete', label: tr("Delete"), group: 'Edit' },
+  { keys: '⌥ drag', label: tr("Duplicate while dragging"), group: 'Edit' },
+  { keys: '⌘ K', label: tr("Command palette"), group: 'Edit' },
+  { keys: '⌥ ⌘ C / V', label: tr("Copy or paste style"), group: 'Edit' },
+  { keys: '⌘ F', label: tr("Find and replace"), group: 'Edit' },
+  { keys: '⌘ G', label: tr("Group"), group: 'Arrange' },
+  { keys: '⌘ ⇧ G', label: tr("Ungroup"), group: 'Arrange' },
+  { keys: '⌘ ]', label: tr("Bring forward"), group: 'Arrange' },
+  { keys: '⌘ [', label: tr("Send backward"), group: 'Arrange' },
+  { keys: '⌘ ⌥ ]', label: tr("Bring to front"), group: 'Arrange' },
+  { keys: '⌘ ⌥ [', label: tr("Send to back"), group: 'Arrange' },
+  { keys: '⌘ ⇧ L', label: tr("Lock or unlock"), group: 'Arrange' },
+  { keys: 'Arrows', label: tr("Nudge 1 px, with ⇧ 10 px"), group: 'Arrange' },
+  { keys: '⌥ ⇧ H / V', label: tr("Flip horizontal or vertical"), group: 'Arrange' },
+  { keys: 'T', label: tr("Text box"), group: 'Tools' },
   { keys: 'R', label: 'Rectangle', group: 'Tools' },
-  { keys: 'C', label: 'Circle', group: 'Tools' },
-  { keys: 'L', label: 'Line', group: 'Tools' },
-  { keys: 'S', label: 'Sticky note', group: 'Tools' },
+  { keys: 'C', label: tr("Circle"), group: 'Tools' },
+  { keys: 'L', label: tr("Line"), group: 'Tools' },
+  { keys: 'S', label: tr("Sticky note"), group: 'Tools' },
   { keys: 'P', label: 'Pen (click for corners, drag for curves)', group: 'Tools' },
-  { keys: 'D', label: 'Draw', group: 'Tools' },
-  { keys: 'H or Space', label: 'Hand, pan the canvas', group: 'Tools' },
+  { keys: 'D', label: tr("Draw"), group: 'Tools' },
+  { keys: 'H or Space', label: tr("Hand, pan the canvas"), group: 'Tools' },
   { keys: 'V or Esc', label: 'Select', group: 'Tools' },
-  { keys: '⌘ B / I / U', label: 'Bold, italic, underline', group: 'Text' },
+  { keys: '⌘ B / I / U', label: tr("Bold, italic, underline"), group: 'Text' },
   { keys: '⌘ ⇧ K', label: 'Uppercase', group: 'Text' },
-  { keys: '⌘ ⇧ + / −', label: 'Bigger or smaller text', group: 'Text' },
-  { keys: '⌘ + / −', label: 'Zoom in or out', group: 'View' },
-  { keys: '⌘ 0', label: 'Fit page', group: 'View' },
-  { keys: '⌘ 1', label: 'Actual size', group: 'View' },
-  { keys: '⌘ ⌥ P', label: 'Present', group: 'View' },
-  { keys: '⌘ ⇧ R', label: 'Rulers and guides', group: 'View' },
-  { keys: "⌘ '", label: 'Layout grid', group: 'View' },
-  { keys: 'Page up / down', label: 'Previous or next page', group: 'View' },
-  { keys: 'Tab', label: 'Select the next element', group: 'Edit' },
-  { keys: '?', label: 'This list', group: 'View' },
+  { keys: '⌘ ⇧ + / −', label: tr("Bigger or smaller text"), group: 'Text' },
+  { keys: '⌘ + / −', label: tr("Zoom in or out"), group: 'View' },
+  { keys: '⌘ 0', label: tr("Fit page"), group: 'View' },
+  { keys: '⌘ 1', label: tr("Actual size"), group: 'View' },
+  { keys: '⌘ ⌥ P', label: tr("Present"), group: 'View' },
+  { keys: '⌘ ⇧ R', label: tr("Rulers and guides"), group: 'View' },
+  { keys: "⌘ '", label: tr("Layout grid"), group: 'View' },
+  { keys: 'Page up / down', label: tr("Previous or next page"), group: 'View' },
+  { keys: 'Tab', label: tr("Select the next element"), group: 'Edit' },
+  { keys: '?', label: tr("This list"), group: 'View' },
 ];
 
 function zoomBy(editor: Editor, f: number) {
@@ -110,7 +111,7 @@ export function useShortcuts() {
       if (mod && k === '0') return stop(), window.dispatchEvent(new Event('tavla:fit'));
       if (mod && k === '1') return stop(), editor.ui.set({ zoom: 1, autoFit: false });
       if (mod && k === 'e') return stop(), editor.ui.set({ exportOpen: true });
-      if (mod && k === 's') return stop(), editor.toast('Saved on this device. OpenTempl saves as you go.');
+      if (mod && k === 's') return stop(), editor.toast(tr("Saved on this device. OpenTempl saves as you go."));
       if (e.altKey && e.shiftKey && k === 'h') return stop(), editor.flip('x');
       if (e.altKey && e.shiftKey && k === 'v') return stop(), editor.flip('y');
 

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import type { Fill, ImageElement, ShapeElement, ShapeKind, TextElement } from '../doc/types';
 import { makeChart, makeImage, makeLine, makeQr, makeShape, makeTable, makeText, NO_EFFECT, UI_FONT } from '../doc/factory';
 import { coverCrop } from '../editor/Editor';
@@ -233,7 +234,7 @@ export const DEFS2: TemplateDef[] = [
   },
   {
     id: 'logo-pixel',
-    name: 'Logo: pixel mark',
+    name: tr("Logo: pixel mark"),
     category: 'Brand',
     width: 500,
     height: 500,
@@ -251,7 +252,7 @@ export const DEFS2: TemplateDef[] = [
   },
   {
     id: 'logo-badge',
-    name: 'Logo: round badge',
+    name: tr("Logo: round badge"),
     category: 'Brand',
     width: 500,
     height: 500,
@@ -285,7 +286,7 @@ export const DEFS2: TemplateDef[] = [
   },
   {
     id: 'email-header',
-    name: 'Newsletter header',
+    name: tr("Newsletter header"),
     category: 'Web',
     width: 1200,
     height: 400,

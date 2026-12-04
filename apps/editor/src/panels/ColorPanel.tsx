@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { useEditor, type Editor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
@@ -145,7 +146,7 @@ export default function ColorPanel() {
   return (
     <>
       <div className="row" style={{ marginBottom: 8 }}>
-        <label className="swatch" style={{ width: 34, flex: 'none', background: currentSolid ?? '#fff', cursor: 'pointer', overflow: 'hidden' }} title="Pick any colour">
+        <label className="swatch" style={{ width: 34, flex: 'none', background: currentSolid ?? '#fff', cursor: 'pointer', overflow: 'hidden' }} title={tr("Pick any colour")}>
           <input type="color" value={/^#[0-9a-f]{6}$/i.test(hex) ? hex : '#000000'} onChange={(e) => (setHex(e.target.value), set(e.target.value.toUpperCase()))} style={{ opacity: 0, width: '100%', height: '100%' }} />
         </label>
         <div className="field" style={{ flex: 1 }}>
@@ -158,13 +159,13 @@ export default function ColorPanel() {
               if (v.length === 6 || v.length === 3) set('#' + v.toUpperCase());
             }}
             onKeyDown={(e) => e.stopPropagation()}
-            aria-label="Hex colour"
+            aria-label={tr("Hex colour")}
           />
         </div>
         {'EyeDropper' in window ? (
           <button
             className="icon-btn"
-            title="Pick a colour from the screen"
+            title={tr("Pick a colour from the screen")}
             onClick={async () => {
               try {
                 const r = await new (window as unknown as { EyeDropper: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper().open();
@@ -179,7 +180,7 @@ export default function ColorPanel() {
         ) : null}
       </div>
       {docColors.length ? (
-        <Section title="In this design">
+        <Section title={tr("In this design")}>
           <div className="swatches">{docColors.map((c) => swatch(c, 'd' + c))}</div>
         </Section>
       ) : null}
@@ -187,15 +188,15 @@ export default function ColorPanel() {
         <div className="swatches">{brand.colors.map((c) => swatch(c, 'b' + c))}</div>
       </Section>
       {photoColors.length ? (
-        <Section title="From your photos">
+        <Section title={tr("From your photos")}>
           <div className="swatches">{photoColors.map((c) => swatch(c, 'p' + c))}</div>
         </Section>
       ) : null}
-      <Section title="Colours">
+      <Section title={tr("Colours")}>
         <div className="swatches">{DEFAULT.map((c) => swatch(c, 'x' + c))}</div>
       </Section>
       {allowGradient ? (
-        <Section title="Gradients">
+        <Section title={tr("Gradients")}>
           <div className="swatches">
             {GRADIENTS.map((stops, i) => (
               <button key={i} className="swatch" style={{ background: fillCss({ type: 'linear', angle: 135, stops }) }} onClick={() => set({ type: 'linear', angle: gradient?.type === 'linear' ? gradient.angle : 135, stops })} />
@@ -205,7 +206,7 @@ export default function ColorPanel() {
         </Section>
       ) : null}
       {target === 'fill' || target === 'bg' ? (
-        <Section title="Patterns">
+        <Section title={tr("Patterns")}>
           <div className="swatches">
             {PATTERNS.map((p) => {
               const pat = current && typeof current !== 'string' && current.type === 'pattern' ? current : null;
@@ -223,13 +224,13 @@ export default function ColorPanel() {
           {current && typeof current !== 'string' && current.type === 'pattern' ? (
             <div className="stack" style={{ marginTop: 12, padding: 12, borderRadius: 12, background: 'var(--paper)' }}>
               <div className="row-between">
-                <span className="label">Ink and paper</span>
+                <span className="label">{tr("Ink and paper")}</span>
                 <div className="row" style={{ gap: 6 }}>
                   <input type="color" value={current.color.slice(0, 7)} onChange={(e) => set({ ...current, color: e.target.value.toUpperCase() })} />
                   <input type="color" value={current.background.slice(0, 7)} onChange={(e) => set({ ...current, background: e.target.value.toUpperCase() })} />
                 </div>
               </div>
-              <span className="label">Size</span>
+              <span className="label">{tr("Size")}</span>
               <Slider value={current.scale} min={8} max={200} onChange={(scale) => set({ ...current, scale })} />
             </div>
           ) : null}
@@ -272,7 +273,7 @@ function GradientEditor({ fill, onChange }: { fill: Extract<Fill, { type: 'linea
           value={fill.angle}
           style={{ ['--fill' as string]: `${(fill.angle / 360) * 100}%` }}
           onChange={(e) => onChange({ ...fill, angle: Number(e.target.value) })}
-          aria-label="Gradient angle"
+          aria-label={tr("Gradient angle")}
         />
       ) : null}
     </div>

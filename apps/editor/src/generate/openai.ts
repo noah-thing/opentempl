@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { LOOK_FORMATS, legacySize, type LookFormat } from './looks';
 
 // Talks to the OpenAI image API with the user's own key. The key is kept in
@@ -14,9 +15,9 @@ export interface AiSettings {
 
 export const MODELS: { id: string; label: string; custom: boolean }[] = [
   { id: 'gpt-image-2.5-sunburst', label: 'GPT Image 2.5 (best)', custom: true },
-  { id: 'gpt-image-2.5-flare', label: 'GPT Image 2.5 Flare', custom: true },
-  { id: 'gpt-image-2', label: 'GPT Image 2', custom: true },
-  { id: 'gpt-image-1.5', label: 'GPT Image 1.5', custom: false },
+  { id: 'gpt-image-2.5-flare', label: tr("GPT Image 2.5 Flare"), custom: true },
+  { id: 'gpt-image-2', label: tr("GPT Image 2"), custom: true },
+  { id: 'gpt-image-1.5', label: tr("GPT Image 1.5"), custom: false },
   { id: 'gpt-image-1-mini', label: 'GPT Image 1 mini (cheapest)', custom: false },
 ];
 

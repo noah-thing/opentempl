@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEditor } from "../editor/Editor";
 import { useDoc, useFontsVersion, useUI } from "../editor/hooks";
@@ -76,7 +77,7 @@ export default function LayersPanel() {
             : "This page is empty"}
         </h4>
         <span className="hint">
-          Everything you add shows up here, top layer first.
+          {tr("Everything you add shows up here, top layer first.")}
         </span>
       </div>
     );

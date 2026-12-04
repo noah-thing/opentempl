@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import avatar from '../assets/fsconfig.jpg?url';
 import { REPO_PUBLIC, REPO_URL, X_URL } from '../links';
 
@@ -16,10 +17,10 @@ function Verified() {
 
 export function Credit() {
   return (
-    <a className="credit" href={X_URL} target="_blank" rel="noreferrer" title="Made by Noah, @fsconfig on X">
+    <a className="credit" href={X_URL} target="_blank" rel="noreferrer" title={tr("Made by Noah, @fsconfig on X")}>
       <img src={avatar} alt="" width="18" height="18" draggable={false} />
       <span>
-        Made by <b>Noah</b>
+        {tr("Made by")} <b>Noah</b>
         <Verified />
         @fsconfig
       </span>
@@ -41,7 +42,7 @@ export const SHOW_SOURCE = REPO_PUBLIC || import.meta.env.DEV;
 export function GitHubLink({ label = false }: { label?: boolean }) {
   if (!SHOW_SOURCE) return null;
   return (
-    <a className="gh-link" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="OpenTempl on GitHub" title="OpenTempl on GitHub">
+    <a className="gh-link" href={REPO_URL} target="_blank" rel="noreferrer" aria-label={tr("OpenTempl on GitHub")} title={tr("OpenTempl on GitHub")}>
       <GitHubMark />
       {label ? 'GitHub' : null}
     </a>

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useFontsVersion, useUI } from '../editor/hooks';
@@ -168,18 +169,18 @@ export function Present() {
         </RenderContext.Provider>
       </div>
       <div className="present-controls" onClick={(e) => e.stopPropagation()}>
-        <button onClick={() => go(-1)} title="Previous">
+        <button onClick={() => go(-1)} title={tr("Previous")}>
           <Icon name="chevron-left" />
         </button>
         <span className="count">
           {index + 1} of {order.length}
         </span>
-        <button onClick={() => go(1)} title="Next">
+        <button onClick={() => go(1)} title={tr("Next")}>
           <Icon name="chevron-right" />
         </button>
         <button
           onClick={() => window.open(`${window.location.pathname}#/presenter/${editor.s.meta.id}`, 'tavla-presenter', 'width=1280,height=760')}
-          title="Presenter view with notes and a timer"
+          title={tr("Presenter view with notes and a timer")}
         >
           <Icon name="notes" />
         </button>
