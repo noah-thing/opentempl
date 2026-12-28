@@ -27,7 +27,8 @@ export const PageView = memo(function PageView({ page, elements, width, height, 
       width={displayWidth ?? width}
       height={displayHeight ?? height}
       className={className}
-      style={{ display: 'block', overflow: 'hidden', ...style }}
+      // Left to right even inside a right-to-left interface: x positions are absolute.
+      style={{ display: 'block', overflow: 'hidden', direction: 'ltr', ...style }}
     >
       <defs>{fillDef(bgId, page.background, width, height, env.assetUrl)}</defs>
       <rect width={width} height={height} fill={fillRef(bgId, page.background)} />

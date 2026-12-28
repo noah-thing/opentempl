@@ -57,6 +57,7 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
               underline: sg.style.underline ? { style: 'sng' as const } : undefined,
               strike: sg.style.strike ? ('sngStrike' as const) : undefined,
               color: hex(sg.style.color ?? el.color),
+              rtlMode: ln.rtl || undefined,
               breakLine: j === ln.segments.length - 1 && i < lay.lines.length - 1,
             },
           })),

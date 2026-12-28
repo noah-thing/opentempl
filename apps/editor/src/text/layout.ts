@@ -1,4 +1,5 @@
 import type { TextElement, TextRun } from '../doc/types';
+import { bidiLevels, hasRtl, paragraphDirection, visualOrder } from './bidi';
 
 // OpenTempl lays text out itself (instead of trusting the browser) so the canvas,
 // SVG export, PNG export and PDF all break lines in exactly the same places.
@@ -10,6 +11,7 @@ export interface Segment {
   x: number; // left edge inside the box
   width: number;
   style: RunStyle;
+  rtl: boolean; // the letters inside run right to left
 }
 
 export interface LayoutLine {
@@ -20,7 +22,10 @@ export interface LayoutLine {
   width: number;
   prefix?: string; // bullet or number, drawn in the hanging indent
   prefixX?: number;
-  segments: Segment[]; // the line split by style, positioned
+  rtl: boolean; // paragraph direction
+  // The line split by style and direction. Kept in reading order (what PowerPoint
+  // and copy/paste want); x says where each piece is drawn.
+  segments: Segment[];
 }
 
 export interface TextLayout {
@@ -28,6 +33,7 @@ export interface TextLayout {
   height: number;
   lineBox: number;
   maxLineWidth: number;
+  bidi: boolean; // some of the text is right to left
 }
 
 export interface RunStyle {
@@ -41,7 +47,7 @@ export interface RunStyle {
 type TextStyle = Pick<
   TextElement,
   'text' | 'fontFamily' | 'fontSize' | 'fontWeight' | 'italic' | 'letterSpacing' | 'lineHeight' | 'align' | 'uppercase' | 'list' | 'w'
-> & { runs?: TextRun[]; underline?: boolean; strike?: boolean };
+> & { runs?: TextRun[]; underline?: boolean; strike?: boolean; direction?: TextElement['direction'] };
 
 let ctx: CanvasRenderingContext2D | null = null;
 function context() {
@@ -64,7 +70,7 @@ export function layoutText(s: TextStyle, fontsVersion: number): TextLayout {
     cache.clear();
     cacheVersion = fontsVersion;
   }
-  const key = [s.text, s.fontFamily, s.fontSize, s.fontWeight, s.italic, s.underline, s.strike, s.letterSpacing, s.lineHeight, s.align, s.uppercase, s.list, Math.round(s.w), s.runs?.length ? JSON.stringify(s.runs) : ''].join('|');
+  const key = [s.text, s.fontFamily, s.fontSize, s.fontWeight, s.italic, s.underline, s.strike, s.letterSpacing, s.lineHeight, s.align, s.uppercase, s.list, s.direction ?? 'auto', Math.round(s.w), s.runs?.length ? JSON.stringify(s.runs) : ''].join('|');
   const hit = cache.get(key);
   if (hit) return hit;
   const out = compute(s);
@@ -140,6 +146,7 @@ function compute(s: TextStyle): TextLayout {
   const lines: LayoutLine[] = [];
   let maxLineWidth = 0;
   let number = 0;
+  const bidi = s.direction === 'rtl' || hasRtl(text);
 
   let paraStart = 0;
   const paragraphs: [number, number][] = [];
@@ -151,6 +158,9 @@ function compute(s: TextStyle): TextLayout {
 
   for (const [ps, pe] of paragraphs) {
     const para = text.slice(ps, pe);
+    const rtl = bidi && paragraphDirection(para, text, s.direction) === 'rtl';
+    const levels = bidi ? bidiLevels(para, rtl ? 'rtl' : 'ltr') : null;
+    const levelAt = (i: number) => (levels ? levels[i - ps] : 0);
     let prefix: string | undefined;
     let indent = 0;
     c.font = fonts[0];
@@ -217,9 +227,11 @@ function compute(s: TextStyle): TextLayout {
       const lineText = text.slice(a, b);
       const w = measure(a, b);
       const isLast = li === ranges.length - 1;
-      let x = indent;
-      if (s.align === 'center') x = indent + (avail - w) / 2;
-      else if (s.align === 'right') x = indent + avail - w;
+      // The hanging indent of a list sits on the side the paragraph starts from.
+      const start = rtl ? 0 : indent;
+      let x = start;
+      if (s.align === 'center') x = start + (avail - w) / 2;
+      else if (s.align === 'right' || (s.align === 'justify' && isLast && rtl)) x = start + avail - w;
       const top = lines.length * lineBox;
 
       // Justified lines spread the gaps between words; everything else runs on.
@@ -227,33 +239,41 @@ function compute(s: TextStyle): TextLayout {
       if (s.align === 'justify' && !isLast) {
         const spaces = (lineText.match(/\s+/g) ?? []).length;
         if (spaces > 0) gapExtra = (avail - w) / spaces;
+        else if (rtl) x = start + avail - w;
       }
       const segments: Segment[] = [];
-      let cx = x;
+      const segLevels: number[] = [];
       let i = a;
       while (i < b) {
         const id = index[i];
         let j = i + 1;
         // With justify, every space run is its own segment so it can stretch.
         const isSpace = /\s/.test(text[i]);
-        while (j < b && index[j] === id && (gapExtra ? /\s/.test(text[j]) === isSpace : true)) j++;
+        const level = levelAt(i);
+        while (j < b && index[j] === id && levelAt(j) === level && (gapExtra ? /\s/.test(text[j]) === isSpace : true)) j++;
         const segW = measure(i, j);
-        segments.push({ text: text.slice(i, j), x: cx, width: segW + (gapExtra && isSpace ? gapExtra : 0), style: styles[id] });
-        cx += segW + (gapExtra && isSpace ? gapExtra : 0);
+        segments.push({ text: text.slice(i, j), x: 0, width: segW + (gapExtra && isSpace ? gapExtra : 0), style: styles[id], rtl: (level & 1) === 1 });
+        segLevels.push(level);
         i = j;
       }
-      if (!segments.length) segments.push({ text: '', x, width: 0, style: styles[0] });
-      const line: LayoutLine = { text: lineText, x, y: top + baselineOffset, top, width: gapExtra ? avail : w, segments };
+      let cx = x;
+      for (const k of visualOrder(segLevels)) {
+        segments[k].x = cx;
+        cx += segments[k].width;
+      }
+      if (!segments.length) segments.push({ text: '', x, width: 0, style: styles[0], rtl });
+      const line: LayoutLine = { text: lineText, x, y: top + baselineOffset, top, width: gapExtra ? avail : w, rtl, segments };
       if (li === 0 && prefix) {
         line.prefix = prefix;
-        line.prefixX = 0;
+        c.font = fonts[0];
+        line.prefixX = rtl ? width - c.measureText(prefix).width : 0;
       }
       maxLineWidth = Math.max(maxLineWidth, line.width + indent);
       lines.push(line);
     });
   }
 
-  return { lines, height: Math.max(lineBox, lines.length * lineBox), lineBox, maxLineWidth };
+  return { lines, height: Math.max(lineBox, lines.length * lineBox), lineBox, maxLineWidth, bidi };
 }
 
 // Uppercase without changing length, so run offsets stay valid (ß stays ß).
