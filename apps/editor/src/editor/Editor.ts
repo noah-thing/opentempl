@@ -361,7 +361,7 @@ export class Editor {
     const el = this.selected()[0];
     if (!el) return;
     const keys: Record<string, string[]> = {
-      text: ['fontFamily', 'fontSize', 'fontWeight', 'italic', 'underline', 'strike', 'color', 'gradient', 'align', 'lineHeight', 'letterSpacing', 'uppercase', 'effect', 'curve'],
+      text: ['fontFamily', 'fontSize', 'fontWeight', 'italic', 'underline', 'strike', 'color', 'gradient', 'align', 'direction', 'lineHeight', 'letterSpacing', 'uppercase', 'effect', 'curve'],
       shape: ['fill', 'stroke', 'radius'],
       image: ['filters', 'radius', 'border', 'mask'],
       line: ['color', 'width', 'dash', 'start', 'end'],

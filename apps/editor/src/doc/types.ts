@@ -112,6 +112,7 @@ export interface TextElement extends BaseElement {
   letterSpacing: number; // in 1/1000 em, like Canva and most type tools
   uppercase: boolean;
   list: 'none' | 'bullet' | 'number';
+  direction?: 'auto' | 'ltr' | 'rtl'; // reading direction; auto (or missing) = by the first letter
   effect: TextEffect;
   curve: number; // -100..100, 0 = straight
   role?: 'heading' | 'subheading' | 'body';

@@ -16,6 +16,7 @@ import type {
 } from '../doc/types';
 import { VideoPlayer } from './VideoPlayer';
 import { layoutText } from '../text/layout';
+import { firstStrong } from '../text/bidi';
 import { ImageFilterDef, fillDef, fillRef, filtersActive, combinedFilters } from './paint';
 import { useRenderEnv } from './RenderContext';
 import { elementPath, shapePath } from './shapes';
@@ -467,7 +468,8 @@ function TableView({ el }: { el: TableElement }) {
           row.map((cell, c) => (
             <text
               key={`${r}-${c}`}
-              x={c * cw + pad}
+              x={firstStrong(cell) === 'rtl' ? (c + 1) * cw - pad : c * cw + pad}
+              direction={firstStrong(cell) === 'rtl' ? 'rtl' : undefined}
               y={r * rh + rh / 2}
               dominantBaseline="central"
               fontFamily={`"${el.fontFamily}", sans-serif`}
@@ -513,6 +515,46 @@ function TextView({ el, uid }: { el: TextElement; uid: string }) {
   // colours of runs (the top layer); effect layers paint everything one colour.
   const lines = (key: string, props: React.SVGProps<SVGTextElement> & { dx0?: number; dy0?: number; own?: boolean } = {}) => {
     const { dx0 = 0, dy0 = 0, own = false, ...rest } = props;
+    // With Hebrew or Arabic each piece is its own <text>: inside a shared one the
+    // browser would reorder the pieces again. The layout already chose the order
+    // and side of every piece, so the direction is forced, not guessed.
+    if (layout.bidi)
+      return (
+        <g key={key} style={font} {...rest}>
+          {layout.lines.map((ln, i) =>
+            ln.segments.map((sg, j) =>
+              sg.text ? (
+                <text
+                  key={`${i}-${j}`}
+                  x={(sg.rtl ? sg.x + sg.width : sg.x) + dx0}
+                  y={ln.y + dy0}
+                  textAnchor="start"
+                  xmlSpace="preserve"
+                  style={{ direction: sg.rtl ? 'rtl' : 'ltr', unicodeBidi: 'bidi-override' }}
+                  fontWeight={sg.style.fontWeight !== el.fontWeight ? sg.style.fontWeight : undefined}
+                  fontStyle={sg.style.italic !== el.italic ? (sg.style.italic ? 'italic' : 'normal') : undefined}
+                  fill={own && sg.style.color ? sg.style.color : undefined}
+                >
+                  {sg.text}
+                </text>
+              ) : null,
+            ),
+          )}
+          {layout.lines.map((ln, i) =>
+            ln.prefix ? (
+              <text
+                key={`p${i}`}
+                x={(ln.rtl ? el.w : (ln.prefixX ?? 0)) + dx0}
+                y={ln.y + dy0}
+                textAnchor="start"
+                style={{ direction: ln.rtl ? 'rtl' : 'ltr' }}
+              >
+                {ln.prefix}
+              </text>
+            ) : null,
+          )}
+        </g>
+      );
     return (
       <text key={key} style={font} {...rest} xmlSpace="preserve">
         {layout.lines.map((ln, i) =>
@@ -679,7 +721,7 @@ function CurvedText({ el, fill, gradId, font }: { el: TextElement; fill: string;
         {el.gradient && el.gradient.type !== 'solid' ? fillDef(gradId, el.gradient, el.w, el.h, env.assetUrl) : null}
       </defs>
       <rect width={el.w} height={el.h} fill="transparent" />
-      <text style={font} fill={fill} xmlSpace="preserve">
+      <text style={layout.lines[0]?.rtl ? { ...font, direction: 'rtl' } : font} fill={fill} xmlSpace="preserve">
         <textPath href={`#${pathId}`} startOffset="50%" textAnchor="middle">
           {el.uppercase ? text.toUpperCase() : text}
         </textPath>

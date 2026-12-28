@@ -10,7 +10,7 @@ Video bytes are the exception. They live in their own IndexedDB store so version
 
 ## Rendering
 
-Rendering is SVG. The same `PageView` draws the canvas, thumbnails, Present mode and the exports. For export it is rendered to a string with fonts and images inlined, then rasterised. Text has its own line layout (`apps/editor/src/text`), so the screen, PNG, SVG and PDF all break lines in the same place.
+Rendering is SVG. The same `PageView` draws the canvas, thumbnails, Present mode and the exports. For export it is rendered to a string with fonts and images inlined, then rasterised. Text has its own line layout (`apps/editor/src/text`), so the screen, PNG, SVG and PDF all break lines in the same place. Hebrew and Arabic are put in visual order there too (`bidi.ts`), so a design does not depend on how each browser reorders text.
 
 Interaction lives in an HTML overlay above each page.
 
