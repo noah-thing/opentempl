@@ -75,4 +75,4 @@ The end to end test is `qa/relay-e2e.mjs` at the repo root. It drives two isolat
 npx wrangler deploy
 ```
 
-No secrets are needed. The Durable Object class is declared in `wrangler.jsonc` as a SQLite class, which the free Workers plan supports. If you move the Worker to another account or name, change `RELAY_URL` in `apps/editor/src/collab/relayProvider.ts`.
+No secrets are needed. The Durable Object class is declared in `wrangler.jsonc` as a SQLite class, which the free Workers plan supports. If you move the Worker to another account or name, build the editor with `VITE_RELAY_URL=wss://your-worker`.

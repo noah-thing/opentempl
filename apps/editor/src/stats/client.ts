@@ -4,6 +4,7 @@ import pkg from '../../package.json';
 // Anonymous counts: one ping a day and a few named events, each carrying a random ID this browser made
 // for itself. Nothing about the design, the person or the page is sent. See docs/PRIVACY.md.
 
+// Self hosted builds can point this at their own Worker, or set it to nothing to send no counts at all.
 const BASE = (import.meta.env.VITE_STATS_URL as string | undefined) ?? 'https://opentempl-stats.opencursor.workers.dev';
 const INSTALL = 'opentempl:install';
 const SHARE = 'opentempl:share-counts';
@@ -40,7 +41,7 @@ export function setSharing(on: boolean) {
 const ROBOT = typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent ?? ''));
 
 function allowed(): boolean {
-  if (ROBOT) return false;
+  if (ROBOT || !BASE) return false;
   if (!sharingOn()) return false;
   if (navigator.doNotTrack === '1') return false;
   // Local work should not count, unless a build asks for it to test the wiring.
@@ -128,6 +129,7 @@ export type SubscribeResult = 'ok' | 'invalid' | 'limited' | 'failed';
 
 /** The email list is the person's own choice, so it works even with counting off. */
 export async function subscribe(email: string, source: 'footer' | 'export'): Promise<SubscribeResult> {
+  if (!BASE) return 'failed';
   try {
     const res = await fetch(`${BASE}/v1/subscribe`, {
       method: 'POST',
@@ -158,9 +160,11 @@ let usage: Promise<Usage | null> | null = null;
 export function useUsage(): Usage | null {
   const [value, setValue] = useState<Usage | null>(null);
   useEffect(() => {
-    usage ??= fetch(`${BASE}/v1/public`, { credentials: 'omit' })
-      .then((r) => (r.ok ? (r.json() as Promise<Usage>) : null))
-      .catch(() => null);
+    usage ??= BASE
+      ? fetch(`${BASE}/v1/public`, { credentials: 'omit' })
+          .then((r) => (r.ok ? (r.json() as Promise<Usage>) : null))
+          .catch(() => null)
+      : Promise.resolve(null);
     let live = true;
     usage.then((u) => live && setValue(u));
     return () => {

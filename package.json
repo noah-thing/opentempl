@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "npm run dev -w @opentempl/editor",
     "dev:site": "npm run dev -w @opentempl/site",
-    "build": "npm run build -w @opentempl/site && npm run build -w @opentempl/editor",
+    "build": "npm run build -w @opentempl/editor",
     "preview": "npx vite preview --outDir dist --port 4173",
     "typecheck": "npm run typecheck -w @opentempl/editor",
     "test": "npm test -w @opentempl/editor"

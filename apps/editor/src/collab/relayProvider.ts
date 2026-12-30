@@ -16,7 +16,7 @@ import { Reassembler, split } from './relayChunks';
 
 export type RelayStatus = 'connecting' | 'syncing' | 'synced' | 'offline' | 'gone' | 'full';
 
-export const RELAY_URL = 'wss://opentempl-sync.opencursor.workers.dev';
+export const RELAY_URL = (import.meta.env?.VITE_RELAY_URL as string | undefined) || 'wss://opentempl-sync.opencursor.workers.dev';
 
 export interface SocketLike {
   readyState: number;
