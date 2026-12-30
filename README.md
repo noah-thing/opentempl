@@ -222,3 +222,7 @@ OpenTempl is open source under the [MIT License](LICENSE). You can use it, chang
   <br>
   <sub>Copyright © 2026 Noah. OpenTempl is not affiliated with Canva.</sub>
 </p>
+
+<p align="center">
+  <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" height="32" alt="As seen on Open Source Alternatives"></a>
+</p>
