@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.opentempl/opentempl",
+  "title": "OpenTempl",
+  "description": "Design posters, social posts and slides from 337 templates. Free, open source, no account or key.",
+  "version": "0.1.1",
+  "websiteUrl": "https://opentempl.org/mcp",
+  "repository": {
+    "url": "https://github.com/noah-thing/opentempl",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "icons": [
+    {
+      "src": "https://opentempl.org/app-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://opentempl.org/api/mcp"
+    }
+  ]
+}

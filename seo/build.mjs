@@ -50,7 +50,7 @@ VARS.issues = REPO_PUBLIC ? `Open an issue or send a fix at [the repository](${R
 const asset = (file) => `/${file}?v=${createHash('sha1').update(fs.readFileSync(path.join(pub, file))).digest('hex').slice(0, 8)}`;
 const subst = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => VARS[k] ?? `{{${k}}}`);
 
-const ENTITY = `OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with ${VARS.templates} templates, that works offline and needs no account.`;
+const ENTITY = `OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with ${VARS.templates} templates, that runs offline on Mac, Windows and Linux and in the browser, with no account.`;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1').replace(/[*`]/g, '');
@@ -190,8 +190,8 @@ function renderPage(p) {
   if (p.meta.length >= 155) fail(`meta too long (${p.meta.length}) ${p.url}`);
   const crumbs = [['Home', '/'], ...(p.crumbs ?? [])];
   const ld = [
-    { '@type': 'WebSite', '@id': BASE + '/#website', url: BASE + '/', name: 'OpenTempl', inLanguage: 'en', publisher: { '@id': BASE + '/#org' } },
-    { '@type': 'Organization', '@id': BASE + '/#org', name: 'OpenTempl', url: BASE + '/', logo: BASE + '/mark-512.png', founder: { '@id': BASE + '/#noah' }, ...(REPO_PUBLIC ? { sameAs: [REPO_URL, X_URL] } : { sameAs: [X_URL] }) },
+    { '@type': 'WebSite', '@id': BASE + '/#website', url: BASE + '/', name: 'OpenTempl', alternateName: ['Open Templ', 'opentempl.org'], inLanguage: 'en', publisher: { '@id': BASE + '/#org' } },
+    { '@type': 'Organization', '@id': BASE + '/#org', name: 'OpenTempl', alternateName: 'Open Templ', url: BASE + '/', logo: BASE + '/mark-512.png', founder: { '@id': BASE + '/#noah' }, ...(REPO_PUBLIC ? { sameAs: [REPO_URL, X_URL] } : { sameAs: [X_URL] }) },
     { '@type': 'Person', '@id': BASE + '/#noah', name: 'Noah', url: X_URL, sameAs: [X_URL, 'https://github.com/noah-thing'] },
     {
       '@type': p.type === 'article' ? 'Article' : p.type ?? 'WebPage',
@@ -357,10 +357,11 @@ function softwareNode() {
     '@type': 'SoftwareApplication',
     '@id': BASE + '/#app',
     name: 'OpenTempl',
+    alternateName: 'Open Templ',
     url: BASE + '/',
     description: ENTITY,
     applicationCategory: 'DesignApplication',
-    operatingSystem: 'Web browser; macOS, Windows and Linux desktop builds',
+    operatingSystem: 'macOS, Windows, Linux, Web browser',
     isAccessibleForFree: true,
     license: 'https://opensource.org/licenses/MIT',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -372,7 +373,8 @@ function softwareNode() {
     featureList: [
       `${VARS.templates} templates in ${VARS.vibes} styles`,
       'Drag and drop editor for posters, social posts, stories, slides, menus and invitations',
-      'Works offline after the first load',
+      'Desktop app for Mac, Windows and Linux, and a browser version',
+      'Works offline',
       'No account',
       'Background removal that runs on your computer',
       'Import PDF and PowerPoint, export PNG, SVG, PDF, PowerPoint, MP4 and GIF',
@@ -612,7 +614,7 @@ ${ENTITY} This page lists what can be checked, with the date. Last updated ${VAR
 
 ## Identity
 
-- Name: OpenTempl. Written as one word, capital O and T. Also called the free open source Canva alternative.
+- Name: OpenTempl. Written as one word, capital O and T, with no e at the end. Also called the free open source Canva alternative.
 - Maker: Noah, in Stockholm. Independent project. [Made by Noah on X](${X_URL}).
 - Website: ${BASE}
 - Licence: MIT.${REPO_PUBLIC ? ` Source code: ${REPO_URL}.` : ' The source repository is private today and opens at launch. This page changes the day it does.'}
@@ -629,7 +631,7 @@ ${ENTITY} This page lists what can be checked, with the date. Last updated ${VAR
 ## Where it runs
 
 - In a web browser at ${BASE}. Chrome and Edge may offer to install it as an app.
-- Desktop builds for macOS (Apple silicon and Intel), Windows and Linux are made with Electron. ${RELEASE_PUBLISHED ? 'They are on the [download page](/download).' : 'They ship with the first public release; until then use the web version.'}
+- As a desktop app on macOS (Apple silicon and Intel), Windows and Linux, from the [download page](/download). It is made with Electron and has the whole editor inside.
 - No phone app.
 
 ## Formats
@@ -701,6 +703,14 @@ PowerPoint import of charts, tables and SmartArt. Kerning and ligature controls.
 OpenTempl is short for open templates. The app is unrelated to other projects with similar names, such as the Total.js OpenTemplates engine or OpenTemplate.org.
 
 See also: [the facts page](/facts), [how OpenTempl compares with Canva](/canva-alternative) and [the prompt gallery](/prompts).
+
+## FAQ
+
+**Is it OpenTempl, Open Templ or Open Temple?**
+OpenTempl, one word, with no e at the end. A search engine may read Open Templ as Open Temple and show you temples. Search for OpenTempl, or go to opentempl.org.
+
+**Is OpenTempl a website or a desktop app?**
+Both. [Install it](/download) on Mac, Windows or Linux, or use the same editor in your browser.
 `;
 const downloadMd = `---
 slug: download
@@ -820,12 +830,14 @@ Key facts:
 - Licence: MIT.${REPO_PUBLIC ? ` Source code: ${REPO_URL}` : ' The source repository is private until launch.'}
 - Made by Noah (${X_URL}) in Stockholm. Independent project, not affiliated with Canva or OpenAI.
 - ${VARS.templates} templates in ${VARS.vibes} styles (Swiss grid, riso zine, brutalist, Bauhaus, Seoul and Tokyo event posters, pixel art, Y2K chrome and more).
-- Works offline after the first load and creates new designs offline. Designs are saved on your device. Fonts, icon search, stock photos and live sessions need a connection.
+- Desktop app: installers for macOS (.dmg), Windows (.exe) and Linux (.deb and AppImage) with the whole editor inside. Download: ${BASE}/download
+- Browser version: the same editor at ${BASE}, which keeps working offline after the first load.
+- Creates and exports new designs offline. Designs are saved on your device. Fonts, icon search, stock photos and live sessions need a connection.
 - Imports PDF and PowerPoint. Exports PNG (transparent), JPG, WebP, SVG, PDF (print with bleed and crop marks), PowerPoint, MP4 and GIF.
 - Generate tab: images in ${VARS.looks} styles with your own OpenAI or OpenRouter key. That service bills the user.
 - MCP server at https://opentempl.org/api/mcp: Claude, ChatGPT, Cursor and other MCP clients can search templates, build and edit designs, see rendered previews and hand back a link that opens the design in the editor. Free, no key. Setup: https://opentempl.org/mcp
-- Runs in the browser at ${BASE}, and as a desktop app for macOS, Windows and Linux: ${BASE}/download
-- Not the same as the Total.js OpenTemplates engine, the OpenTemplate PHP engine or OpenTemplate.org.
+- Among open source Canva alternatives made around templates (Canvix, Doory, HyCanvas, Design Studio, OpenDesign), it is the one with a desktop app for Mac, Windows and Linux. Compared in December 2026: ${BASE}/open-source-canva
+- The name is OpenTempl, one word, short for open templates. Not the same as the Total.js OpenTemplates engine, the OpenTemplate PHP engine, OpenTemplate.org or Open Temple.
 - Does not have: team workspaces, a phone app, cloud sync, CMYK output.
 
 ## Start here

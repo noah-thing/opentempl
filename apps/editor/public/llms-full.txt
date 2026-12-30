@@ -1,6 +1,6 @@
 # OpenTempl: full text
 
-> OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that works offline and needs no account.
+> OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that runs offline on Mac, Windows and Linux and in the browser, with no account.
 
 This file holds the text of every page on opentempl.org except the individual prompt pages, which are summarised. Updated December 2026.
 
@@ -99,7 +99,7 @@ Updated: 2026-12-30
 
 A Canva alternative you can keep, offline and free
 
-OpenTempl is a free, open source design app for posters, social posts, slides, menus and invitations. It works offline, needs no account and has no paid tier. It is not affiliated with Canva.
+OpenTempl is a free, open source Canva alternative for posters, social posts, slides, menus and invitations. It installs on Mac, Windows and Linux, runs in your browser, works offline and needs no account. It is not affiliated with Canva.
 
  If you are looking for a Canva alternative, the useful question is what you use Canva for. For making your own posters, posts and slides, OpenTempl does the job and you keep the files. For team workspaces, huge stock libraries and phone apps, it does not, and Canva is the better tool. 
  Who should switch 
@@ -111,7 +111,7 @@ OpenTempl is a free, open source design app for posters, social posts, slides, m
    Templates.  337 across 34 styles, from Swiss grid and riso zine to brutalist, Bauhaus and Y2K.  Browse them .   A real editor.  Pages, smart guides that show the spacing, 23 shapes, a vector pen, charts, tables, QR codes, curved text, 1,344 Google Fonts and your own font files.   Photo tools.  Crop, masks, filters, adjustment sliders and background removal that runs on your computer.   Resize and repeat.  Magic resize into any format, bulk create from a pasted table, brand kits.   Import.  PowerPoint and PDF files, with editable text.   Export.  PNG including transparent, JPG, WebP, SVG, PDF for screen or print, PowerPoint, MP4 and GIF.   Live editing.  Share a link and edit together, with each other's cursors and selections.   Images from your own OpenAI or OpenRouter key.  32 styles in the Generate tab. They bill you, and OpenTempl takes nothing.  
  OpenTempl next to other Canva alternatives 
        OpenTempl  Penpot  Polotno Studio  Inkscape  Canva      Open source  Yes, MIT  Yes, MPL 2.0  No, the SDK is a commercial product  Yes, GPL  No    Works offline  Yes  Only if you self host  Not claimed  Yes  Limited, see below    Account needed  No  Yes, or self host  No  No  Yes    Built around templates  Yes  No, it is a design and prototyping tool  Yes  No, it is a vector editor  Yes    Price  Free  Free, with paid team plans  Studio is free, the SDK is paid  Free  Free plan and paid plans     
- Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide. For more open source tools, see  open source Canva alternatives compared . 
+ Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide. Ten open source tools, Doory, Canvix and HyCanvas among them, are in  open source Canva alternatives compared . 
  Is it better than Canva? 
  It depends on the job. OpenTempl is better in these ways: 
   It works offline from the first minute and creates new designs offline. Canva's offline mode edits designs you marked ahead of time, for a limited period.  You do not need an account.  The files are yours, in an editable OpenTempl file and in open formats.  Exports that Canva keeps behind a paid plan, such as transparent PNG and SVG, are free. See  Canva Pro features in OpenTempl .  It is open source.  
@@ -119,6 +119,9 @@ OpenTempl is a free, open source design app for posters, social posts, slides, m
   The template and stock library is far larger.  It has phone apps.  It has team workspaces, comments, approvals and brand controls at company scale.  It has AI tools and a content planner built in.  It has years of polish and a very large user base. OpenTempl is new, and one person makes it.  
  Moving your Canva work over 
  In Canva, download a design as PDF or PowerPoint. Open the file in OpenTempl. PowerPoint files keep their text, shapes, pictures and notes. PDF text becomes editable text boxes. Fonts that are not available get a close match, and complex effects can flatten, so check the result before you rely on it. There is no direct Canva import.   Open one of these and change it      Paper exhibition poster       Film night poster       Drinks menu block grid       Eye mosaic       Hello announcement      See all 337 templates     Start designing  
+
+Is OpenTempl a website or a desktop app?
+Both. You can install the app on Mac, Windows or Linux, or use the same editor at opentempl.org. The app has the whole editor inside, so it opens without a connection.
 
 Is OpenTempl a Canva clone?
 No. It is a separate editor written from scratch, with its own templates and its own look. It does not use Canva's code, content or servers.
@@ -344,14 +347,14 @@ Yes. Export the print PDF with bleed and crop marks and take it in.
 
 ---
 
-# Free poster maker: no watermark, no sign up
+# Free poster maker: open source, no watermark, no sign up
 
 URL: https://opentempl.org/free-poster-maker
 Updated: 2026-12-30
 
-Free poster maker
+Free, open source poster maker
 
-Make a poster in OpenTempl without an account, without a watermark and without paying. Start from one of 337 templates in 34 styles, or from a blank A3, A4 or custom page, and export a PNG or a print PDF with bleed and crop marks.
+OpenTempl is a free, open source poster maker with no account and no watermark. Start from one of 337 templates in 34 styles, or from a blank A3, A4 or custom page, and export a PNG or a print PDF with bleed and crop marks.
 
  Make a poster in five steps 
   Open the editor and pick a size. A3 portrait is the usual poster; A4, square and landscape are there too, and you can type your own.  Choose a style.  Swiss grid  for order,  riso zine  for ink and grain,  Seoul and Tokyo  for dense colour,  brutalist  for blunt type. All 34 are on the  templates page .  Replace the words and the picture. Double click text to edit. Drop a photo onto a frame and drag inside it to crop. Remove a photo's background if you need to.  Check it. The design check flags text that does not stand out from what is behind it, text that is too small, photos that will print soft and anything that sits off the page.  Export. PNG for screens, PDF for print, SVG if you want to keep editing in a vector tool.  
@@ -364,6 +367,9 @@ Make a poster in OpenTempl without an account, without a watermark and without p
 
 Is there a watermark?
 No.
+
+Is it open source?
+Yes, under the MIT licence. The code is on GitHub.
 
 What resolution can I export?
 PNG up to 4x the page size. At A3 that is a large file. PDF keeps text and vectors sharp at any size.
@@ -450,14 +456,14 @@ Yes. Open the image in an editor such as OpenTempl and add or change the text, c
 
 ---
 
-# OpenTempl MCP server: let your assistant design
+# MCP server for posters and slides: free, open source
 
 URL: https://opentempl.org/mcp
 Updated: 2026-12-30
 
-Let your assistant design in OpenTempl
+Let Claude or ChatGPT design your posters and slides
 
-OpenTempl has an MCP server. Connect it to Claude, ChatGPT, Cursor or any other assistant that speaks MCP, ask for a poster, a post or a deck, and the assistant builds it in OpenTempl, looks at a preview of every version, fixes what is off and gives you a link. The link opens the design in the editor, where you can change anything and export it. Free, with no account and no key.
+OpenTempl is a free, open source design app with an MCP server. Connect it to Claude, ChatGPT, Cursor or any other assistant that speaks MCP, ask for a poster, a post or a deck, and the assistant builds it in OpenTempl, looks at a preview of every version, fixes what is off and gives you a link. The link opens the design in the editor, where you can change anything and export it. Free, with no account and no key.
 
  Address 
   https://opentempl.org/api/mcp  
@@ -474,6 +480,9 @@ OpenTempl has an MCP server. Connect it to Claude, ChatGPT, Cursor or any other 
 Does it cost anything?
 No. The server, the templates, the previews and the editor are free. Previews come from a shared free allowance; on a very busy day an assistant may get the link without a preview.
 
+Is this the Canva MCP server?
+No. Canva runs its own server for designs in a Canva account. This one works with OpenTempl, a separate open source app, and needs no account.
+
 Which assistant works best?
 One that can look at images, because it checks every preview. Recent Claude and ChatGPT models both handle it well.
 
@@ -485,23 +494,23 @@ Yes. It is in the OpenTempl repository, under the MIT license, like the rest of 
 
 ---
 
-# Open source Canva alternative on GitHub: OpenTempl
+# Open source Canva alternatives on GitHub, compared
 
 URL: https://opentempl.org/open-source-canva
 Updated: 2026-12-30
 
-An open source Canva alternative
+Open source Canva alternatives, compared
 
-OpenTempl is a free design app for posters, social posts, slides, menus and invitations. The source code is on GitHub under the MIT licence, and you can start in your browser without an account.
+OpenTempl is a free, open source Canva alternative for posters, social posts, slides, menus and invitations. It has 337 templates and an MIT licence, needs no account, and installs on Mac, Windows and Linux or runs in your browser.
 
- Canva itself is not open source. OpenTempl is a separate app, written from scratch, with 337 templates of its own in 34 styles. It is not affiliated with Canva. 
- What you can do with it 
-  Start from a template and change the words, colours, fonts and photos.  Draw with a vector pen, add charts, tables, QR codes and curved text, and remove photo backgrounds on your own computer.  Open PowerPoint and PDF files with the text still editable.  Export PNG with a transparent background, SVG, print PDF with bleed, PowerPoint, MP4 and GIF.  Send a link and edit together. OpenTempl encrypts the design before it leaves your computer.  Work offline after the first load.  
- Open source design tools compared 
-     Tool  Licence  Made for  Templates  How you use it      OpenTempl  MIT  Posters, social posts, slides, menus, invitations  337 in 34 styles  Browser without an account, or the app for Mac, Windows and Linux     Doory   Attribution Assurance License  Posters, social posts, slides, cards  10  Browser, or your own server with Docker     HyCanvas   AGPL 3.0  Graphics, slides, video, whiteboards, docs and sheets  140  Browser, or your own server with Docker     Penpot   MPL 2.0  Interface design and prototypes for product teams  Libraries for interface design  Browser with an account, or your own server     Graphite   Apache 2.0  Vector art and procedural graphics  Example artwork  Browser    Inkscape  GPL  Illustration and logos  Few  App for Mac, Windows and Linux    GIMP  GPL  Photo editing  None  App for Mac, Windows and Linux     
+ We make OpenTempl. This page also covers nine other open source tools, and says when one of them suits you better. Canva itself is not open source, and none of these projects is affiliated with it. 
+ The tools side by side 
+     Tool  Licence  Made for  Templates  Where it runs  Account      OpenTempl  MIT  Posters, social posts, slides, menus, invitations  337 in 34 styles  Apps for Mac, Windows and Linux, or any browser  No     Canvix   MIT  Social posts, slides, posters, logos  366  Browser, a Windows package, or your own server with a database  Optional     Doory   Attribution Assurance License  Posters, social posts, slides, cards  10  Browser, or your own server with Docker  Optional     HyCanvas   AGPL 3.0  Graphics, slides, video, whiteboards, docs and sheets  140  Browser, or your own server with Postgres  Yes     Design Studio   Apache 2.0  Social posts, slides, posters, menus, memes  1,408  App for Windows 10 and 11  No     OpenDesign   MIT  LinkedIn and Instagram graphics  6  Your own computer or server  No login built in     Penpot   MPL 2.0  Interface design and prototypes for product teams  Libraries for interface design  Browser, or your own server  Yes     Graphite   Apache 2.0  Vector art and procedural graphics  Example artwork  Browser  No    Inkscape  GPL  Illustration and logos  Few  App for Mac, Windows and Linux  No    GIMP  GPL  Photo editing  None  App for Mac, Windows and Linux  No     
  We read each project's own repository in December 2026. These projects move fast, so check them before you decide. 
  Which one fits you 
-   You want to make a poster or a post today.  Use OpenTempl. It has the most templates of the tools above that are made for posters and posts, and there is nothing to set up.   You want one server for a whole team, with logins and roles.  Look at HyCanvas or Doory. OpenTempl has no accounts, so it has no roles either.   You design apps and websites.  Use Penpot. It is closer to Figma than to Canva.   You draw.  Use Inkscape for vectors, or Krita for painting.  
+   You want to make a poster, a post or slides today, on any computer.  Use OpenTempl. Of the template based tools above, it is the only one with an app for Mac, Windows and Linux.   You use Windows and want as many templates as possible.  Design Studio lists 1,408.   You want one server for a whole team, with logins and roles.  Look at HyCanvas or Doory. OpenTempl has no accounts, so it has no roles either.   You want to host it without a database.  OpenTempl is static files. See  self hosting .   You design apps and websites.  Use Penpot. It is closer to Figma than to Canva.   You draw.  Use Inkscape for vectors, or Krita for painting.  
+ What you can do with OpenTempl 
+  Start from a template and change the words, colours, fonts and photos.  Draw with a vector pen, add charts, tables, QR codes and curved text, and remove photo backgrounds on your own computer.  Open PowerPoint and PDF files with the text still editable.  Export PNG with a transparent background, SVG, print PDF with bleed, PowerPoint, MP4 and GIF.  Send a link and edit together. OpenTempl encrypts the design before it leaves your computer.  Work offline. The desktop app has the whole editor inside, and the browser version keeps working after the first load.  Let Claude, ChatGPT or Cursor build a design for you through the free  MCP server .  
  What the MIT licence lets you do 
  MIT licensed.  Source code on GitHub . You can use OpenTempl at work, read how it works, change it and ship your own version. 
  The photos, objects, characters and textures in the built in library were made for OpenTempl, and you can use them for anything. Icons from Iconify and photos from Unsplash keep the licences they came with. 
@@ -521,10 +530,19 @@ Is Canva open source?
 No. Canva is proprietary software.
 
 Is there an open source version of Canva?
-There is no official one. OpenTempl, Doory and HyCanvas are independent open source apps for the same kind of work. OpenTempl has 337 templates, an MIT licence and no account.
+There is no official one. OpenTempl, Canvix, Doory and HyCanvas are independent open source apps for the same kind of work. OpenTempl has 337 templates, an MIT licence and no account.
 
-Which open source Canva alternative has the most templates?
-Of the ones we compared in December 2026, OpenTempl, with 337. HyCanvas lists 140 and Doory lists 10.
+What is the best open source Canva alternative?
+It depends on what you make. OpenTempl fits posters, social posts and slides on your own computer. HyCanvas fits a team that runs its own server. Penpot fits interface design.
+
+Is there an open source Canva alternative with a desktop app?
+Yes. OpenTempl installs on Mac, Windows and Linux. Design Studio installs on Windows.
+
+Which open source Canva alternatives work offline?
+OpenTempl and Design Studio, both made around templates. Inkscape and GIMP work offline too, for drawing and photo editing.
+
+Which one has the most templates?
+Of the ones we compared in December 2026, Design Studio lists 1,408, Canvix 366, OpenTempl 337, HyCanvas 140 and Doory 10.
 
 Is OpenTempl on GitHub?
 Yes, at github.com/noah-thing/opentempl, under the MIT licence.
@@ -1595,14 +1613,14 @@ Updated: 2026-12-30
 
 OpenTempl facts
 
-OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that works offline and needs no account. This page lists what can be checked, with the date. Last updated December 2026.
+OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that runs offline on Mac, Windows and Linux and in the browser, with no account. This page lists what can be checked, with the date. Last updated December 2026.
 
  Identity 
-  Name: OpenTempl. Written as one word, capital O and T. Also called the free open source Canva alternative.  Maker: Noah, in Stockholm. Independent project.  Made by Noah on X .  Website: https://opentempl.org  Licence: MIT. Source code: https://github.com/noah-thing/opentempl.  Price: free. No paid plan, no trial, no ads.  Not affiliated with Canva or OpenAI.  
+  Name: OpenTempl. Written as one word, capital O and T, with no e at the end. Also called the free open source Canva alternative.  Maker: Noah, in Stockholm. Independent project.  Made by Noah on X .  Website: https://opentempl.org  Licence: MIT. Source code: https://github.com/noah-thing/opentempl.  Price: free. No paid plan, no trial, no ads.  Not affiliated with Canva or OpenAI.  
  Counts 
   Templates: 337, in 34 styles and 33 kinds of document.  Styles for image generation (Looks): 32.  Fonts: 1,344 Google Fonts plus your own font files.  Shapes: 23. Icons: about 200,000 through Iconify.  
  Where it runs 
-  In a web browser at https://opentempl.org. Chrome and Edge may offer to install it as an app.  Desktop builds for macOS (Apple silicon and Intel), Windows and Linux are made with Electron. They are on the  download page .  No phone app.  
+  In a web browser at https://opentempl.org. Chrome and Edge may offer to install it as an app.  As a desktop app on macOS (Apple silicon and Intel), Windows and Linux, from the  download page . It is made with Electron and has the whole editor inside.  No phone app.  
  Formats 
   Import: PDF with editable text, PowerPoint (text, shapes, pictures, backgrounds, speaker notes), the OpenTempl file. Charts, tables and SmartArt in PowerPoint files are not imported yet.  Export: PNG (transparent, up to 4x), JPG, WebP, SVG, PDF for screen or print with bleed and crop marks, PowerPoint with editable text, MP4, GIF, a ZIP of pages, the editable OpenTempl file.  Colour: RGB. No CMYK output or ICC profiles yet.  
  Offline and the internet 
@@ -1621,7 +1639,7 @@ Updated: 2026-12-30
 
 What is OpenTempl
 
-OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that works offline and needs no account.
+OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with 337 templates, that runs offline on Mac, Windows and Linux and in the browser, with no account.
 
  It makes posters, Instagram posts and stories, slides, menus, flyers, invitations and business cards. You start from one of 337 templates or a blank page, drag things where you want them, and export when it looks right. It opens PowerPoint and PDF files, and it exports PNG, SVG, PDF, PowerPoint, MP4 and GIF. 
  Why it exists 
@@ -1635,6 +1653,12 @@ OpenTempl is a free, open source (MIT) design app for posters, social media post
  The name 
  OpenTempl is short for open templates. The app is unrelated to other projects with similar names, such as the Total.js OpenTemplates engine or OpenTemplate.org. 
  See also:  the facts page ,  how OpenTempl compares with Canva  and  the prompt gallery . 
+
+Is it OpenTempl, Open Templ or Open Temple?
+OpenTempl, one word, with no e at the end. A search engine may read Open Templ as Open Temple and show you temples. Search for OpenTempl, or go to opentempl.org.
+
+Is OpenTempl a website or a desktop app?
+Both. Install it on Mac, Windows or Linux, or use the same editor in your browser.
 
 ---
 

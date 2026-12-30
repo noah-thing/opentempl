@@ -10,7 +10,7 @@ cover: asia-kanji-museum
 shot: poster
 strip: asia-kanji-museum,photo-red-slab-film,food-menu-drinks-blocks,pixel-eye-mosaic,seventies-stacked-hello
 ---
-OpenTempl is a free, open source design app for posters, social posts, slides, menus and invitations. It works offline, needs no account and has no paid tier. It is not affiliated with Canva.
+OpenTempl is a free, open source Canva alternative for posters, social posts, slides, menus and invitations. It installs on Mac, Windows and Linux, runs in your browser, works offline and needs no account. It is not affiliated with Canva.
 
 If you are looking for a Canva alternative, the useful question is what you use Canva for. For making your own posters, posts and slides, OpenTempl does the job and you keep the files. For team workspaces, huge stock libraries and phone apps, it does not, and Canva is the better tool.
 
@@ -53,7 +53,7 @@ Stay with Canva if you:
 | Built around templates | Yes | No, it is a design and prototyping tool | Yes | No, it is a vector editor | Yes |
 | Price | Free | Free, with paid team plans | Studio is free, the SDK is paid | Free | Free plan and paid plans |
 
-Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide. For more open source tools, see [open source Canva alternatives compared](/open-source-canva).
+Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide. Ten open source tools, Doory, Canvix and HyCanvas among them, are in [open source Canva alternatives compared](/open-source-canva).
 
 ## Is it better than Canva?
 
@@ -78,6 +78,9 @@ Canva is better in these ways:
 In Canva, download a design as PDF or PowerPoint. Open the file in OpenTempl. PowerPoint files keep their text, shapes, pictures and notes. PDF text becomes editable text boxes. Fonts that are not available get a close match, and complex effects can flatten, so check the result before you rely on it. There is no direct Canva import.
 
 ## FAQ
+
+**Is OpenTempl a website or a desktop app?**
+Both. You can [install the app](/download) on Mac, Windows or Linux, or use the same editor at opentempl.org. The app has the whole editor inside, so it opens without a connection.
 
 **Is OpenTempl a Canva clone?**
 No. It is a separate editor written from scratch, with its own templates and its own look. It does not use Canva's code, content or servers.

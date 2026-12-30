@@ -1,8 +1,8 @@
 ---
 slug: free-poster-maker
-title: Free poster maker: no watermark, no sign up
+title: Free poster maker: open source, no watermark, no sign up
 meta: Make posters in 34 styles from {{templates}} templates. Download PNG, PDF with bleed or SVG. Free, works offline, nothing to sign up for.
-h1: Free poster maker
+h1: Free, open source poster maker
 crumb: Poster maker
 type: guide
 og: free-poster-maker
@@ -13,7 +13,7 @@ startLabel: Make a poster
 second: Browse poster styles|/templates
 strip: xerox-pink-poster,mid-century-chair-exhibition,riso-img-fish-fair,swiss-cropped-word,photo-blue-signal
 ---
-Make a poster in OpenTempl without an account, without a watermark and without paying. Start from one of {{templates}} templates in {{vibes}} styles, or from a blank A3, A4 or custom page, and export a PNG or a print PDF with bleed and crop marks.
+OpenTempl is a free, open source poster maker with no account and no watermark. Start from one of {{templates}} templates in {{vibes}} styles, or from a blank A3, A4 or custom page, and export a PNG or a print PDF with bleed and crop marks.
 
 ## Make a poster in five steps
 
@@ -39,6 +39,9 @@ If you want a picture made by an image model first, the [prompt gallery](/prompt
 
 **Is there a watermark?**
 No.
+
+**Is it open source?**
+Yes, under the MIT licence. The code is on [GitHub](https://github.com/noah-thing/opentempl).
 
 **What resolution can I export?**
 PNG up to 4x the page size. At A3 that is a large file. PDF keeps text and vectors sharp at any size.
