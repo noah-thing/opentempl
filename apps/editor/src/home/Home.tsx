@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { navigate } from '../App';
 import { deleteDesign, duplicateDesign, getThumb, importDesign, listDesigns, onDesignsChange, updateEntry, type DesignEntry } from '../io/designs';
 import { pickFiles } from '../io/upload';
+import { FULL_MESSAGE, isFull } from '../io/db';
 import { Menu, Popover, type MenuItem } from '../ui/Popover';
 import { TEMPLATES } from '../templates';
 import { TemplatePreview } from '../templates/Preview';
@@ -13,6 +14,7 @@ import { blended, byScore, loadTemplateIndex, thumbUrl, type TemplateEntry, type
 import { loadLooks, sampleUrl, type Look } from '../generate/looks';
 import { Subscribe } from '../ui/Subscribe';
 import { SHOW_USAGE_FROM, useUsage } from '../stats/client';
+import { UpdateNote } from './UpdateNote';
 import './home.css';
 
 // Inside the desktop app the download page has nothing to offer.
@@ -43,13 +45,23 @@ function ago(t: number) {
   return new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+// Opens a file as a design, or says why it could not.
 async function openFile(f: File) {
+  try {
+    await openAsDesign(f);
+  } catch (e) {
+    window.alert(isFull(e) ? FULL_MESSAGE : `${f.name} could not be opened. It may be damaged or empty.`);
+  }
+}
+
+async function openAsDesign(f: File) {
   const name = f.name.toLowerCase();
   if (name.endsWith('.pdf')) return navigate(`/d/${await (await import('../io/pdfImport')).importPdf(f)}`);
   if (name.endsWith('.pptx')) return navigate(`/d/${await (await import('../io/pptxImport')).importPptx(f)}`);
   if (name.endsWith('.opentempl') || name.endsWith('.tavla')) {
     const id = await importDesign(f);
-    if (id) navigate(`/d/${id}`);
+    if (!id) throw new Error('Not an OpenTempl design');
+    navigate(`/d/${id}`);
   }
 }
 
@@ -257,7 +269,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
             <div className="hero-col">
               <span className="hero-n">02</span>
               <b>{total || 'Hundreds of'} templates</b>
-              <span>In {vibeOrder.length || 'many'} vibes, from Swiss grids to pixel art. Every part can be changed.</span>
+              <span>In {vibeOrder.length || 'many'} vibes, from Swiss grids to pixel art. Every part can be changed. </span>
               {usage && usage.installs30d >= SHOW_USAGE_FROM ? <span>Used by {usage.installs30d.toLocaleString('en')} people this month.</span> : null}
             </div>
             <div className="hero-col">
@@ -389,6 +401,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
           <span>Drop an .opentempl file, PDF or PowerPoint file to open it</span>
         </div>
       ) : null}
+      <UpdateNote />
     </div>
   );
 }
