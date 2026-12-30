@@ -6,7 +6,7 @@ import { coverCrop } from '../editor/Editor';
 import { LOOK_FORMATS, zonesFor, type Look } from './looks';
 import type { Brief } from './prompt';
 import { placeKnownText, splitIntoLayers, type FoundText, type LayerResult } from './layers';
-import { cutoutSubject, getSettings, hasKey, inpaint } from './openai';
+import { canRepaint, cutoutSubject, inpaint } from './openai';
 
 // Turns a generated picture into OpenTempl elements: either one image, or Magic
 // layers (background, cut out subject, real text boxes).
@@ -81,7 +81,7 @@ export async function designFromImage(image: Blob, look: Look, brief: Brief, cho
   const W = f.width, H = f.height;
   let elements: Element[] = [];
   let assets: Asset[] = [];
-  const repaint = choice.repaint && hasKey() ? (img: Blob, mask: Blob, prompt: string) => inpaint(img, mask, prompt) : undefined;
+  const repaint = choice.repaint && canRepaint() ? (img: Blob, mask: Blob, prompt: string) => inpaint(img, mask, prompt) : undefined;
   if (!choice.layers) {
     const a = await prepareImage(image, look.name);
     assets = [a];
@@ -89,7 +89,7 @@ export async function designFromImage(image: Blob, look: Look, brief: Brief, cho
   } else {
     // Made without text: set the brief's words in the Look's fonts. Made with text: read it back off the picture.
     const known = brief.textMode !== 'baked';
-    const cutout = choice.repaint && hasKey() ? (img: Blob) => cutoutSubject(img) : undefined;
+    const cutout = choice.repaint && canRepaint() ? (img: Blob) => cutoutSubject(img) : undefined;
     const result = await splitIntoLayers(image, { findText: !known, separateSubject: choice.subject, repaint, cutout, onStatus });
     if (known) {
       // Words are placed by looking at the full picture, subject included, so they land in space that is really calm.
@@ -123,5 +123,3 @@ export async function designFromImage(image: Blob, look: Look, brief: Brief, cho
     assets,
   };
 }
-
-export const repaintAvailable = () => hasKey() && !!getSettings().model;

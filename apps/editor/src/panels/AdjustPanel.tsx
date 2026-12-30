@@ -7,7 +7,7 @@ import { Section, Slider } from './controls';
 import { NO_FILTERS } from '../doc/factory';
 import { removeBackground } from '../tools/removeBackground';
 import { magicLayers } from '../tools/magicLayers';
-import { hasKey } from '../generate/openai';
+import { canRepaint } from '../generate/openai';
 import { Icon } from '../ui/icons';
 
 const ADJUST: { key: keyof ImageFilters; label: string; min: number }[] = [
@@ -56,7 +56,7 @@ export default function AdjustPanel() {
           onClick={async () => {
             setBusy('Reading the picture');
             try {
-              await magicLayers(editor, el, { subject: false, repaint: hasKey() }, setBusy);
+              await magicLayers(editor, el, { subject: false, repaint: canRepaint() }, setBusy);
             } catch (e) {
               editor.toast(String((e as Error).message ?? e));
             }
@@ -66,7 +66,7 @@ export default function AdjustPanel() {
           <Icon name="layers" /> Magic layers
         </button>
         <p className="hint" style={{ margin: '6px 0 0' }}>
-          Magic layers lifts the words off a picture as editable text boxes and rebuilds what was behind them. Both run on your machine with open models; the first run downloads them once.{hasKey() ? ' With your OpenAI key connected, what was behind the words is repainted by GPT Image.' : ''}
+          Magic layers lifts the words off a picture as editable text boxes and rebuilds what was behind them. Both run on your machine with open models; the first run downloads them once.{canRepaint() ? ' With your OpenAI key connected, what was behind the words is repainted by GPT Image.' : ''}
         </p>
       </Section>
       <Section title="Filters" action={f.preset !== 'none' ? <button onClick={() => set({ preset: 'none' })}>Clear</button> : null}>

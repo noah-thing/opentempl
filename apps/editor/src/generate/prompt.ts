@@ -31,9 +31,9 @@ export interface Brief {
 
 export const emptyBrief = (look?: Look): Brief => ({
   subject: '',
-  headline: look?.example.headline ?? '',
-  subline: look?.example.subline ?? '',
-  details: look?.example.details ?? '',
+  headline: '',
+  subline: '',
+  details: '',
   mood: '',
   extra: '',
   colors: [],
@@ -42,6 +42,20 @@ export const emptyBrief = (look?: Look): Brief => ({
   refs: [],
   useLookSample: true,
 });
+
+// Nothing written yet means trying the look out, with the example shown in the form. Once
+// anything is filled in, only the person's own words are used.
+export function withExample(look: Look, brief: Brief): Brief {
+  if ([brief.subject, brief.headline, brief.subline, brief.details].some((t) => t.trim())) return brief;
+  const { subject, headline, subline, details } = look.example;
+  return { ...brief, subject, headline: headline ?? '', subline: subline ?? '', details: details ?? '' };
+}
+
+// For changing one thing about a picture that is otherwise right.
+export function changePrompt(change: string, brief: Brief) {
+  const words = brief.textMode === 'baked' ? '' : ' Do not draw any letters, words or numbers.';
+  return `Change this picture: ${change.trim()}. Keep everything else exactly as it is: the same subject, layout, style, colours, texture and level of detail.${words}`;
+}
 
 const REF_ROLE_TEXT: Record<RefRole, string> = {
   subject: 'the real thing to show (a product, place, dish or object). Show it faithfully: same shape, proportions, colours and details, but drawn or photographed in this Look',

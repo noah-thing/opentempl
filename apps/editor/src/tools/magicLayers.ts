@@ -4,7 +4,7 @@ import { newId } from '../doc/design';
 import { addUpload } from '../io/uploads';
 import { splitIntoLayers } from '../generate/layers';
 import { layerElements } from '../generate/build';
-import { cutoutSubject, hasKey, inpaint } from '../generate/openai';
+import { canRepaint, cutoutSubject, inpaint } from '../generate/openai';
 
 // Magic layers on any picture in a design: the photo is replaced, in place, by
 // a group of a background, the cut out subject and editable text boxes.
@@ -21,8 +21,8 @@ export async function magicLayers(editor: Editor, el: ImageElement, opts: { subj
   const result = await splitIntoLayers(visible, {
     findText: true,
     separateSubject: opts.subject,
-    repaint: opts.repaint && hasKey() ? (image, mask, prompt) => inpaint(image, mask, prompt) : undefined,
-    cutout: opts.repaint && hasKey() ? (image) => cutoutSubject(image) : undefined,
+    repaint: opts.repaint && canRepaint() ? (image, mask, prompt) => inpaint(image, mask, prompt) : undefined,
+    cutout: opts.repaint && canRepaint() ? (image) => cutoutSubject(image) : undefined,
     onStatus,
   });
   if (!result.texts.length && !result.subject) {

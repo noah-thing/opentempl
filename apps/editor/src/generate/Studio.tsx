@@ -4,10 +4,12 @@ import { Wordmark } from '../ui/Logo';
 import { Icon } from '../ui/icons';
 import { createDesign } from '../io/designs';
 import { pickFiles } from '../io/upload';
+import { FULL_MESSAGE, isFull } from '../io/db';
 import { useBrand } from '../panels/brand';
 import { loadLooks, sampleUrl, styleRefs, LOOK_FORMATS, type Look, type LookFormat } from './looks';
-import { composePrompt, emptyBrief, type Brief, type RefRole, type TextMode } from './prompt';
-import { generateImages, getSettings, hasKey, onSettingsChange } from './openai';
+import { changePrompt, composePrompt, emptyBrief, withExample, type Brief, type RefRole, type TextMode } from './prompt';
+import { addMade, listMade, removeMade, type Made } from './made';
+import { canRepaint, generateImages, getSettings, hasKey, MODELS, onSettingsChange, unreachable } from './openai';
 import { designFromImage, type LayerChoice } from './build';
 import { KeyDialog } from './KeyDialog';
 import { track } from '../stats/client';
@@ -15,7 +17,7 @@ import './studio.css';
 
 // #/generate: the Looks gallery and the brief. A Look is an art direction; the
 // user says what it is for, and OpenTempl writes the prompt and either runs it with
-// their OpenAI key or hands it to ChatGPT. Results open as layered designs.
+// their own key or hands it to ChatGPT. Results open as layered designs.
 
 const MOODS = ['warm', 'playful', 'calm', 'loud', 'premium', 'nostalgic', 'raw', 'friendly', 'mysterious', 'fresh'];
 const ROLES: { id: RefRole; label: string }[] = [
@@ -32,12 +34,16 @@ const TEXT_MODES: { id: TextMode; label: string; hint: string }[] = [
   { id: 'none', label: 'No text', hint: 'Just the artwork.' },
 ];
 
-interface Result {
-  id: string;
-  url: string;
-  blob: Blob;
-  lookId: string;
-  brief: Brief;
+type Result = Made & { url: string };
+const shownAs = (m: Made): Result => ({ ...m, url: URL.createObjectURL(m.blob) });
+
+// The brief survives a trip to the editor and back.
+let draft = emptyBrief();
+
+function connected() {
+  const s = getSettings();
+  if (s.provider === 'openrouter') return `OpenRouter · ${s.openrouter.model.split('/').pop()}`;
+  return `OpenAI · ${MODELS.find((m) => m.id === s.model)?.label.replace(/ \(.*/, '')}`;
 }
 
 export function Studio({ query }: { query: string }) {
@@ -46,14 +52,17 @@ export function Studio({ query }: { query: string }) {
   // A link to another look while Generate is already open only changes the hash.
   useEffect(() => setLookId(new URLSearchParams(query).get('look')), [query]);
   const [family, setFamily] = useState('All');
-  const [brief, setBrief] = useState<Brief>(emptyBrief());
+  const [brief, setBrief] = useState<Brief>(draft);
   const [promptEdit, setPromptEdit] = useState<string | null>(null);
   const [keyOpen, setKeyOpen] = useState(false);
   const [keyed, setKeyed] = useState(hasKey());
+  const [repaint, setRepaint] = useState(canRepaint());
   const [n, setN] = useState(2);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<Result[]>([]);
+  const [making, setMaking] = useState<{ count: number; format: LookFormat; since: number } | null>(null);
+  const top = useRef<HTMLElement>(null);
   const [chatgpt, setChatgpt] = useState(false);
   const [choice, setChoice] = useState<LayerChoice>({ layers: true, subject: false, repaint: true });
   const abort = useRef<AbortController | null>(null);
@@ -62,8 +71,21 @@ export function Studio({ query }: { query: string }) {
   useEffect(() => {
     document.title = 'Generate · OpenTempl';
     loadLooks().then(setLooks);
-    return onSettingsChange(() => setKeyed(hasKey())) as () => void;
+    listMade()
+      .then((all) => setResults(all.map(shownAs)))
+      .catch(() => {});
+    return onSettingsChange(() => {
+      setKeyed((before) => {
+        // Editable text is what a key is for, so connecting one switches to it.
+        if (!before && hasKey()) setBrief((b) => ({ ...b, textMode: b.textMode === 'baked' ? 'layers' : b.textMode }));
+        return hasKey();
+      });
+      setRepaint(canRepaint());
+    }) as () => void;
   }, []);
+  useEffect(() => {
+    draft = brief;
+  }, [brief]);
 
   const look = looks?.find((l) => l.id === lookId) ?? null;
   // Editable text needs the picture made here with a key; through ChatGPT the words go into the picture.
@@ -72,7 +94,8 @@ export function Studio({ query }: { query: string }) {
   }, [keyed, brief.textMode]);
   useEffect(() => {
     if (!look) return;
-    setBrief((b) => ({ ...emptyBrief(look), subject: b.subject, mood: b.mood, colors: b.colors, refs: b.refs, extra: b.extra, format: look.formats.includes(b.format) ? b.format : emptyBrief(look).format }));
+    // Everything written so far comes along to the next look.
+    setBrief((b) => ({ ...b, format: look.formats.includes(b.format) ? b.format : emptyBrief(look).format }));
     setPromptEdit(null);
     window.history.replaceState(null, '', `#/generate?look=${look.id}`);
   }, [look?.id]);
@@ -84,29 +107,59 @@ export function Studio({ query }: { query: string }) {
     return ['All', ...[...n].filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t]) => t)];
   }, [looks]);
   const shown = (looks ?? []).filter((l) => family === 'All' || l.tags.includes(family));
-  const composed = look ? composePrompt(look, brief) : '';
+  // While nothing is written the example fills in, and the fields show it as a hint.
+  const blank = ![brief.subject, brief.headline, brief.subline, brief.details].some((t) => t.trim());
+  const composed = look ? composePrompt(look, withExample(look, brief)) : '';
   const prompt = promptEdit ?? composed;
+  const moods = brief.mood.split(',').map((m) => m.trim()).filter(Boolean);
   const set = (p: Partial<Brief>) => {
     setBrief((b) => ({ ...b, ...p }));
     setPromptEdit(null);
   };
 
-  async function run() {
-    if (!look) return;
-    if (!hasKey()) return setKeyOpen(true);
+  // Newest first, on screen at once and saved for next time.
+  function keep(pictures: { blob: Blob; lookId: string; brief: Brief }[]) {
+    const fresh: Made[] = pictures.map((p) => ({ ...p, id: crypto.randomUUID(), at: Date.now() }));
+    setResults((rs) => [...fresh.map(shownAs), ...rs]);
+    addMade(fresh).catch((e) => setError(isFull(e) ? FULL_MESSAGE : 'The pictures could not be saved here. Download the ones you like.'));
+  }
+
+  async function make(count: number, format: LookFormat, ask: (signal: AbortSignal) => Promise<Blob[]>, lookId: string, from: Brief) {
     setError(null);
-    setBusy(`Making ${n === 1 ? 'one picture' : `${n} pictures`}. This takes about a minute.`);
     abort.current = new AbortController();
+    setMaking({ count, format, since: Date.now() });
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     try {
-      const images = [...(brief.useLookSample ? [sampleUrl(look.id), ...styleRefs(look).map((r) => r.img)] : []), ...brief.refs.map((r) => r.url)];
-      const blobs = await generateImages({ prompt, format: brief.format, images, n, signal: abort.current.signal });
+      const blobs = await ask(abort.current.signal);
+      if (!blobs.length) throw new Error('No picture came back. Try again, or change the brief a little.');
       track('generate_used');
-      setResults((rs) => [...blobs.map((blob) => ({ id: crypto.randomUUID(), url: URL.createObjectURL(blob), blob, lookId: look.id, brief: { ...brief } })), ...rs]);
+      keep(blobs.map((blob) => ({ blob, lookId, brief: from })));
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') setError((e as Error).message);
+      const err = e as Error;
+      if (err.name !== 'AbortError') setError(unreachable(err) ? 'Could not reach the image service. Are you online?' : err.message);
     } finally {
-      setBusy(null);
+      setMaking(null);
     }
+  }
+
+  function run() {
+    if (!look || making) return;
+    if (!hasKey()) return setKeyOpen(true);
+    const filled = withExample(look, brief);
+    const images = [...(brief.useLookSample ? [sampleUrl(look.id), ...styleRefs(look).map((r) => r.img)] : []), ...brief.refs.map((r) => r.url)];
+    make(n, brief.format, (signal) => generateImages({ prompt, format: brief.format, images, n, signal }), look.id, filled);
+  }
+
+  function change(r: Result, what: string) {
+    if (making) return;
+    if (!hasKey()) return setKeyOpen(true);
+    make(1, r.brief.format, (signal) => generateImages({ prompt: changePrompt(what, r.brief), format: r.brief.format, images: [r.blob], n: 1, signal }), r.lookId, r.brief);
+  }
+
+  function forget(r: Result) {
+    setResults((rs) => rs.filter((x) => x.id !== r.id));
+    URL.revokeObjectURL(r.url);
+    removeMade(r.id).catch(() => {});
   }
 
   async function open(r: Result, c: LayerChoice) {
@@ -137,12 +190,51 @@ export function Studio({ query }: { query: string }) {
         </a>
         <span className="studio-crumb">Generate</span>
         <button className="btn btn-outline" onClick={() => setKeyOpen(true)}>
-          {keyed ? `OpenAI key · ${getSettings().model.replace('gpt-image-', 'GPT Image ')}` : 'OpenAI key'}
+          {keyed ? connected() : 'Connect a key'}
         </button>
       </header>
 
       <div className={`studio-body ${look ? 'has-look' : ''}`}>
         <main className="looks">
+          {results.length || making ? (
+            <section className="results" ref={top}>
+              <div className="results-head">
+                <h2>Your pictures</h2>
+                {results.length ? (
+                  <div className="layer-opts">
+                    <label title="Splits the picture into a background and text you can edit">
+                      <input type="checkbox" checked={choice.layers} onChange={(e) => setChoice({ ...choice, layers: e.target.checked })} /> Magic layers
+                    </label>
+                    <label className={choice.layers ? '' : 'is-off'}>
+                      <input type="checkbox" disabled={!choice.layers} checked={choice.subject} onChange={(e) => setChoice({ ...choice, subject: e.target.checked })} /> Cut out the subject too (experimental)
+                    </label>
+                    <label className={choice.layers && repaint ? '' : 'is-off'} title={repaint ? 'Uses your OpenAI credit' : 'Needs an OpenAI key'}>
+                      <input type="checkbox" disabled={!choice.layers || !repaint} checked={choice.repaint && repaint} onChange={(e) => setChoice({ ...choice, repaint: e.target.checked })} /> Repaint behind with OpenAI
+                    </label>
+                  </div>
+                ) : null}
+              </div>
+              <div className="results-grid">
+                {making
+                  ? Array.from({ length: making.count }, (_, i) => (
+                      <div key={`m${i}`} className="result">
+                        <div className="result-making" style={{ aspectRatio: `${LOOK_FORMATS[making.format].width} / ${LOOK_FORMATS[making.format].height}` }}>
+                          {i === 0 ? <Elapsed since={making.since} /> : null}
+                        </div>
+                        {i === 0 ? (
+                          <button className="btn btn-outline" onClick={() => abort.current?.abort()}>
+                            Stop
+                          </button>
+                        ) : null}
+                      </div>
+                    ))
+                  : null}
+                {results.map((r) => (
+                  <ResultCard key={r.id} r={r} busy={!!busy} canChange={keyed && !making} onOpen={() => open(r, choice)} onChange={(what) => change(r, what)} onForget={() => forget(r)} />
+                ))}
+              </div>
+            </section>
+          ) : null}
           <div className="looks-head">
             <h1>Looks</h1>
             <p>Art directions too rich for a template. Pick one, say what it's for, and get a picture in that look for your own thing, with your words set as real, editable text.</p>
@@ -190,7 +282,7 @@ export function Studio({ query }: { query: string }) {
         </main>
 
         {look ? (
-          <aside className="brief">
+          <aside className="brief" onKeyDown={(e) => e.key === 'Enter' && (e.metaKey || e.ctrlKey) && run()}>
             <div className="brief-head">
               <div>
                 <h2>{look.name}</h2>
@@ -255,9 +347,9 @@ export function Studio({ query }: { query: string }) {
               <small>{TEXT_MODES.find((m) => m.id === brief.textMode)!.hint}</small>
               {brief.textMode !== 'none' ? (
                 <>
-                  <input value={brief.headline} placeholder="Headline" onChange={(e) => set({ headline: e.target.value })} />
-                  <input value={brief.subline} placeholder="Second line" onChange={(e) => set({ subline: e.target.value })} />
-                  <input value={brief.details} placeholder="Date, place, price, link" onChange={(e) => set({ details: e.target.value })} />
+                  <input value={brief.headline} placeholder={blank ? `Headline, like “${look.example.headline}”` : 'Headline'} onChange={(e) => set({ headline: e.target.value })} />
+                  <input value={brief.subline} placeholder={(blank && look.example.subline) || 'Second line'} onChange={(e) => set({ subline: e.target.value })} />
+                  <input value={brief.details} placeholder={(blank && look.example.details) || 'Date, place, price, link'} onChange={(e) => set({ details: e.target.value })} />
                 </>
               ) : null}
             </div>
@@ -306,7 +398,7 @@ export function Studio({ query }: { query: string }) {
               <input value={brief.mood} placeholder="A few words: warm, a bit nostalgic, summer evening" onChange={(e) => set({ mood: e.target.value })} />
               <div className="chips small">
                 {MOODS.map((m) => (
-                  <button key={m} className="chip" onClick={() => set({ mood: brief.mood ? `${brief.mood}, ${m}` : m })}>
+                  <button key={m} className={`chip ${moods.includes(m) ? 'is-on' : ''}`} onClick={() => set({ mood: (moods.includes(m) ? moods.filter((x) => x !== m) : [...moods, m]).join(', ') })}>
                     {m}
                   </button>
                 ))}
@@ -359,8 +451,8 @@ export function Studio({ query }: { query: string }) {
               {/* Without a key, ChatGPT is the way in, so it leads; with a key, making it here leads. */}
               {keyed ? (
                 <div className="row">
-                  <button className="btn btn-primary big" disabled={!!busy} onClick={run}>
-                    Generate
+                  <button className="btn btn-primary big" disabled={!!busy || !!making} onClick={run}>
+                    {making ? 'Making it' : 'Generate'}
                   </button>
                   <select value={n} onChange={(e) => setN(Number(e.target.value))} title="How many versions">
                     {[1, 2, 3, 4].map((x) => (
@@ -378,11 +470,11 @@ export function Studio({ query }: { query: string }) {
                 Make it in ChatGPT <span className="free-tag">Free</span>
               </button>
               {!keyed ? (
-                <button className="btn btn-outline big" disabled={!!busy} onClick={run}>
-                  Use your OpenAI key
+                <button className="btn btn-outline big" disabled={!!busy || !!making} onClick={run}>
+                  Use your own key
                 </button>
               ) : null}
-              <small>ChatGPT is free: send the prompt there and bring the picture back. With your own OpenAI key it is made right here and opens as layers.</small>
+              <small>ChatGPT is free: send the prompt there and bring the picture back. With your own OpenAI or OpenRouter key it is made right here and opens as layers.</small>
             </div>
           </aside>
         ) : null}
@@ -391,11 +483,6 @@ export function Studio({ query }: { query: string }) {
       {busy || error ? (
         <div className={`studio-toast ${error ? 'is-error' : ''}`}>
           {error ?? busy}
-          {busy && abort.current ? (
-            <button className="btn btn-outline" onClick={() => abort.current?.abort()}>
-              Stop
-            </button>
-          ) : null}
           {error ? (
             <button className="icon-btn" onClick={() => setError(null)}>
               <Icon name="close" />
@@ -404,56 +491,81 @@ export function Studio({ query }: { query: string }) {
         </div>
       ) : null}
 
-      {results.length ? (
-        <section className="results">
-          <div className="results-head">
-            <h2>Made in this session</h2>
-            <div className="layer-opts">
-              <label>
-                <input type="checkbox" checked={choice.layers} onChange={(e) => setChoice({ ...choice, layers: e.target.checked })} /> Magic layers
-              </label>
-              <label className={choice.layers ? '' : 'is-off'}>
-                <input type="checkbox" disabled={!choice.layers} checked={choice.subject} onChange={(e) => setChoice({ ...choice, subject: e.target.checked })} /> Also cut out the subject (experimental)
-              </label>
-              <label className={choice.layers && keyed ? '' : 'is-off'}>
-                <input type="checkbox" disabled={!choice.layers || !keyed} checked={choice.repaint && keyed} onChange={(e) => setChoice({ ...choice, repaint: e.target.checked })} /> Repaint behind with GPT
-              </label>
-            </div>
-          </div>
-          <div className="results-grid">
-            {results.map((r) => (
-              <div key={r.id} className="result">
-                <img src={r.url} alt="" />
-                <div className="row">
-                  <button className="btn btn-primary" disabled={!!busy} onClick={() => open(r, choice)}>
-                    Open as a design
-                  </button>
-                  <a className="btn btn-outline" href={r.url} download={`${r.brief.headline || 'tavla'}.jpg`}>
-                    <Icon name="download" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       {keyOpen ? <KeyDialog onClose={() => setKeyOpen(false)} /> : null}
       {chatgpt && look ? (
         <ChatGPTDialog
           look={look}
           brief={brief}
-          prompt={promptEdit ?? composePrompt(look, brief, { forChatGPT: true })}
+          prompt={promptEdit ?? composePrompt(look, withExample(look, brief), { forChatGPT: true })}
           onClose={() => setChatgpt(false)}
           onResult={async (picture) => {
             setChatgpt(false);
             // ChatGPT makes 1:1, 2:3 or 3:2; trim to the chosen format so the design lays out right.
             const f = LOOK_FORMATS[brief.format];
             const blob = await cropToAspect(picture, f.width / f.height);
-            setResults((rs) => [{ id: crypto.randomUUID(), url: URL.createObjectURL(blob), blob, lookId: look.id, brief: { ...brief } }, ...rs]);
+            // The words are in ChatGPT's picture, so they are read from it, never set on top a second time.
+            const filled = withExample(look, brief);
+            keep([{ blob, lookId: look.id, brief: { ...filled, textMode: filled.textMode === 'none' ? 'none' : 'baked' } }]);
+            requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
           }}
         />
       ) : null}
+    </div>
+  );
+}
+
+function Elapsed({ since }: { since: number }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span role="status">
+      Making it. This takes about a minute.
+      <b>{Math.max(0, Math.round((now - since) / 1000))} s</b>
+    </span>
+  );
+}
+
+const fileName = (r: Result) => `${(r.brief.headline || r.lookId).replace(/[\\/:*?"<>|]+/g, ' ').trim()}.${r.blob.type.split('/')[1]?.replace('jpeg', 'jpg') || 'png'}`;
+
+function ResultCard({ r, busy, canChange, onOpen, onChange, onForget }: { r: Result; busy: boolean; canChange: boolean; onOpen: () => void; onChange: (what: string) => void; onForget: () => void }) {
+  const [what, setWhat] = useState<string | null>(null);
+  return (
+    <div className="result">
+      <img src={r.url} alt={r.brief.headline || r.brief.subject} />
+      <div className="row">
+        <button className="btn btn-primary" disabled={busy} onClick={onOpen}>
+          Open as a design
+        </button>
+        <a className="btn btn-outline" href={r.url} download={fileName(r)} title="Download">
+          <Icon name="download" />
+        </a>
+        <button className="btn btn-outline" title="Remove" onClick={() => window.confirm('Remove this picture? It cannot be brought back.') && onForget()}>
+          <Icon name="trash" />
+        </button>
+      </div>
+      {what === null ? (
+        <button className="link-btn" disabled={!canChange} title={canChange ? undefined : 'Needs a key'} onClick={() => setWhat('')}>
+          Change something
+        </button>
+      ) : (
+        <form
+          className="row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!what.trim()) return;
+            onChange(what);
+            setWhat(null);
+          }}
+        >
+          <input autoFocus value={what} placeholder="Make the background blue" onChange={(e) => setWhat(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setWhat(null)} aria-label="What to change" />
+          <button className="btn btn-outline" disabled={!what.trim() || !canChange}>
+            Change
+          </button>
+        </form>
+      )}
     </div>
   );
 }

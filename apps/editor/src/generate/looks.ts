@@ -50,7 +50,7 @@ export interface Look {
   refs?: LookRef[];
 }
 
-// The pins sent along to the image model as style references (by URL; OpenAI fetches them).
+// The pins sent along to the image model as style references (by URL; the service fetches them).
 export const styleRefs = (look: Look) => (look.refs ?? []).slice(0, 2);
 
 const base = () => `${import.meta.env.BASE_URL}looks/`;
@@ -78,7 +78,7 @@ export const LOOK_FORMATS: Record<LookFormat, { name: string; width: number; hei
   slide: { name: 'Slide', width: 1920, height: 1080, formatId: 'slides', api: '1920x1088', aspect: '16:9 landscape', zones: 'post' },
 };
 
-// Older GPT image models only take three sizes.
+// ChatGPT makes pictures in three sizes.
 export function legacySize(f: LookFormat) {
   const { width, height } = LOOK_FORMATS[f];
   return width === height ? '1024x1024' : width > height ? '1536x1024' : '1024x1536';

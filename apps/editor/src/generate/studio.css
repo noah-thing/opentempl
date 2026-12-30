@@ -331,7 +331,7 @@
   gap: 12px;
   align-items: center;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   padding: 10px 14px;
   border-radius: 12px;
   font-weight: 500;
@@ -340,13 +340,17 @@
 }
 .studio-toast.is-error {
   background: var(--tomato);
+  color: #fff;
 }
-.studio-toast .btn {
-  height: 28px;
+.studio-toast .icon-btn {
+  color: inherit;
 }
 
 .results {
-  padding: 0 clamp(16px, 4vw, 56px) 60px;
+  scroll-margin-top: 72px;
+  margin: 8px 0 36px;
+  padding-bottom: 28px;
+  box-shadow: 0 1px 0 var(--line-2);
 }
 .results-head {
   display: flex;
@@ -382,6 +386,57 @@
 .result {
   display: grid;
   gap: 8px;
+  align-content: start;
+}
+.result .link-btn {
+  justify-self: start;
+}
+.result .link-btn:disabled {
+  opacity: 0.45;
+}
+.result input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-1, 8px);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.result-making {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: var(--r-2);
+  background: linear-gradient(100deg, var(--sheet) 35%, var(--sheet-2) 50%, var(--sheet) 65%) 0 0 / 300% 100%;
+  animation: making 2.4s linear infinite;
+  color: var(--ink-2);
+  text-align: center;
+  font-size: 13px;
+}
+.result-making b {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes making {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-making {
+    animation: none;
+  }
 }
 .result img {
   width: 100%;
