@@ -66,7 +66,8 @@ To update, pull, build again and copy the folder over the old one. People keep t
 | Live sharing | The OpenTempl relay, which holds only encrypted data, and the public PeerJS broker for live cursors | Deploy the Worker in `sync/` and build with `VITE_RELAY_URL` |
 | Anonymous counts | The OpenTempl counter | Build with `VITE_STATS_URL=` to send nothing |
 | Background removal | Downloads an open model once, then runs on the person's computer | Nothing to do |
-| Generate | OpenAI or OpenRouter, with each person's own key. A few reference pictures load from Pinterest | Leave it alone and no prompt is sent |
+| Generate | OpenAI or OpenRouter, with each person's own key | Leave it alone and no prompt is sent |
+| Style pictures on the home page and in Generate | Pinterest | Nothing to do |
 
 For a build that sends no counts:
 
