@@ -27,11 +27,20 @@ async function renderPage() {
       page = null;
     });
     return b;
-  })();
+  })().catch((e) => {
+    // Forget a failed launch, or this instance would repeat the failure forever.
+    browser = null;
+    throw e;
+  });
   page ??= (async () => {
     const p = await (await browser).newPage();
-    await p.goto(`${SITE}/#/mcp-render`, { waitUntil: 'domcontentloaded', timeout: 25_000 });
-    await p.waitForSelector('body[data-ready=yes]', { timeout: 25_000 });
+    try {
+      await p.goto(`${SITE}/#/mcp-render`, { waitUntil: 'domcontentloaded', timeout: 25_000 });
+      await p.waitForSelector('body[data-ready=yes]', { timeout: 25_000 });
+    } catch (e) {
+      p.close().catch(() => {});
+      throw e;
+    }
     return p;
   })();
   try {
@@ -58,7 +67,9 @@ async function handle(req) {
     return Response.json(out);
   } catch (e) {
     // A crashed page or browser is started fresh next time.
+    const broken = page;
     page = null;
+    broken?.then((p) => p.close()).catch(() => {});
     return Response.json({ error: 'render_failed', detail: String(e?.message ?? e).slice(0, 300) }, { status: 500 });
   }
 }

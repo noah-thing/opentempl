@@ -107,9 +107,14 @@ export async function buildDraft(draft: Draft, opts: { reportDownloads?: boolean
           el.assetId = null;
         } else if (d.cover.includes(el.id)) el.crop = coverCrop(a.width, a.height, el.w, el.h);
       }
+      if (el.type === 'shape' && el.fill.type === 'image' && !byId.has(el.fill.assetId)) missing.push(d.images[el.fill.assetId]?.url ?? el.fill.assetId);
       elements[el.id] = el;
     }
-    const bg = p.background.type === 'image' && !byId.has(p.background.assetId) ? ({ type: 'solid', color: '#FFFFFF' } as const) : p.background;
+    let bg = p.background;
+    if (bg.type === 'image' && !byId.has(bg.assetId)) {
+      missing.push(d.images[bg.assetId]?.url ?? bg.assetId);
+      bg = { type: 'solid', color: '#FFFFFF' };
+    }
     pages[p.id] = { id: p.id, name: p.name, background: bg, elementIds: p.elements.map((e) => e.id), notes: p.notes, transition: p.transition, duration: p.duration, hidden: (p as { hidden?: boolean }).hidden };
     pageOrder.push(p.id);
   }

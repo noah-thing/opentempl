@@ -68,6 +68,8 @@ function downloadTarget(raw: string): string | null {
 
 export async function handleUnsplash(query: Record<string, string | undefined>, key: string | undefined, doFetch: Fetch = fetch as unknown as Fetch): Promise<ProxyResult> {
   if (!key) return { status: 503, body: { error: 'not_configured' } };
+  // Each new address is a fresh call against the hourly limit, so made up parameters cannot be used to skip the cache.
+  if (Object.keys(query).some((k) => !['q', 'page', 'download'].includes(k))) return { status: 400, body: { error: 'bad_query' } };
   const headers = { Authorization: `Client-ID ${key}`, 'Accept-Version': 'v1' };
   const q = (query.q ?? '').trim();
   if (q.length > 100) return { status: 400, body: { error: 'bad_query' } };

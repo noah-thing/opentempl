@@ -50,8 +50,10 @@ const OPEN = { 'access-control-allow-origin': '*', 'cache-control': 'no-store' }
 
 async function read(id: string, req: Request, env: Env): Promise<Response> {
 	if (!ID.test(id)) { return json({ error: 'not_found' }, 404, OPEN); }
+	// The MCP server reads for many people from a few addresses, so with its key it is not counted.
+	const ours = sameKey(req.headers.get('authorization') ?? '', `Bearer ${env.DRAFTS_KEY ?? ''}`);
 	const ip = req.headers.get('cf-connecting-ip');
-	if (ip && env.READS && !(await env.READS.limit({ key: ip })).success) { return json({ error: 'slow_down' }, 429, OPEN); }
+	if (!ours && ip && env.READS && !(await env.READS.limit({ key: ip })).success) { return json({ error: 'slow_down' }, 429, OPEN); }
 	const row = await env.DB.prepare('SELECT body, version, updated FROM drafts WHERE id = ?1').bind(id).first<{ body: string; version: number; updated: number }>();
 	if (!row) { return json({ error: 'not_found' }, 404, OPEN); }
 	return new Response(`{"id":${JSON.stringify(id)},"version":${row.version},"updated":${row.updated},"draft":${row.body}}`, {
@@ -73,9 +75,13 @@ async function write(id: string | null, req: Request, env: Env): Promise<Respons
 	const now = Date.now();
 	if (id) {
 		if (!ID.test(id)) { return json({ error: 'not_found' }, 404); }
-		const row = await env.DB.prepare('UPDATE drafts SET body = ?2, version = version + 1, updated = ?3 WHERE id = ?1 RETURNING version')
-			.bind(id, text, now).first<{ version: number }>();
-		return row ? json({ id, version: row.version }) : json({ error: 'not_found' }, 404);
+		// The version the change was made to. Someone else's edit in between means starting over from theirs.
+		const from = Number(req.headers.get('x-draft-version')) || null;
+		const row = await env.DB.prepare('UPDATE drafts SET body = ?2, version = version + 1, updated = ?3 WHERE id = ?1 AND (?4 IS NULL OR version = ?4) RETURNING version')
+			.bind(id, text, now, from).first<{ version: number }>();
+		if (row) { return json({ id, version: row.version }); }
+		const exists = await env.DB.prepare('SELECT 1 AS k FROM drafts WHERE id = ?1').bind(id).first();
+		return exists ? json({ error: 'changed' }, 409) : json({ error: 'not_found' }, 404);
 	}
 	const fresh = newId();
 	await env.DB.prepare('INSERT INTO drafts (id, body, version, created, updated) VALUES (?1, ?2, 1, ?3, ?3)').bind(fresh, text, now).run();

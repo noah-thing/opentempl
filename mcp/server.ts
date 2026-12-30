@@ -104,18 +104,43 @@ const key = () => {
   return k;
 };
 
-async function saveDraft(draft: Draft, id?: string): Promise<{ id: string; version: number }> {
-  return getJson(`${DRAFTS}/v1/drafts${id ? `/${id}` : ''}`, {
-    method: id ? 'PUT' : 'POST',
-    headers: { authorization: `Bearer ${key()}`, 'content-type': 'application/json' },
-    body: JSON.stringify(draft),
-  });
+// The store takes 256 KB. Said here, before the work of building a design that cannot be kept.
+const MAX_DRAFT = 250_000;
+
+function packed(draft: Draft): string {
+  const body = JSON.stringify(draft);
+  if (body.length > MAX_DRAFT) throw new DraftError('This design has more edits than one design can hold. Start a new one for the remaining pages.');
+  return body;
+}
+
+async function saveDraft(draft: Draft): Promise<{ id: string; version: number }> {
+  return getJson(`${DRAFTS}/v1/drafts`, { method: 'POST', headers: { authorization: `Bearer ${key()}`, 'content-type': 'application/json' }, body: packed(draft) });
+}
+
+// Two edits to one design can arrive at the same moment. The second finds the version moved on
+// and is applied again on top of the first, so neither is lost.
+async function changeDraft(id: string, change: (ops: Op[]) => Op[]) {
+  for (let tries = 0; ; tries++) {
+    const rec = await loadDraft(id);
+    const draft: Draft = { ...rec.draft, ops: change(rec.draft.ops) };
+    const body = packed(draft);
+    const design = buildDesign(draft, await sources(draft));
+    const res = await fetch(`${DRAFTS}/v1/drafts/${rec.id}`, {
+      method: 'PUT',
+      headers: { authorization: `Bearer ${key()}`, 'content-type': 'application/json', 'x-draft-version': String(rec.version) },
+      body,
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.status === 409 && tries < 4) continue;
+    if (!res.ok) throw new Error(`The design store answered ${res.status}`);
+    return { stored: (await res.json()) as { id: string; version: number }, before: rec.draft, draft, design };
+  }
 }
 
 async function loadDraft(id: string): Promise<Stored> {
   const clean = id.trim().replace(/^.*#\/open\//, '');
   if (!/^[A-Za-z0-9]{12}$/.test(clean)) throw new DraftError(`"${id}" is not a design id. It is the 12 characters create_design returned.`);
-  const res = await fetch(`${DRAFTS}/v1/drafts/${clean}`, { signal: AbortSignal.timeout(15_000) });
+  const res = await fetch(`${DRAFTS}/v1/drafts/${clean}`, { headers: { authorization: `Bearer ${key()}` }, signal: AbortSignal.timeout(15_000) });
   if (res.status === 404) throw new DraftError(`No design "${clean}". It may have expired (designs are kept 90 days after their last edit).`);
   if (!res.ok) throw new Error(`The design store answered ${res.status}`);
   return res.json() as Promise<Stored>;
@@ -201,13 +226,16 @@ const edits = z.array(EditSchema).max(400).describe('Edits applied in order. des
 
 // Icons are stored as their SVG so a design never depends on the icon service again, and photo
 // ids from search_photos become the image address and the download report Unsplash asks for.
+const PHOTO_ID = /^unsplash:([\w-]{6,20}):((?:(?:flagged\/)?photo-|premium_photo-|reserve\/)[\w./-]{4,100})$/;
+
 async function resolveIcons(ops: Op[]) {
   for (const op of ops) {
     const img = (op.op === 'set_image' ? op : op.op === 'add' && op.element?.type === 'image' ? op.element : null) as { photo?: unknown; url?: unknown; download?: unknown; credit?: unknown } | null;
     if (img?.photo !== undefined) {
-      const m = String(img.photo).match(/^unsplash:([\w-]{6,20}):(photo-[\w-]{10,80})$/);
+      const m = String(img.photo).match(PHOTO_ID);
       if (!m) throw new DraftError(`"${img.photo}" is not a photo id from search_photos. Pass its url instead.`);
-      img.url = `https://images.unsplash.com/${m[2]}?ixlib=rb-4.1.0&fm=jpg&q=85&fit=max&w=2400`;
+      // Unsplash+ pictures live on a host of their own.
+      img.url = `https://${m[2].startsWith('premium_photo-') ? 'plus' : 'images'}.unsplash.com/${m[2]}?ixlib=rb-4.1.0&fm=jpg&q=85&fit=max&w=2400`;
       img.download = `https://api.unsplash.com/photos/${m[1]}/download`;
       if (!img.credit) throw new DraftError(`Give the credit that came with ${img.photo} (Unsplash asks for it).`);
       delete img.photo;
@@ -253,8 +281,11 @@ function rawPages(pages: Design['pages']): string {
 
 type PreviewPages = string[] | 'all' | undefined;
 
+const realPages = (d: Design, ids: string[] = []) => ids.filter((p) => d.pages.some((x) => x.id === p));
+
 async function respond(stored: { id: string; version: number }, draft: Draft, d: Design, opts: { ops: Op[]; preview: boolean; pages?: PreviewPages; size: keyof typeof SIZES; full: boolean; lead: string }): Promise<CallToolResult> {
-  const pages = opts.pages === 'all' ? d.pages.slice(0, 8).map((p) => p.id) : opts.pages?.length ? opts.pages.filter((p) => d.pages.some((x) => x.id === p)) : previewPages(d, opts.ops, 4);
+  const asked = opts.pages === 'all' ? d.pages.map((p) => p.id) : realPages(d, opts.pages);
+  const pages = asked.length ? asked.slice(0, 8) : previewPages(d, opts.ops, 4);
   const shot = opts.preview ? await render(draft, pages, SIZES[opts.size]) : { images: [] };
   const warn = notices(d);
   const head = [`${opts.lead} Design ${stored.id}, version ${stored.version}.`, `Open it in OpenTempl: ${link(stored.id)}`];
@@ -455,12 +486,9 @@ export function createServer() {
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     safe(async ({ design_id, edits: ops, preview = true, preview_pages, preview_size = 'medium' }) => {
-      const rec = await loadDraft(design_id);
       const added = ops as Op[];
       await resolveIcons(added);
-      const draft: Draft = { ...rec.draft, ops: [...rec.draft.ops, ...added] };
-      const d = buildDesign(draft, await sources(draft));
-      const stored = await saveDraft(draft, rec.id);
+      const { stored, draft, design: d } = await changeDraft(design_id, (all) => [...all, ...added]);
       return respond(stored, draft, d, { ops: added, preview, pages: preview_pages, size: preview_size, full: false, lead: `Applied ${added.length} edit${added.length === 1 ? '' : 's'}.` });
     }),
   );
@@ -474,11 +502,8 @@ export function createServer() {
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     },
     safe(async ({ design_id, count = 1 }) => {
-      const rec = await loadDraft(design_id);
-      const draft: Draft = { ...rec.draft, ops: rec.draft.ops.slice(0, Math.max(0, rec.draft.ops.length - count)) };
-      const d = buildDesign(draft, await sources(draft));
-      const stored = await saveDraft(draft, rec.id);
-      return respond(stored, draft, d, { ops: [], preview: true, size: 'medium', full: true, lead: `Removed the last ${Math.min(count, rec.draft.ops.length)} edits.` });
+      const { stored, before, draft, design: d } = await changeDraft(design_id, (all) => all.slice(0, Math.max(0, all.length - count)));
+      return respond(stored, draft, d, { ops: [], preview: true, size: 'medium', full: true, lead: `Removed the last ${Math.min(count, before.ops.length)} edits.` });
     }),
   );
 
@@ -516,7 +541,9 @@ export function createServer() {
     safe(async ({ design_id, pages, size = 'medium', zoom }) => {
       const rec = await loadDraft(design_id);
       const d = buildDesign(rec.draft, await sources(rec.draft));
-      const list = zoom ? [zoom.page ?? d.pages[0].id] : pages?.length ? pages : d.pages.slice(0, 4).map((p) => p.id);
+      const wanted = zoom ? [zoom.page ?? d.pages[0].id] : pages?.length ? pages : d.pages.slice(0, 4).map((p) => p.id);
+      const list = realPages(d, wanted);
+      if (!list.length) throw new DraftError(`No page ${wanted.join(', ')}. This design has ${d.pages[0].id} to ${d.pages[d.pages.length - 1].id}.`);
       const shot = await render(rec.draft, list, SIZES[size], zoom && { x: zoom.x, y: zoom.y, w: zoom.w, h: zoom.h });
       return { content: [{ type: 'text', text: shot.note ?? `Design ${rec.id}, ${d.pages.length} page${d.pages.length > 1 ? 's' : ''}. Link: ${link(rec.id)}` }, ...shot.images] };
     }),

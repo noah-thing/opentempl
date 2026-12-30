@@ -681,9 +681,12 @@ function fitText(d: Design, el: TextElement, src: Sources) {
 
 // ---------------------------------------------------------------- many ids
 
+const MAX_IDS = 500;
+
 // "p1-e10..p1-e40" names a run of elements; lists can mix single ids and runs.
 function expandIds(d: Design, raw: unknown, where: string): string[] {
-  const list = Array.isArray(raw) ? raw : [raw];
+  const list = [...new Set(Array.isArray(raw) ? raw : [raw])];
+  if (list.length > MAX_IDS) fail(`${where}: at most ${MAX_IDS} ids in one edit. A run like "p1-e10..p1-e40" covers many.`);
   const out: string[] = [];
   for (const item of list) {
     const id = str(item, 'id', 80);
@@ -700,7 +703,7 @@ function expandIds(d: Design, raw: unknown, where: string): string[] {
     out.push(...run);
   }
   if (!out.length) fail(`${where}: give an id or a list of ids`);
-  return out;
+  return [...new Set(out)];
 }
 
 type Box = { x: number; y: number; w: number; h: number };

@@ -24,6 +24,11 @@ function stub(payload: unknown, ok = true, status = 200) {
 }
 
 describe('unsplash proxy', () => {
+  it('turns away parameters it does not know', async () => {
+    const { fn, calls } = stub([]);
+    expect((await handleUnsplash({ q: 'cat', x: '1' }, 'k', fn)).status).toBe(400);
+    expect(calls).toHaveLength(0);
+  });
   it('refuses to run without a key', async () => {
     const out = await handleUnsplash({}, undefined, stub({}).fn);
     expect(out.status).toBe(503);
