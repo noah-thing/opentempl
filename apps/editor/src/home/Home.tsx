@@ -383,6 +383,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
         <footer className="home-foot">
           <div className="home-foot-sub">
             <Subscribe source="footer" />
+            {DESKTOP_LINK ? <SiteLinks /> : null}
           </div>
           <Wordmark size={15} />
           <span>Free and open source. Everything you make stays on this computer.</span>
@@ -403,6 +404,30 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
       ) : null}
       <UpdateNote />
     </div>
+  );
+}
+
+// The guides are plain pages next to the app. Without these links nothing on the running home page leads to them.
+const SITE_LINKS: [string, [string, string][]][] = [
+  ['Make', [['/free-poster-maker', 'Poster maker'], ['/free-instagram-post-maker', 'Instagram posts'], ['/free-presentation-maker', 'Presentations'], ['/free-menu-maker', 'Menus'], ['/templates', 'Templates by style']]],
+  ['Compare', [['/open-source-canva', 'Open source Canva'], ['/canva-alternative', 'Canva alternative'], ['/canva-alternative-no-account', 'Without a login'], ['/canva-alternative-offline', 'Offline'], ['/canva-pro-free', 'Canva Pro features'], ['/canva-for-linux', 'On Linux'], ['/self-hosted-canva-alternative', 'Self hosted']]],
+  ['Learn', [['/prompts', 'ChatGPT poster prompts'], ['/guides/make-a-poster-with-chatgpt', 'Poster with ChatGPT'], ['/mcp', 'For AI assistants'], ['/facts', 'Facts'], ['/about', 'About']]],
+];
+
+function SiteLinks() {
+  return (
+    <nav className="home-foot-links" aria-label="Guides">
+      {SITE_LINKS.map(([title, links]) => (
+        <div key={title}>
+          <h3>{title}</h3>
+          {links.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
   );
 }
 

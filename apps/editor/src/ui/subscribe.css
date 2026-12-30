@@ -74,5 +74,13 @@
 }
 .home-foot-sub {
   flex: 1 0 100%;
-  padding-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px 64px;
+  padding-bottom: 36px;
+}
+.home-foot-sub > .subscribe {
+  flex: 1 1 300px;
+  align-content: start;
 }
