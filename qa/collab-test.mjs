@@ -8,7 +8,7 @@ for (const [n, p] of [['A', a], ['B', b]]) { p.on('pageerror', (e) => console.lo
 await a.goto('http://localhost:5181/#/new?template=open-studio', { waitUntil: 'networkidle' });
 await a.waitForTimeout(3000);
 await a.click('.topbar >> text=Share');
-await a.click('text=Start a live session');
+await a.click('.dialog >> text=Copy link');
 await a.waitForTimeout(500);
 const link = await a.inputValue('.dialog input[readonly]');
 console.log('link', link);

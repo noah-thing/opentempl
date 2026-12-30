@@ -5,12 +5,11 @@
 // Needs the dev server on :5181. By default it runs against a local worker
 // (cd sync && npx wrangler dev --port 8787) so the Durable Object's SQLite file
 // can be inspected; set RELAY=wss://... to run against another relay instead.
+import { chromium } from 'playwright';
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-
-const { chromium } = await import(path.join(os.homedir(), '.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.mjs'));
 
 const APP = 'http://localhost:5181';
 const RELAY = process.env.RELAY ?? 'ws://127.0.0.1:8787';

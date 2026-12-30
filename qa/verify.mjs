@@ -21,12 +21,12 @@ await page.keyboard.type('Hello there');
 await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 ok('text tool types', await page.evaluate(() => [...document.querySelectorAll('.page-stage text')].some((t) => t.textContent.includes('Hello there'))));
-// 3 openverse
+// 3 photos (needs an Unsplash key, see api/unsplash.ts)
 await page.click('.rail-item:has-text("Photos")');
 await page.waitForTimeout(500);
 await page.click('.chip:has-text("coffee")');
 await page.waitForTimeout(4000);
-ok('openverse results', (await page.$$('.panel-body .tile img')).length > 5);
+ok('photo results', (await page.$$('.panel-body .tile img')).length > 5);
 // 4 esc closes dialogs
 await page.keyboard.press('Shift+?');
 await page.waitForTimeout(300);

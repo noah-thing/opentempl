@@ -13,7 +13,7 @@ const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }
 await dl.saveAs('/tmp/rt.pptx');
 await page.goto('http://localhost:5181/#/', { waitUntil: 'networkidle' });
 await page.waitForTimeout(1000);
-const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('.home-top :text("Open file")')]);
+const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('.home-top :text("Open a file")')]);
 await chooser.setFiles('/tmp/rt.pptx');
 await page.waitForURL(/#\/d\//, { timeout: 30000 });
 await page.waitForTimeout(3500);
