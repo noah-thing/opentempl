@@ -53,39 +53,39 @@ OpenTempl is for the things people make every week: a gig poster, an Instagram p
 <table>
   <tr>
     <td width="130" valign="top"><b>Templates</b></td>
-    <td width="100%">337 templates in 34 styles, from Swiss grid and brutalist to riso zine and quiet luxury, with 12 full presentation decks. Each one adapts to the page size you pick.</td>
+    <td width="720">337 templates in 34 styles, from Swiss grid and brutalist to riso zine and quiet luxury, with 12 full presentation decks. Each one adapts to the page size you pick.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Editor</b></td>
-    <td width="100%">Pages, layers, smart guides, text effects, charts, tables, a vector pen and photo editing. A design check flags low contrast, tiny text and soft photos.</td>
+    <td width="720">Pages, layers, smart guides, text effects, charts, tables, a vector pen and photo editing. A design check flags low contrast, tiny text and soft photos.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Presenting</b></td>
-    <td width="100%">Page animation, speaker notes and Present mode.</td>
+    <td width="720">Page animation, speaker notes and Present mode.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Generate</b></td>
-    <td width="100%">Describe a design and it opens as layers you can edit, using your own OpenAI or OpenRouter key. Without a key, OpenTempl writes the prompt for ChatGPT and you bring the picture back.</td>
+    <td width="720">Describe a design and it opens as layers you can edit, using your own OpenAI or OpenRouter key. Without a key, OpenTempl writes the prompt for ChatGPT and you bring the picture back.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Photos</b></td>
-    <td width="100%">Search Unsplash inside the editor, or use the photos and textures that ship with the app. My Assets keeps anything you want to use again.</td>
+    <td width="720">Search Unsplash inside the editor, or use the photos and textures that ship with the app. My Assets keeps anything you want to use again.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Sharing</b></td>
-    <td width="100%">Send one link and edit together, with cursors. Changes travel through an end to end encrypted relay that cannot read your design.</td>
+    <td width="720">Send one link and edit together, with cursors. Changes travel through an end to end encrypted relay that cannot read your design.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Import</b></td>
-    <td width="100%">PDF and PowerPoint, with editable text.</td>
+    <td width="720">PDF and PowerPoint, with editable text.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Export</b></td>
-    <td width="100%">PNG, JPG, PDF, SVG, PowerPoint and GIF, plus video of animated pages.</td>
+    <td width="720">PNG, JPG, PDF, SVG, PowerPoint and GIF, plus video of animated pages.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b>Offline</b></td>
-    <td width="100%">Works without a connection after the first load, and saves your designs on your device.</td>
+    <td width="720">Works without a connection after the first load, and saves your designs on your device.</td>
   </tr>
 </table>
 
@@ -148,51 +148,51 @@ npm run dev
 <table>
   <tr>
     <td width="130" valign="top"><b><a href="apps/editor">apps/editor</a></b></td>
-    <td width="100%">The editor, in React, TypeScript, Yjs and Vite. opentempl.org serves this.</td>
+    <td width="720">The editor, in React, TypeScript, Yjs and Vite. opentempl.org serves this.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="apps/editor/templates">apps/editor/templates</a></b></td>
-    <td width="100%">The template library as source code, one file per style.</td>
+    <td width="720">The template library as source code, one file per style.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="apps/desktop">apps/desktop</a></b></td>
-    <td width="100%">Electron shell for macOS, Windows and Linux.</td>
+    <td width="720">Electron shell for macOS, Windows and Linux.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="apps/site">apps/site</a></b></td>
-    <td width="100%">An earlier marketing site, no longer deployed.</td>
+    <td width="720">An earlier marketing site, no longer deployed.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="api">api</a></b></td>
-    <td width="100%">Vercel functions: the Unsplash proxy and the MCP endpoint.</td>
+    <td width="720">Vercel functions: the Unsplash proxy and the MCP endpoint.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="mcp">mcp</a></b></td>
-    <td width="100%">The MCP server: tools, design guide and draft format.</td>
+    <td width="720">The MCP server: tools, design guide and draft format.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="drafts">drafts</a></b></td>
-    <td width="100%">Cloudflare Worker that keeps MCP designs until you open them, and renders their previews.</td>
+    <td width="720">Cloudflare Worker that keeps MCP designs until you open them, and renders their previews.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="sync">sync</a></b></td>
-    <td width="100%">Cloudflare Worker for the encrypted sharing relay.</td>
+    <td width="720">Cloudflare Worker for the encrypted sharing relay.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="stats">stats</a></b></td>
-    <td width="100%">Cloudflare Worker for the anonymous counts and the email list.</td>
+    <td width="720">Cloudflare Worker for the anonymous counts and the email list.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="seo">seo</a></b></td>
-    <td width="100%">Generator for the static pages on opentempl.org.</td>
+    <td width="720">Generator for the static pages on opentempl.org.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="scripts">scripts</a></b></td>
-    <td width="100%">Template build tools.</td>
+    <td width="720">Template build tools.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="qa">qa</a></b></td>
-    <td width="100%">Playwright scripts that drive the editor.</td>
+    <td width="720">Playwright scripts that drive the editor.</td>
   </tr>
 </table>
 
@@ -211,19 +211,19 @@ Bug reports, fixes and new templates are welcome. Please open an issue before yo
 <table>
   <tr>
     <td width="130" valign="top"><b><a href="CONTRIBUTING.md">Contributing</a></b></td>
-    <td width="100%">Setup, checks and how to add a template.</td>
+    <td width="720">Setup, checks and how to add a template.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="docs/ARCHITECTURE.md">Architecture</a></b></td>
-    <td width="100%">How the document, renderer, sharing and templates fit together.</td>
+    <td width="720">How the document, renderer, sharing and templates fit together.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="SECURITY.md">Security</a></b></td>
-    <td width="100%">How to report a security problem in private.</td>
+    <td width="720">How to report a security problem in private.</td>
   </tr>
   <tr>
     <td width="130" valign="top"><b><a href="https://github.com/noah-thing/opentempl/releases">Releases</a></b></td>
-    <td width="100%">Installers and notes for each version.</td>
+    <td width="720">Installers and notes for each version.</td>
   </tr>
 </table>
 
@@ -233,8 +233,8 @@ OpenTempl is released under the [MIT License](LICENSE). You can use it, change i
 
 <table>
   <tr>
-    <th align="left" width="38%">What</th>
-    <th align="left" width="62%">Terms</th>
+    <th align="left" width="320">What</th>
+    <th align="left" width="720">Terms</th>
   </tr>
   <tr>
     <td>Code and templates</td>
