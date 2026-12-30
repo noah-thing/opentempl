@@ -235,6 +235,8 @@ function TextTools({ els }: { els: TextElement[]; editing: boolean }) {
   const bold = t.fontWeight >= 600;
   const aligns: TextElement['align'][] = ['left', 'center', 'right', 'justify'];
   const lists: TextElement['list'][] = ['none', 'bullet', 'number'];
+  const directions = ['auto', 'rtl', 'ltr'] as const;
+  const direction = t.direction ?? 'auto';
   return (
     <>
       <button className="tbtn font-pick" onClick={() => editor.openPanel('font')} title="Font" style={{ fontFamily: `"${t.fontFamily}"` }}>
@@ -281,6 +283,12 @@ function TextTools({ els }: { els: TextElement[]; editing: boolean }) {
       <Div />
       <TBtn icon={`align-${t.align}`} title={`Align ${t.align}`} onClick={() => setAll({ align: aligns[(aligns.indexOf(t.align) + 1) % aligns.length] })} />
       <TBtn icon={t.list === 'number' ? 'list-number' : 'list-bullet'} title="List" on={t.list !== 'none'} onClick={() => setAll({ list: lists[(lists.indexOf(t.list) + 1) % lists.length] })} />
+      <TBtn
+        icon={`text-dir-${direction}`}
+        title={`Text direction: ${direction === 'auto' ? 'automatic' : direction === 'rtl' ? 'right to left' : 'left to right'}`}
+        on={direction !== 'auto'}
+        onClick={() => setAll({ direction: directions[(directions.indexOf(direction) + 1) % directions.length] })}
+      />
       <TBtn icon="spacing" title="Spacing" onClick={spacing.toggle} />
       <Div />
       <TBtn label="Effects" icon="effects" on={panel === 'effects'} onClick={() => editor.openPanel('effects')} />

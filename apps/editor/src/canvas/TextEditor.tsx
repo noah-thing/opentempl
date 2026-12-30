@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { TextElement, TextRun } from '../doc/types';
 import { useEditor } from '../editor/Editor';
 import { safeColor } from '../render/safe';
+import { paragraphDirection } from '../text/bidi';
 
 // Editing happens in a contenteditable styled exactly like the SVG text, so the
 // words do not jump when you start or stop typing. It is rich: select a word
@@ -233,6 +234,7 @@ export function TextEditor({ el, zoom }: { el: TextElement; zoom: number }) {
 
   const fs = el.fontSize * zoom;
   const indent = el.list !== 'none' ? Math.max(el.fontSize * 1.1, el.fontSize * 0.5 + el.fontSize * 0.6) * zoom : 0;
+  const direction = paragraphDirection('', el.text, el.direction);
   return (
     <div
       ref={ref}
@@ -261,11 +263,15 @@ export function TextEditor({ el, zoom }: { el: TextElement; zoom: number }) {
         lineHeight: `${el.fontSize * el.lineHeight * zoom}px`,
         letterSpacing: `${(el.letterSpacing / 1000) * fs}px`,
         textAlign: el.align,
+        direction,
+        // On auto every line finds its own direction, the same way the layout does.
+        unicodeBidi: el.direction && el.direction !== 'auto' ? 'isolate' : 'plaintext',
         textTransform: el.uppercase ? 'uppercase' : 'none',
         textDecoration: [el.underline ? 'underline' : '', el.strike ? 'line-through' : ''].join(' ').trim() || 'none',
         color: el.effect.kind === 'hollow' || el.effect.kind === 'splice' ? 'transparent' : el.color,
         WebkitTextStroke: el.effect.kind === 'hollow' || el.effect.kind === 'splice' ? `${Math.max(1, ((el.effect.amount / 100) * 8 * fs) / 100)}px ${el.color}` : undefined,
-        paddingLeft: indent,
+        paddingLeft: direction === 'rtl' ? 0 : indent,
+        paddingRight: direction === 'rtl' ? indent : 0,
         opacity: el.opacity,
       }}
     />
