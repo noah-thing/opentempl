@@ -5,6 +5,7 @@ import { useEscape } from '../ui/useEscape';
 import { activeCollab, chosenName, connectCollab, localName, newRoomKey, setLocalName, usePeers, useSyncStatus } from '../collab/collab';
 import { forgetRoom, savedRoom, saveRoom } from '../collab/rooms';
 import { syncLabel } from './SyncStatus';
+import { track } from '../stats/client';
 
 export function ShareDialog() {
   const editor = useEditor();
@@ -33,6 +34,7 @@ export function ShareDialog() {
     if (!activeCollab()) connectCollab(editor, key);
     setRoom(key);
     copy(link(key));
+    track('share_started');
   };
   const stop = async () => {
     setStopping(true);

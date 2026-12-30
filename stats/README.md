@@ -7,7 +7,8 @@ The anonymous counts and the optional email list for OpenTempl, as one Cloudflar
 | Route | What it does |
 | --- | --- |
 | `POST /v1/ping` | `{install, version, platform}`, once a day per install. `platform` is `web`, `mac`, `win` or `linux`. |
-| `POST /v1/event` | `{install, name}` for `design_created`, `template_opened`, `export`, `generate_used`, `chatgpt_used`, `photo_placed`. Only a count per day and per name is kept. |
+| `POST /v1/event` | `{install, name}` for the names in `src/validate.ts`. Only a count per day and per name is kept. `collab_active` comes at most once a day per install, so its count is the number of people who edited with someone else that day. |
+| `POST /v1/now` | `{together}`, every five minutes from a copy that is open and on screen, with no ID. Adds one to that five minute slot for the "open right now" number. Slots are deleted after two days. |
 | `POST /v1/subscribe` | `{email, source}` with `source` of `footer` or `export`. Always answers 204 for a valid address, new or not. |
 | `GET /v1/unsubscribe?token=` | Deletes the row and shows one line. |
 | `GET /v1/public` | `{installs30d, designs, exports}` for the "Used by" line. Cached for an hour. CORS for opentempl.org, the desktop app and localhost. |

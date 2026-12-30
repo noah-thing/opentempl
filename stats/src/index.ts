@@ -2,7 +2,8 @@
  * OpenTempl anonymous counts and the optional email list.
  *
  * Once a day an install that has not turned counting off sends a random ID it made itself, its version and
- * its platform. The ID is hashed before it is stored. Events are only counted per day and per name. IP
+ * its platform. The ID is hashed before it is stored. Events are only counted per day and per name. An
+ * open window also says "one more" every five minutes, with no ID, for the open right now number. IP
  * addresses are never stored and requests are not logged; to keep one network from flooding the counts or
  * the list, a one way hash of the address (salted with a server secret and the day) is kept for a few days.
  */
@@ -21,6 +22,9 @@ const MAX_BODY = 4 * 1024;
 const NEW_INSTALLS_PER_IP_PER_DAY = 200;
 const EVENTS_PER_IP_PER_DAY = 3000;
 const SUBSCRIBES_PER_IP_PER_DAY = 8;
+const BEATS_PER_IP_PER_DAY = 10_000;
+const SLOT_MS = 5 * 60_000;
+const SLOTS_PER_DAY = 86_400_000 / SLOT_MS;
 
 const day = (offset = 0): string => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10);
 
@@ -105,6 +109,19 @@ async function event(req: Request, env: Env): Promise<Response> {
 	return nothing();
 }
 
+async function now(req: Request, env: Env): Promise<Response> {
+	const body = await readObject(req);
+	if (body instanceof Response) { return body; }
+	if (typeof body.together !== 'boolean') { return bad('bad beat'); }
+	if (await overIpLimit(req, env, 'now', BEATS_PER_IP_PER_DAY)) { return new Response('too many', { status: 429 }); }
+	const slot = Math.floor(Date.now() / SLOT_MS);
+	const row = await env.DB.prepare(
+		'INSERT INTO live (slot, n, together) VALUES (?1, 1, ?2) ON CONFLICT (slot) DO UPDATE SET n = n + 1, together = together + ?2 RETURNING n',
+	).bind(slot, body.together ? 1 : 0).first<{ n: number }>();
+	if (row?.n === 1) { await env.DB.prepare('DELETE FROM live WHERE slot < ?1').bind(slot - 2 * SLOTS_PER_DAY).run(); }
+	return nothing();
+}
+
 async function subscribe(req: Request, env: Env): Promise<Response> {
 	const body = await readObject(req);
 	if (body instanceof Response) { return body; }
@@ -155,7 +172,16 @@ async function stats(env: Env): Promise<Stats> {
 		month: await count(env, 'SELECT COALESCE(SUM(n), 0) AS n FROM events WHERE name = ?1 AND day >= ?2', name, day(29)),
 		total: await count(env, 'SELECT COALESCE(SUM(n), 0) AS n FROM events WHERE name = ?1', name),
 	})));
+	const slot = Math.floor(Date.now() / SLOT_MS);
+	// The current five minutes are still filling up, so the fuller of the last two is the honest number.
+	const live = await all<{ slot: number; n: number; together: number }>('SELECT slot, n, together FROM live WHERE slot > ?1', slot - SLOTS_PER_DAY);
+	const recent = live.filter(r => r.slot >= slot - 1);
 	return {
+		openNow: Math.max(0, ...recent.map(r => r.n)),
+		togetherNow: Math.max(0, ...recent.map(r => r.together)),
+		peakDay: Math.max(0, ...live.map(r => r.n)),
+		cameBack: await count(env, 'SELECT COUNT(*) AS n FROM (SELECT hash FROM active WHERE day >= ?1 GROUP BY hash HAVING COUNT(*) > 1)', day(29)),
+		eventDays: await all('SELECT day, name, n FROM events WHERE day >= ?1', day(13)),
 		installs: await count(env, 'SELECT COUNT(*) AS n FROM installs'),
 		newToday: await count(env, 'SELECT COUNT(*) AS n FROM installs WHERE first_day = ?1', day()),
 		newWeek: await count(env, 'SELECT COUNT(*) AS n FROM installs WHERE first_day >= ?1', day(6)),
@@ -198,6 +224,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 	if (req.method === 'POST') {
 		if (pathname === '/v1/ping') { return ping(req, env); }
 		if (pathname === '/v1/event') { return event(req, env); }
+		if (pathname === '/v1/now') { return now(req, env); }
 		if (pathname === '/v1/subscribe') { return subscribe(req, env); }
 	}
 	if (req.method === 'GET') {

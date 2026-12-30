@@ -4,6 +4,7 @@ import type { RelayProvider, RelayStatus } from './relayProvider';
 import type { Editor } from '../editor/Editor';
 import type { Id } from '../doc/types';
 import { COBALT } from '../doc/colors';
+import { setTogether } from '../stats/client';
 
 // Sharing without accounts, in two layers. Live: peers are introduced by the free
 // PeerJS broker and then talk directly over encrypted WebRTC, which is fast and
@@ -22,7 +23,6 @@ export interface Peer {
 
 const COLORS = [COBALT, '#FF4B39', '#3EDD8A', '#FF3C8E', '#0AA0FF', '#9A5BFF', '#FF9F1A'];
 const ANIMALS = ['Otter', 'Lynx', 'Puffin', 'Moose', 'Seal', 'Hare', 'Crane', 'Fox', 'Owl', 'Elk'];
-
 
 let peers: Peer[] = [];
 const listeners = new Set<() => void>();
@@ -123,6 +123,7 @@ export function connectCollab(editor: Editor, room: string): Collab {
       markReady();
       setSyncStatus(null);
       peers = [];
+      setTogether(false);
       emit();
       if (active === collab) active = null;
     },
@@ -149,6 +150,7 @@ export function connectCollab(editor: Editor, room: string): Collab {
         out.push({ id, name: st.user.name, color: st.user.color, cursor: st.cursor ?? null, selection: st.selection ?? [] });
       });
       peers = out;
+      setTogether(out.length > 0);
       emit();
     };
     aw.on('change', sync);

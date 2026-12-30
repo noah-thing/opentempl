@@ -1,4 +1,9 @@
 export interface Stats {
+	openNow: number;
+	togetherNow: number;
+	peakDay: number;
+	cameBack: number;
+	eventDays: { day: string; name: string; n: number }[];
 	installs: number;
 	newToday: number;
 	newWeek: number;
@@ -22,6 +27,9 @@ const EVENT_NAME: Record<string, string> = {
 	chatgpt_used: 'ChatGPT dialog opened',
 	mcp_opened: 'Design opened from an assistant',
 	photo_placed: 'Photos placed',
+	present_used: 'Presentations started',
+	share_started: 'Share links made',
+	collab_active: 'People editing together, per day',
 };
 
 export function esc(s: unknown): string {
@@ -44,13 +52,20 @@ export function renderDashboard(s: Stats, days: string[]): string {
 	};
 	const tile = (label: string, n: number, sub = ''): string => `<div class="tile"><div class="label">${label}</div><div class="num">${num(n)}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
 	const eventRows = s.events.map(e => `<tr><td>${esc(EVENT_NAME[e.name] ?? e.name)}</td><td>${num(e.today)}</td><td>${num(e.week)}</td><td>${num(e.month)}</td><td>${num(e.total)}</td></tr>`).join('');
-	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>OpenTempl counts</title>
+	const happened = new Map(s.eventDays.map(r => [`${r.day} ${r.name}`, r.n]));
+	const dayRows = days.slice(-14).reverse().map(d => {
+		const active = activeBy.get(d) ?? 0;
+		const fresh = newBy.get(d) ?? 0;
+		const did = (name: string): string => num(happened.get(`${d} ${name}`) ?? 0);
+		return `<tr><td>${d}</td><td>${num(active)}</td><td>${num(fresh)}</td><td>${num(Math.max(0, active - fresh))}</td><td>${did('collab_active')}</td><td>${did('design_created')}</td><td>${did('export')}</td></tr>`;
+	}).join('');
+	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="60"><title>OpenTempl counts</title>
 <style>
 :root{--bg:#fafaf9;--fg:#1c1917;--mute:#78716c;--line:#e7e5e4;--card:#fff;--a:#1c1917;--b:#a8a29e}
 @media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f5f4;--mute:#a8a29e;--line:#2a2a2a;--card:#1b1b1b;--a:#f5f5f4;--b:#57534e}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:860px;margin:0 auto;padding:40px 20px 60px}h1{font-size:20px;margin:0 0 4px}p.lead{color:var(--mute);margin:0 0 28px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:28px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.label{color:var(--mute);font-size:12px}.num{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}.sub{color:var(--mute);font-size:12px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}h2{font-size:13px;margin:0 0 12px;color:var(--mute);font-weight:500}
 .chart{display:flex;align-items:flex-end;gap:3px;height:120px}.bar{flex:1;height:100%;position:relative}.bar i,.bar b{position:absolute;bottom:0;left:0;right:0;border-radius:3px 3px 0 0}.bar i{background:var(--b)}.bar b{background:var(--a)}
@@ -58,11 +73,13 @@ section{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;padding:4px 0}.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.track span{display:block;height:100%;background:var(--a)}.n{text-align:right;font-variant-numeric:tabular-nums}.none{color:var(--mute);display:block}
 table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500;border-top:0;font-size:12px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:640px){.cols{grid-template-columns:1fr}}
+section.wide{overflow-x:auto}.wide th,.wide td{padding-left:14px;white-space:nowrap}.wide th:first-child,.wide td:first-child{padding-left:0}
 footer{color:var(--mute);font-size:12px;margin-top:20px}
 </style></head><body><main>
-<h1>OpenTempl counts</h1><p class="lead">Anonymous counts from copies that have sharing turned on. Days are UTC.</p>
-<div class="tiles">${tile('Total installs', s.installs)}${tile('New today', s.newToday, `${num(s.newWeek)} this week`)}${tile('Active today', s.activeToday)}${tile('Active this week', s.activeWeek)}${tile('Active this month', s.activeMonth)}${tile('Email list', s.subscribers.total, `${num(s.subscribers.week)} this week · ${num(s.subscribers.byFooter)} footer, ${num(s.subscribers.byExport)} export`)}</div>
+<h1>OpenTempl counts</h1><p class="lead">Anonymous counts from copies that have sharing turned on. Days are UTC. This page refreshes every minute.</p>
+<div class="tiles">${tile('Open right now', s.openNow, `${num(s.togetherNow)} editing together · most in the last day ${num(s.peakDay)}`)}${tile('Total installs', s.installs)}${tile('New today', s.newToday, `${num(s.newWeek)} this week`)}${tile('Active today', s.activeToday)}${tile('Active this week', s.activeWeek)}${tile('Active this month', s.activeMonth, `${num(s.cameBack)} on more than one day`)}${tile('Email list', s.subscribers.total, `${num(s.subscribers.week)} this week · ${num(s.subscribers.byFooter)} footer, ${num(s.subscribers.byExport)} export`)}</div>
 <section><h2>Last 30 days</h2><div class="chart">${bars}</div><div class="legend"><span>Active</span><span class="new">New installs</span></div></section>
+<section class="wide"><h2>Day by day</h2><table><thead><tr><th></th><th>Active</th><th>New</th><th>Returning</th><th>Editing together</th><th>Designs</th><th>Exports</th></tr></thead><tbody>${dayRows}</tbody></table></section>
 <section><h2>What people do</h2><table><thead><tr><th></th><th>Today</th><th>7 days</th><th>30 days</th><th>All time</th></tr></thead><tbody>${eventRows}</tbody></table></section>
 <div class="cols"><section><h2>Platform, active this month</h2><ul>${rows(s.byPlatform.map(r => ({ n: r.n, label: PLATFORM_NAME[r.platform] ?? r.platform })))}</ul></section>
 <section><h2>Version, active this month</h2><ul>${rows(s.byVersion.map(r => ({ n: r.n, label: r.version })))}</ul></section></div>

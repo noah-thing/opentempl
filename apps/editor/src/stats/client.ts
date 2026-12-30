@@ -9,7 +9,7 @@ const INSTALL = 'opentempl:install';
 const SHARE = 'opentempl:share-counts';
 const PINGED = 'opentempl:pinged';
 
-export type StatEvent = 'design_created' | 'template_opened' | 'export' | 'generate_used' | 'chatgpt_used' | 'photo_placed' | 'mcp_opened';
+export type StatEvent = 'design_created' | 'template_opened' | 'export' | 'generate_used' | 'chatgpt_used' | 'photo_placed' | 'mcp_opened' | 'share_started' | 'present_used' | 'collab_active';
 type Platform = 'web' | 'mac' | 'win' | 'linux';
 
 function read(key: string): string | null {
@@ -36,7 +36,11 @@ export function setSharing(on: boolean) {
   write(SHARE, on ? 'on' : 'off');
 }
 
+// Search engines and the browser that draws previews for assistants open the app too. They are not people.
+const ROBOT = typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent ?? ''));
+
 function allowed(): boolean {
+  if (ROBOT) return false;
   if (!sharingOn()) return false;
   if (navigator.doNotTrack === '1') return false;
   // Local work should not count, unless a build asks for it to test the wiring.
@@ -84,6 +88,40 @@ export function track(name: StatEvent) {
   if (!allowed()) return;
   const install = installId();
   if (install) post('/v1/event', { install, name });
+}
+
+// How many copies are open right now. Every five minutes a visible window says "one more", with no ID,
+// and whether someone else is in the design. Two windows in one browser count once.
+const SLOT = 5 * 60_000;
+const BEAT = 'opentempl:beat';
+let together = false;
+
+function beat() {
+  if (document.visibilityState !== 'visible' || !allowed()) return;
+  const slot = String(Math.floor(Date.now() / SLOT));
+  if (read(BEAT) === slot) return;
+  write(BEAT, slot);
+  if (read(BEAT) === slot) post('/v1/now', { together });
+}
+
+export function startPresence() {
+  beat();
+  setInterval(beat, 30_000);
+  document.addEventListener('visibilitychange', beat);
+}
+
+/** Someone else is in the design, or they left. Counted once a day, however often they come and go. */
+export function setTogether(on: boolean) {
+  if (on && !together) trackOncePerDay('collab_active');
+  together = on;
+}
+
+function trackOncePerDay(name: StatEvent) {
+  const key = `opentempl:day:${name}`;
+  const today = new Date().toISOString().slice(0, 10);
+  if (!allowed() || read(key) === today) return;
+  write(key, today);
+  if (read(key) === today) track(name);
 }
 
 export type SubscribeResult = 'ok' | 'invalid' | 'limited' | 'failed';
