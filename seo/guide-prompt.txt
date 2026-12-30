@@ -1,0 +1,51 @@
+Use your image generation tool to create one brand new picture from this text brief. Nothing is attached and nothing needs editing: make it from scratch. It must be a generated image, not code, and do not describe the design instead of making it.
+
+Create a finished graphic design: a poster, made as a tall portrait (2:3) image. It will be trimmed to A3 portrait (1:1.41), so keep the subject and every word away from the top and bottom edges. It is for: Grilled fish nights at a small harbour restaurant.
+It must look designed and made by hand by a skilled human designer and illustrator, in the style described below. Treat the style as a strict art direction.
+
+STYLE: Bold Flat Colour
+A flat colour illustration built from a few huge shapes in saturated inks, printed as a poster with perfect hard edges and tiny cut out details in cream. It looks like a designer cut the shapes by hand and sent them to a good screen printer.
+Signature moves to keep:
+- objects cropped by the edges at diagonals
+- tiny scale patterns cut into the hero shapes
+- dots and bowls as punctuation
+- type overlapping the artwork
+- ground colour reused for small info text
+
+SUBJECT
+Show Grilled fish nights at a small harbour restaurant in this style. Make the subject the hero and fit everything to it: props, setting and details should belong to this subject, not to the example the style came from.
+
+COMPOSITION
+Two or three oversized objects tilt diagonally across the page and run off the edges, leaving the type to sit across them in a stack. A few small round or bowl shapes scatter in the gaps. The bottom corner stays quiet for small info in a darker tint of the ground.
+
+TYPOGRAPHY
+Extra heavy blocky sans or grotesk in a single bright colour, stacked in two to three tight lines and allowed to overlap the illustration. Small info text in a darker tint of the background.
+Render exactly these words, spelled exactly as written, and no other text anywhere:
+- headline: "Fish Friday"
+- second line: "Grilled over charcoal from 17"
+- small details: "Every Friday in June, Pier 4"
+Give them a clear hierarchy: the headline large and dominant, the rest much smaller.
+
+COLOUR
+Palette: #0E8A5A, #FF1B1B, #FFE800, #F0359A, #F7B4D0, #1B4FC4. One saturated ground, one dominant hero colour and one loud type colour, plus small pink and blue accents. For a brand, set the ground to their main colour and make the hero and type the two most contrasting colours available.
+
+TEXTURE AND FINISH
+Perfectly flat colour with a barely visible paper grain, no gradients, no shadows.
+
+AVOID
+- gradients
+- drop shadows
+- stock icon style
+- 3D sheen
+- gibberish text
+- thin timid type
+- anything that looks AI generated: plastic sheen, airbrushed skin, overly smooth gradients, glow and lens flare, HDR, stock photo smiles
+- gibberish letters, made up words or any text other than the exact words given
+- watermarks, signatures, UI elements, borders or frames around the design
+- filler decoration: sparkles, floating dots and stars, confetti, random geometric shapes, gradient orbs, ornamental dividers
+- uniform line weight, plastic or airbrushed shading, soft storybook gloss, perfect symmetry, melted or merging details, impossible objects
+- showing the design as a mockup (a poster on a wall, a phone, a hand holding it): the artwork itself must fill the whole canvas edge to edge, flat and straight on
+
+Do not search the web or look anything up: work only from this brief, so nothing from elsewhere leaks into the design.
+Make the image now as a tall portrait (2:3) image, without asking questions first.
+(Brief written with OpenTempl, the free, open source design app at opentempl.org.)

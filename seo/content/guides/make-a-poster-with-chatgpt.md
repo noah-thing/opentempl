@@ -1,15 +1,15 @@
 ---
 slug: guides/make-a-poster-with-chatgpt
 title: How to make a poster with ChatGPT, with a prompt to copy
-meta: Copy a tested poster prompt, change three things and paste it into ChatGPT. Then fix the words and print it, in five steps with pictures.
+meta: Copy a full poster prompt, change three things and paste it into ChatGPT. Then fix the words and print it, in five steps with pictures.
 h1: How to make a poster with ChatGPT
 crumb: Poster with ChatGPT
 crumbs: [["Prompts", "/prompts"], ["Poster with ChatGPT", "/guides/make-a-poster-with-chatgpt"]]
 type: guide
 og: guides-make-a-poster-with-chatgpt
 cta: none
-looks: halftone-duotone,riso-two-ink,bold-flat-colour,sunny-travel-poster,holo-y2k
-prompt: riso-two-ink
+pins: bold-flat-colour,grain-shape-animals,stitch-type,extruded-blocks,acid-wire
+prompt: bold-flat-colour
 ---
 Write the words first, pick a style, paste a detailed prompt into ChatGPT, then ask for one change at a time. It takes a few minutes. Below is a prompt you can copy now, and the five steps in order.
 
@@ -19,7 +19,7 @@ Decide the headline, one supporting line and the small details (date, place, pri
 
 ## 2. Pick a style
 
-"A poster for a gig" gives you the same generic picture as everyone else. A named style gives you a point of view: a risograph print, a halftone duotone, a papercut, Y2K chrome. The [prompt gallery](/prompts) has {{looks}} styles, each with a sample, so you can see what you will get before you ask.
+"A poster for a gig" gives you the same generic picture as everyone else. A named style gives you a point of view: a risograph print, a halftone duotone, a papercut, Y2K chrome. The [prompt gallery](/prompts) has {{looks}} styles, each with a sample, so you can see the style before you ask.
 
 ## 3. Paste a prompt and change three things
 

@@ -421,7 +421,7 @@ Write the words first, pick a style, paste a detailed prompt into ChatGPT, then 
  1. Write the words first 
  Decide the headline, one supporting line and the small details (date, place, price). Keep them short. Image models draw letters as pictures, so long text goes wrong more often than short text. Read your own words twice. A typo in your prompt is copied into the poster. 
  2. Pick a style 
- &quot;A poster for a gig&quot; gives you the same generic picture as everyone else. A named style gives you a point of view: a risograph print, a halftone duotone, a papercut, Y2K chrome. The  prompt gallery  has 32 styles, each with a sample, so you can see what you will get before you ask. 
+ &quot;A poster for a gig&quot; gives you the same generic picture as everyone else. A named style gives you a point of view: a risograph print, a halftone duotone, a papercut, Y2K chrome. The  prompt gallery  has 32 styles, each with a sample, so you can see the style before you ask. 
  3. Paste a prompt and change three things 
  Open a style page, copy the prompt, and paste it into ChatGPT with image creation on. Change the subject, the words in quotes and, if you like, the colours. The prompts name the format, such as A3 portrait or a 4:5 post, so the layout fits. 
  4. Fix one thing at a time 
@@ -1188,7 +1188,7 @@ The prompts and OpenTempl are free. Making images costs whatever your AI account
 # Flat vector poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/bold-flat-colour
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A bold flat colour poster prompt for ChatGPT
 
@@ -1201,7 +1201,7 @@ Signature: objects cropped by the edges at diagonals; tiny scale patterns cut in
 # Halftone poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/halftone-duotone
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A halftone duotone poster prompt for ChatGPT
 
@@ -1214,7 +1214,7 @@ Signature: photo as visible halftone dots; type overprinting the face; two clash
 # Pixel art poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/pixel-world
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A pixel art poster prompt for ChatGPT
 
@@ -1227,7 +1227,7 @@ Signature: voxel object with 3 tone cube shading; dither gradient clouds; dot ma
 # Geometric animal poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/grain-shape-animals
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A grainy gradient animal illustration prompt for ChatGPT
 
@@ -1240,7 +1240,7 @@ Signature: animal made of slabs and wedges; grain gradient between two colours p
 # Brush lettering poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/marker-lettering
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A hand painted lettering poster prompt for ChatGPT
 
@@ -1253,7 +1253,7 @@ Signature: thick blue outline around pink fill; tilted stacked words filling the
 # Risograph illustration prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/riso-market
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A multi ink risograph illustration prompt for ChatGPT
 
@@ -1266,7 +1266,7 @@ Signature: translucent ink overlaps; figures with stripes and dots patterns; mar
 # Club flyer prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/club-flyer-print
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A 90s club flyer prompt for ChatGPT
 
@@ -1279,7 +1279,7 @@ Signature: wireframe globe emblem; single ink in two densities; hairline rules b
 # Folk art poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/folk-cutout-garden
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A paper cut folk illustration prompt for ChatGPT
 
@@ -1292,7 +1292,7 @@ Signature: mirrored plants and birds; checkerboard or sunburst medallion; sun fa
 # Inflatable text prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/inflatable-balloon
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 Balloon lettering prompt for ChatGPT
 
@@ -1305,7 +1305,7 @@ Signature: puffy balloon material with pinch points; thick coloured sticker outl
 # Cross stitch pixel type prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/stitch-type
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A cross stitch poster prompt for ChatGPT
 
@@ -1318,7 +1318,7 @@ Signature: every letter built from square stitches; checkerboard medallion; bord
 # Photocopy rave flyer prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/grain-glow
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A smeared photocopy rave flyer prompt for ChatGPT
 
@@ -1331,7 +1331,7 @@ Signature: melting warped headline; coarse noise grain; single heat colour glow;
 # Chrome wireframe poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/acid-wire
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 An acid green techno poster prompt for ChatGPT
 
@@ -1344,7 +1344,7 @@ Signature: one acid colour only; chrome or wireframe subject cropped at the bott
 # 3d block letters poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/extruded-blocks
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 An extruded type poster prompt for ChatGPT
 
@@ -1357,7 +1357,7 @@ Signature: extruded letters like towers; three tone face shading; hard flat cast
 # Cartoon ink poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/sticker-cartoon
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A brush ink cartoon poster prompt for ChatGPT
 
@@ -1370,7 +1370,7 @@ Signature: thick black outline on every item; hard offset shadows; grid backdrop
 # Gradient blob poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/blob-gradient
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A blob gradient poster prompt for ChatGPT
 
@@ -1383,7 +1383,7 @@ Signature: melted blob cluster; glowing inner gradient; thin light outline; nois
 # Sliced portrait poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/sliced-portrait
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A cut portrait cover prompt for ChatGPT
 
@@ -1396,7 +1396,7 @@ Signature: concentric cut mouth or eyes; torn strips shifting the face; masthead
 # Collage poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/pop-cutout
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A cut paper collage poster prompt for ChatGPT
 
@@ -1409,7 +1409,7 @@ Signature: starburst behind a cut figure; photo inside the body shape; torn blue
 # Psychedelic gig poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/psychedelic-lettering
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A screen printed psychedelic gig poster prompt for ChatGPT
 
@@ -1422,7 +1422,7 @@ Signature: letters flowing into ribbon lines; central medallion with halftone po
 # Vintage travel poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/sunny-travel-poster
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A screen printed travel poster prompt for ChatGPT
 
@@ -1435,7 +1435,7 @@ Signature: silhouette framing at both edges; angular facets on mountains and clo
 # Risograph poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/riso-two-ink
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A two ink riso print poster prompt for ChatGPT
 
@@ -1448,7 +1448,7 @@ Signature: solid red shape cut into blue halftone image; purple where inks overl
 # Oil pastel poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/oil-pastel-scribble
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A crayon and oil pastel poster prompt for ChatGPT
 
@@ -1461,7 +1461,7 @@ Signature: thick crayon fill with gaps; wobbly drawn person and furniture; tiny 
 # Pen doodle poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/blue-ink-doodle
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A blue pen doodle poster prompt for ChatGPT
 
@@ -1474,7 +1474,7 @@ Signature: monoline doodle crowd of creatures and objects; scribble filled black
 # Flash photo editorial prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/flash-editorial
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A night out flash photo editorial prompt for ChatGPT
 
@@ -1487,7 +1487,7 @@ Signature: on camera flash look; badge shaped stickers cluster; oversized outlin
 # Mascot poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/blob-mascot
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A blob character poster prompt for ChatGPT
 
@@ -1500,7 +1500,7 @@ Signature: giant cropped blob towering; huge googly eyes with heavy brows; tiny 
 # Y2k poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/holo-y2k
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A holographic Y2K flyer prompt for ChatGPT
 
@@ -1513,7 +1513,7 @@ Signature: rainbow CD disc; chrome blob; frosted window panels with title bars; 
 # Keycap 3d illustration prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/keycap-type
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 Keycap typography prompt for ChatGPT
 
@@ -1526,7 +1526,7 @@ Signature: keys tilted in isometric rows; one letter per key; tiny rotated margi
 # Sports poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/athlete-giant-type
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 An athlete campaign poster prompt for ChatGPT
 
@@ -1539,7 +1539,7 @@ Signature: giant word behind the athlete; limbs break in front of the letters; p
 # Liquid chrome text prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/liquid-chrome
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 Liquid chrome 3D lettering prompt for ChatGPT
 
@@ -1552,7 +1552,7 @@ Signature: puffy molten chrome letters; pinched mirror highlights; thin rounded 
 # Paper cut poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/layered-papercut
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A layered papercut poster prompt for ChatGPT
 
@@ -1565,7 +1565,7 @@ Signature: dozens of stacked paper layers; soft inner shadows; glowing valley; t
 # Botanical collage poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/cutout-plant-collage
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A plant photo collage poster prompt for ChatGPT
 
@@ -1578,7 +1578,7 @@ Signature: rotated giant serif title along the edge; one saturated red leaf agai
 # Neon sign poster prompt for ChatGPT, copy and paste
 
 URL: https://opentempl.org/prompts/neon-glow
-Updated: 2026-11-02
+Updated: 2026-12-30
 
 A neon tube poster prompt for ChatGPT
 

@@ -23,7 +23,9 @@
     "files": [
       "main.cjs",
       "preload.cjs",
-      "app/**/*"
+      "app/**/*",
+      "!app/seo/**/*",
+      "!node_modules/**/*"
     ],
     "directories": {
       "output": "release"

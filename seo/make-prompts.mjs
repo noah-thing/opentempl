@@ -41,5 +41,9 @@ for (const l of looks) {
   }
   out[l.id] = { name: l.name, subject: l.example.subject, prompt: main, variations };
 }
+// The prompt on the "poster with ChatGPT" guide. Its subject suits the first poster shown there.
+const flat = looks.find((l) => l.id === 'bold-flat-colour');
+const guide = { ...emptyBrief(flat), subject: 'Grilled fish nights at a small harbour restaurant', headline: 'Fish Friday', subline: 'Grilled over charcoal from 17', details: 'Every Friday in June, Pier 4', textMode: 'baked', useLookSample: false };
+fs.writeFileSync(path.join(here, 'guide-prompt.txt'), composePrompt(flat, guide, { forChatGPT: true }) + '\n');
 fs.writeFileSync(path.join(here, 'prompts.json'), JSON.stringify(out, null, 1));
 console.log('looks', Object.keys(out).length);

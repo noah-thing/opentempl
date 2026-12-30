@@ -56,6 +56,9 @@ tbody th{font-weight:500;color:var(--ink)}
 .strip img{width:100%;border-radius:2px;background:var(--sheet);transition:opacity .15s}
 .strip a:hover img{opacity:.88}
 .strip span{display:block;margin-top:8px;line-height:1.35}
+.strip .by{display:block;margin-top:2px;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .by:hover{color:var(--ink-2)}
+.strip .note{margin-top:20px;font-size:14px;color:var(--ink-3)}
 .faq{margin-top:64px;border-top:1px solid var(--line)}
 .faq h2{margin-top:36px}
 .qa{padding:4px 0 8px}

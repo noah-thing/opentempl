@@ -294,9 +294,15 @@ function shotHtml(key) {
   const at = (size) => `/seo/img/app/${s.file}-${size}.webp`;
   return `<figure class="shot"><picture><source media="(max-width:640px)" srcset="${at('phone')}" width="${s.phone[0]}" height="${s.phone[1]}"><img src="${at(1600)}" srcset="${at(1040)} 1040w, ${at(1600)} 1600w" sizes="(max-width:1080px) 94vw, 1040px" width="1600" height="1000" alt="${esc(s.alt)}" fetchpriority="high"></picture></figure>`;
 }
-// For the ChatGPT guide: what the styles look like, then one full prompt.
-const looksHtml = (ids) => `<section class="strip"><ul>${ids.split(',').map((id) => { const l = looks.find((x) => x.id === id.trim()); return `<li><a href="/prompts/${l.id}"><img src="/seo/img/looks/${l.id}-480.webp" width="480" height="720" alt="${esc(`Poster made with the ${l.name} prompt`)}" loading="lazy" decoding="async"><span>${esc(l.name)}</span></a></li>`; }).join('')}</ul></section>`;
-const promptHtml = (id) => `<h2>A poster prompt to copy</h2><p>This one makes a <a href="/prompts/${id}">two ink risograph print</a>. Change the subject and the words in quotes.</p><div class="promptbox"><button class="copy" type="button" data-copy="p-${id}">Copy prompt</button><pre id="p-${id}"><code>${esc(prompts[id].prompt)}</code></pre></div>`;
+// For the ChatGPT guide: posters to aim for, then one full prompt. The posters are the same Pinterest
+// references the Generate tab shows, loaded from Pinterest with credit and never copied.
+const pinsHtml = (ids) => `<section class="strip pins"><ul>${ids.split(',').map((id) => {
+  const l = looks.find((x) => x.id === id.trim());
+  const r = l.refs[0];
+  return `<li><a href="/prompts/${l.id}"><img src="${r.img}" width="${r.w}" height="${r.h}" alt="${esc(`A poster that shows the ${l.name} style`)}" referrerpolicy="no-referrer" decoding="async"><span>${esc(l.name)}</span></a><a class="by" href="${r.url}" rel="noopener nofollow">Pinned by ${esc(r.author)}</a></li>`;
+}).join('')}</ul><p class="note">Human designers made these posters. They show the style each prompt aims for, and they load from Pinterest with credit to the people who pinned them.</p></section>`;
+const guidePrompt = fs.readFileSync(path.join(root, 'seo/guide-prompt.txt'), 'utf8').trim();
+const promptHtml = (id) => `<h2>A poster prompt to copy</h2><p>This prompt aims for the style of the first poster: <a href="/prompts/${id}">a few huge flat shapes, one loud colour and stacked type</a>. The subject and the words are an example, so swap in yours.</p><div class="promptbox"><button class="copy" type="button" data-copy="p-${id}">Copy prompt</button><pre id="p-${id}"><code>${esc(guidePrompt)}</code></pre></div>`;
 const startHere = (href, label, second) => `<p class="actions"><a class="btn" href="${href}">${label}</a> <a class="btn ghost" href="${second[1]}">${second[0]}</a></p>`;
 
 function stripHtml(ids) {
@@ -321,7 +327,7 @@ for (const f of walk(contentDir).sort()) {
   const crumbs = meta.crumbs ? JSON.parse(meta.crumbs) : [[meta.crumb ?? meta.h1, '/' + meta.slug]];
   const withCrumb = crumbs.map(([n, h]) => [n, h]);
   const second = meta.second ? meta.second.split('|') : ['Browse templates', '/templates'];
-  const heroHtml = meta.shot ? startHere(meta.start ?? '/#/start', meta.startLabel ?? 'Start designing', second) + shotHtml(meta.shot) : meta.looks ? looksHtml(meta.looks) + promptHtml(meta.prompt) : '';
+  const heroHtml = meta.shot ? startHere(meta.start ?? '/#/start', meta.startLabel ?? 'Start designing', second) + shotHtml(meta.shot) : meta.pins ? pinsHtml(meta.pins) + promptHtml(meta.prompt) : '';
   const bodyHtml = md(rest) + (meta.strip ? stripHtml(meta.strip) : '') + (meta.cta === 'none' ? '' : cta(meta.cta ?? meta.startLabel ?? 'Start designing', meta.start ?? '/#/start'));
   renderPage({
     url: '/' + meta.slug,
@@ -577,7 +583,6 @@ for (const l of promptLooks) {
     faq,
     jsCopy: true,
     legal: [LEGAL_OPENAI],
-    updated: PUBLISHED,
     ogName: `prompts-${l.id}`,
     ogAlt: `${l.name} poster sample`,
     kind: 'prompt',

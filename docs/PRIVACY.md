@@ -60,6 +60,6 @@ None of these are part of the counts above. As with any request on the internet,
 - **Photo search** goes through OpenTempl's own `/api/unsplash` route and sends only your search words. The photos load from Unsplash, and placing one tells Unsplash it was used, as their terms ask.
 - **Icon search** sends your search words to Iconify.
 - **Background removal** runs on your device. It downloads its model once.
-- **Generate** sends your prompt and pictures from your browser to OpenAI or OpenRouter, whichever key you add. Your key stays on your device. Some of the reference pictures on that page load from Pinterest.
+- **Generate** sends your prompt and pictures from your browser to OpenAI or OpenRouter, whichever key you add. Your key stays on your device. Some of the reference pictures on that page, on the home page and in the guide to making a poster with ChatGPT load from Pinterest.
 - **Live cursors** use the free public PeerJS broker to introduce two browsers. It sees a hash of the room key, never the design.
 - **The desktop app** asks GitHub for the number of the newest release when it starts, so it can tell you about an update. It sends nothing about you or your copy.
