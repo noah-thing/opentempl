@@ -41,7 +41,7 @@
 OpenTempl is for the things people make every week: a gig poster, an Instagram post, a menu, a set of slides. Start from a template or a blank page, and change the words, colours and photos until it is yours. Transparent PNG, SVG export, background removal and brand colours are all included.
 
 <p align="center">
-  <a href="https://opentempl.org/templates"><img src=".github/readme/templates.webp" width="100%" alt="Sixteen OpenTempl templates side by side: event posters, menus, a pixel art ticket, a swimming club slide, a running club post and two presentation covers."></a>
+  <a href="https://opentempl.org/templates"><img src=".github/readme/template-wall.webp" width="100%" alt="Sixteen OpenTempl templates side by side: event posters, menus, a pixel art ticket, a swimming club slide, a running club post and two presentation covers."></a>
 </p>
 
 <p align="center">
