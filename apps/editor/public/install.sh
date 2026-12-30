@@ -80,8 +80,11 @@ install_mac() {
     osascript -e 'quit app "OpenTempl"' >/dev/null 2>&1 || true
     sleep 2
   fi
+  # Copied next to the old one first, so a full disk never leaves you without a working app.
+  rm -rf "$dest/.OpenTempl.new.app"
+  ditto "$mnt/OpenTempl.app" "$dest/.OpenTempl.new.app" || { rm -rf "$dest/.OpenTempl.new.app"; fail "could not copy OpenTempl to $dest."; }
   rm -rf "$dest/OpenTempl.app"
-  ditto "$mnt/OpenTempl.app" "$dest/OpenTempl.app"
+  mv "$dest/.OpenTempl.new.app" "$dest/OpenTempl.app"
   hdiutil detach -quiet "$mnt" && mnt=""
   # curl does not mark downloads, but clear the flag anyway so Gatekeeper never stops the unsigned build.
   xattr -dr com.apple.quarantine "$dest/OpenTempl.app" 2>/dev/null || true
@@ -111,9 +114,11 @@ install_appimage() {
   # Unpacked once here, the app runs without FUSE, which many distributions no longer ship.
   chmod +x "$tmp/$file"
   (cd "$tmp" && "./$file" --appimage-extract >/dev/null) || fail "could not unpack $file."
-  rm -rf "$home/app"
   mkdir -p "$home" "$bin" "$data/applications"
-  mv "$tmp/squashfs-root" "$home/app"
+  rm -rf "$home/app.new"
+  mv "$tmp/squashfs-root" "$home/app.new" || { rm -rf "$home/app.new"; fail "could not copy OpenTempl to $home."; }
+  rm -rf "$home/app"
+  mv "$home/app.new" "$home/app"
   cp -L "$home/app/.DirIcon" "$home/icon.png" 2>/dev/null ||
     curl -fsSL -o "$home/icon.png" https://opentempl.org/app-icon-512.png || true
 

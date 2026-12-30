@@ -1,6 +1,6 @@
 // OpenTempl desktop. Serves the built editor from a private tavla:// origin so
 // designs saved in IndexedDB stay put between launches, and opens .tavla files.
-const { app, BrowserWindow, protocol, net, shell, Menu, session } = require('electron');
+const { app, BrowserWindow, dialog, protocol, net, shell, Menu, session } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
@@ -11,10 +11,24 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 const APP_DIR = path.join(__dirname, 'app');
+const DESIGN = /\.(opentempl|tavla|pptx|pdf)$/i;
 let win = null;
+let loaded = false; // the page is up and listening for files
 let pendingFile = null;
 
+// Designs live in one storage folder that only one process can open, so a second launch hands
+// its file to the first and leaves.
+if (!app.requestSingleInstanceLock()) app.exit(0);
+app.on('second-instance', (_e, argv, cwd) => {
+  const file = argv.slice(1).find((a) => DESIGN.test(a));
+  if (file) openFile(path.resolve(cwd, file));
+  else if (!win) createWindow();
+  if (win?.isMinimized()) win.restore();
+  win?.focus();
+});
+
 function createWindow() {
+  loaded = false;
   win = new BrowserWindow({
     width: 1440,
     height: 920,
@@ -43,8 +57,16 @@ function createWindow() {
     if (external(url)) shell.openExternal(url);
   });
   win.webContents.on('will-attach-webview', (e) => e.preventDefault());
+  win.webContents.on('did-start-navigation', (e) => {
+    if (e.isMainFrame && !e.isSameDocument) loaded = false;
+  });
   win.webContents.on('did-finish-load', () => {
+    loaded = true;
     if (pendingFile) openFile(pendingFile);
+  });
+  win.on('closed', () => {
+    win = null;
+    loaded = false;
   });
 }
 
@@ -57,13 +79,21 @@ function external(url) {
 }
 
 function openFile(file) {
-  if (!win) {
+  // Kept until the page can take it: at launch, or after the window was closed on a Mac.
+  if (!win || !loaded) {
     pendingFile = file;
+    if (!win && app.isReady()) createWindow();
     return;
   }
-  const bytes = fs.readFileSync(file);
-  win.webContents.send('tavla:open-file', { name: path.basename(file), bytes });
   pendingFile = null;
+  let bytes;
+  try {
+    bytes = fs.readFileSync(file);
+  } catch {
+    dialog.showErrorBox('OpenTempl', `${path.basename(file)} could not be opened.`);
+    return;
+  }
+  win.webContents.send('tavla:open-file', { name: path.basename(file), bytes });
 }
 
 app.on('open-file', (e, file) => {
@@ -92,9 +122,8 @@ app.whenReady().then(() => {
       { role: 'windowMenu' },
     ]),
   );
-  createWindow();
-  const arg = process.argv.find((a) => /\.(opentempl|tavla|pptx|pdf)$/i.test(a));
-  if (arg) openFile(arg);
+  pendingFile ??= process.argv.slice(1).find((a) => DESIGN.test(a)) ?? null;
+  if (!win) createWindow();
   app.on('activate', () => BrowserWindow.getAllWindows().length === 0 && createWindow());
 });
 

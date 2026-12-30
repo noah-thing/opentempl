@@ -2,7 +2,7 @@
   "name": "@opentempl/desktop",
   "productName": "OpenTempl",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenTempl desktop: the free design tool, offline, in its own window.",
   "main": "main.cjs",
   "author": {
@@ -31,7 +31,7 @@
     "mac": {
       "category": "public.app-category.graphics-design",
       "icon": "icon.png",
-      "identity": null,
+      "identity": "-",
       "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
     },
     "win": {
