@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useEditor } from '../editor/Editor';
+import { useEditor, type Editor } from '../editor/Editor';
 import { Menu, Popover, type MenuItem } from '../ui/Popover';
 import type { ImageElement } from '../doc/types';
+import { saveSelection } from '../io/saved';
+import { FULL_MESSAGE, isFull } from '../io/db';
 
 export function ContextMenu() {
   const editor = useEditor();
@@ -79,6 +81,7 @@ export function ContextMenu() {
               { label: 'Crop', onClick: () => editor.ui.set({ cropId: one.id }) },
             ]
           : []),
+        { label: 'Save to My Assets', onClick: () => keep(editor) },
         { label: 'Add link', onClick: () => promptLink(editor) },
         ...(editor.s.pageOrder.length > 1 ? [{ label: 'Add to every page', onClick: () => editor.addToAllPages() }] : []),
       ]
@@ -99,7 +102,15 @@ export function ContextMenu() {
   );
 }
 
-function promptLink(editor: ReturnType<typeof useEditor>) {
+async function keep(editor: Editor) {
+  try {
+    if (await saveSelection(editor)) editor.toast('Saved to My Assets, in the Uploads panel.');
+  } catch (e) {
+    editor.toast(isFull(e) ? FULL_MESSAGE : 'That could not be saved. Try again.');
+  }
+}
+
+function promptLink(editor: Editor) {
   const current = editor.selected()[0]?.link ?? '';
   const url = window.prompt('Link (shows in exported PDFs and presentations)', current || 'https://');
   if (url === null) return;

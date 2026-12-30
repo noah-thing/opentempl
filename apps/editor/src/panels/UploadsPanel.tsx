@@ -6,6 +6,47 @@ import type { Asset } from '../doc/types';
 import { Icon } from '../ui/icons';
 import { Section } from './controls';
 import { addCustomFont, listCustomFonts } from '../fonts/custom';
+import { insertSaved, listSaved, onSavedChange, removeSaved, type Saved } from '../io/saved';
+
+const CHECKERS = 'repeating-conic-gradient(#e9e9ee 0 25%, #fff 0 50%) 0 0/12px 12px';
+
+function MyAssets() {
+  const editor = useEditor();
+  const [items, setItems] = useState<Saved[] | null>(null);
+  useEffect(() => {
+    const load = () => listSaved().then(setItems, () => setItems([]));
+    load();
+    return onSavedChange(load);
+  }, []);
+  const urls = useMemo(() => new Map((items ?? []).map((s) => [s.id, URL.createObjectURL(s.thumb)])), [items]);
+  useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
+  if (!items) return null;
+  return (
+    <Section title="My Assets">
+      {items.length ? (
+        <div className="grid-2">
+          {items.map((s) => (
+            <div key={s.id} className="tile" style={{ aspectRatio: '1 / 1', cursor: 'pointer' }}>
+              <button title={`Add ${s.name}`} onClick={() => insertSaved(editor, s)} style={{ width: '100%', height: '100%', background: CHECKERS }}>
+                <img src={urls.get(s.id)} alt={s.name} draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+              </button>
+              <button
+                className="icon-btn"
+                title="Remove from My Assets"
+                onClick={() => removeSaved(s.id)}
+                style={{ position: 'absolute', top: 4, right: 4, background: 'rgba(255,255,255,.9)', color: '#0b0b0d', width: 26, height: 26 }}
+              >
+                <Icon name="trash" size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="hint">Right click anything on the page and choose Save to My Assets. It shows up here in every design.</p>
+      )}
+    </Section>
+  );
+}
 
 export default function UploadsPanel() {
   const editor = useEditor();
@@ -49,6 +90,7 @@ export default function UploadsPanel() {
           <Icon name="upload" /> Upload files
         </button>
       </div>
+      <MyAssets />
       <Section title="Your uploads">
         {items === null ? (
           <div className="hint">Loading</div>
@@ -65,13 +107,13 @@ export default function UploadsPanel() {
                     e.dataTransfer.setData('application/x-tavla-upload', a.id);
                   }}
                   onClick={() => place(a)}
-                  style={{ cursor: 'pointer', objectFit: 'contain', background: 'repeating-conic-gradient(#e9e9ee 0 25%, #fff 0 50%) 0 0/12px 12px' }}
+                  style={{ cursor: 'pointer', objectFit: 'contain', background: CHECKERS }}
                 />
                 <button
                   className="icon-btn"
                   title="Remove from uploads"
                   onClick={() => removeUpload(a.id)}
-                  style={{ position: 'absolute', top: 4, right: 4, background: 'rgba(255,255,255,.9)', width: 26, height: 26 }}
+                  style={{ position: 'absolute', top: 4, right: 4, background: 'rgba(255,255,255,.9)', color: '#0b0b0d', width: 26, height: 26 }}
                 >
                   <Icon name="trash" size={14} />
                 </button>
