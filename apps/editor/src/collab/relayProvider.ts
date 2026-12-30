@@ -252,6 +252,7 @@ export class RelayProvider {
         return;
       case 'snapped':
         this.logRows = f.rows;
+        this.logBytes = 0;
         this.full = false;
         this.lastCompact = Date.now();
         this.snapWaiter?.();

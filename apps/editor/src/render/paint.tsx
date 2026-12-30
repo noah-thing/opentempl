@@ -4,13 +4,16 @@ import { COBALT } from '../doc/colors';
 // Gradient and pattern definitions. Each paint gets an id derived from the
 // element id so pages can be stacked into one SVG without collisions.
 
-export function fillDef(id: string, fill: Fill, w: number, h: number, assetUrl: (id: string) => string | undefined) {
+// A gradient normally spans the one shape it fills. `across` spreads it over the whole
+// w x h box instead, for text drawn as several pieces.
+export function fillDef(id: string, fill: Fill, w: number, h: number, assetUrl: (id: string) => string | undefined, across = false) {
+  const span = across ? { gradientUnits: 'userSpaceOnUse' as const, gradientTransform: `scale(${w} ${h})` } : {};
   if (fill.type === 'linear') {
     const a = ((fill.angle - 90) * Math.PI) / 180;
     const x = Math.cos(a) / 2;
     const y = Math.sin(a) / 2;
     return (
-      <linearGradient id={id} x1={0.5 - x} y1={0.5 - y} x2={0.5 + x} y2={0.5 + y}>
+      <linearGradient id={id} x1={0.5 - x} y1={0.5 - y} x2={0.5 + x} y2={0.5 + y} {...span}>
         {fill.stops.map((s, i) => (
           <stop key={i} offset={s.offset} stopColor={s.color} />
         ))}
@@ -19,7 +22,7 @@ export function fillDef(id: string, fill: Fill, w: number, h: number, assetUrl: 
   }
   if (fill.type === 'radial') {
     return (
-      <radialGradient id={id} cx="0.5" cy="0.5" r="0.7">
+      <radialGradient id={id} cx="0.5" cy="0.5" r="0.7" {...span}>
         {fill.stops.map((s, i) => (
           <stop key={i} offset={s.offset} stopColor={s.color} />
         ))}

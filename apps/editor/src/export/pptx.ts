@@ -1,7 +1,7 @@
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Element, Id, TextElement } from '../doc/types';
 import { canvasToBlob, elementSvg, pageSvg, rasterize } from './render';
-import { layoutText } from '../text/layout';
+import { layoutText, styledParagraphs } from '../text/layout';
 import { fontsVersion } from '../fonts/fonts';
 
 // PowerPoint export. Plain text stays editable text (with its styled runs),
@@ -9,7 +9,16 @@ import { fontsVersion } from '../fonts/fonts';
 // draw (effects, charts, graphics, curves) is placed as a sharp image.
 
 const IN = 1 / 96; // design units are CSS pixels at 96 dpi
-const hex = (c: string) => c.replace('#', '').slice(0, 6).toUpperCase();
+
+// PowerPoint wants six digits and keeps see-through apart from the colour.
+export function pptxColor(c: string, opacity = 1): { color: string; transparency: number } {
+  const digits = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(c.trim())?.[1];
+  if (!digits) return { color: 'FFFFFF', transparency: 100 };
+  const full = digits.length < 6 ? [...digits].map((d) => d + d).join('') : digits;
+  const alpha = full.length === 8 ? parseInt(full.slice(6), 16) / 255 : 1;
+  return { color: full.slice(0, 6).toUpperCase(), transparency: Math.round((1 - alpha * opacity) * 100) };
+}
+const hex = (c: string) => pptxColor(c).color;
 
 async function blobToDataUrl(b: Blob) {
   return await new Promise<string>((r) => {
@@ -47,18 +56,23 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
       const pos = { x: el.x * IN, y: el.y * IN, w: el.w * IN, h: el.h * IN, rotate: el.rotation || undefined };
       if (el.type === 'text' && nativeText(el)) {
         const lay = layoutText(el, fontsVersion());
-        // Runs become text pieces with their own options; lines keep their breaks.
-        const pieces = lay.lines.flatMap((ln, i) =>
-          ln.segments.map((sg, j) => ({
-            text: sg.text,
+        // Runs become text pieces with their own options. PowerPoint wraps the lines, so
+        // lists keep counting and justified text stays justified.
+        const bullet = el.list === 'bullet' ? true : el.list === 'number' ? { type: 'number' as const } : undefined;
+        const paragraphs = styledParagraphs(el);
+        const pieces = paragraphs.flatMap(({ rtl, pieces }, i) =>
+          pieces.map((p, j) => ({
+            text: p.text,
             options: {
-              bold: sg.style.fontWeight >= 600,
-              italic: sg.style.italic,
-              underline: sg.style.underline ? { style: 'sng' as const } : undefined,
-              strike: sg.style.strike ? ('sngStrike' as const) : undefined,
-              color: hex(sg.style.color ?? el.color),
-              rtlMode: ln.rtl || undefined,
-              breakLine: j === ln.segments.length - 1 && i < lay.lines.length - 1,
+              bold: p.style.fontWeight >= 600,
+              italic: p.style.italic,
+              underline: p.style.underline ? { style: 'sng' as const } : undefined,
+              strike: p.style.strike ? ('sngStrike' as const) : undefined,
+              color: hex(p.style.color ?? el.color),
+              rtlMode: rtl || undefined,
+              // The first piece carries the paragraph's bullet.
+              bullet: j === 0 && p.text.trim() ? bullet : undefined,
+              breakLine: j === pieces.length - 1 && i < paragraphs.length - 1,
             },
           })),
         );
@@ -74,7 +88,6 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
           lineSpacingMultiple: el.lineHeight / 1.2,
           charSpacing: (el.letterSpacing / 1000) * el.fontSize * 0.75,
           transparency: Math.round((1 - el.opacity) * 100),
-          bullet: el.list === 'bullet' ? true : el.list === 'number' ? { type: 'number' } : undefined,
           fit: 'none',
           wrap: true,
         });
@@ -83,8 +96,8 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
       if (el.type === 'shape' && el.fill.type === 'solid' && (el.shape === 'rect' || el.shape === 'ellipse') && !el.shadow && !el.blur) {
         slide.addShape(el.shape === 'ellipse' ? 'ellipse' : el.radius ? 'roundRect' : 'rect', {
           ...pos,
-          fill: { color: hex(el.fill.color), transparency: Math.round((1 - el.opacity) * 100) },
-          line: el.stroke && el.stroke.width ? { color: hex(el.stroke.color), width: el.stroke.width * 0.75 } : { type: 'none' },
+          fill: pptxColor(el.fill.color, el.opacity),
+          line: el.stroke && el.stroke.width ? { ...pptxColor(el.stroke.color, el.opacity), width: el.stroke.width * 0.75 } : { type: 'none' },
           rectRadius: el.shape === 'rect' && el.radius ? Math.min(0.5, el.radius / Math.min(el.w, el.h)) : undefined,
         });
         continue;

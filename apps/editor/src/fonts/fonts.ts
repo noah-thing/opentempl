@@ -16,7 +16,19 @@ export const FONTS: FontInfo[] = (list as [string, FontCategory, number[], numbe
 const byFamily = new Map(FONTS.map((f) => [f.family, f]));
 
 export function fontInfo(family: string): FontInfo | undefined {
-  return byFamily.get(family);
+  return byFamily.get(family) ?? uploaded.get(family)?.info;
+}
+
+// Fonts people add themselves. They stay out of byFamily: Google has no stylesheet for
+// them, and one file can still be drawn bold.
+const uploaded = new Map<string, { info: FontInfo; bytes: Uint8Array; css?: Promise<string> }>();
+
+export function addUploadedFont(family: string, bytes: Uint8Array) {
+  const known = uploaded.get(family);
+  const info = known?.info ?? { family, category: 'sans' as const, weights: [400], italic: false };
+  uploaded.set(family, { info, bytes });
+  if (!known) FONTS.unshift(info);
+  bump();
 }
 
 // Weight names as they appear in the type menu.
@@ -102,7 +114,7 @@ export function preloadFonts(families: Iterable<string>) {
 // needed to draw the family name.
 const previewed = new Set<string>();
 export function previewFont(family: string) {
-  if (previewed.has(family)) return;
+  if (previewed.has(family) || uploaded.has(family)) return;
   previewed.add(family);
   const link = document.createElement('link');
   link.rel = 'stylesheet';
@@ -114,14 +126,19 @@ export function previewFont(family: string) {
 const sheets = new Map<string, Promise<string>>();
 const files = new Map<string, Promise<string>>();
 
-async function toDataUrl(url: string) {
-  const res = await fetch(url);
-  const blob = await res.blob();
-  return await new Promise<string>((resolve) => {
+function blobToDataUrl(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
     r.readAsDataURL(blob);
   });
+}
+
+async function toDataUrl(url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return blobToDataUrl(await res.blob());
 }
 
 function unicodeRanges(face: string): [number, number][] {
@@ -138,11 +155,21 @@ function unicodeRanges(face: string): [number, number][] {
 // family into pieces by script; the Latin piece always comes along, and any other
 // piece only when the text needs it (Korean and Japanese families have a hundred).
 export async function embeddedFontCss(family: string, text = ''): Promise<string> {
+  const own = uploaded.get(family);
+  if (own) {
+    own.css ??= blobToDataUrl(new Blob([own.bytes as BlobPart], { type: 'font/sfnt' })).then(
+      (url) => `@font-face { font-family: "${family.replace(/["\\]/g, '\\$&')}"; src: url(${url}); }`,
+    );
+    return own.css;
+  }
   if (!byFamily.has(family)) return '';
   try {
     let sheet = sheets.get(family);
     if (!sheet) {
-      sheet = fetch(cssUrl(family)).then((r) => r.text());
+      sheet = fetch(cssUrl(family)).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      });
       sheet.catch(() => sheets.delete(family));
       sheets.set(family, sheet);
     }

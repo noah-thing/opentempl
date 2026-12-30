@@ -69,7 +69,7 @@ export function Timeline() {
         <button
           className="track-play"
           title="Play from this page"
-          onClick={() => editor.ui.set({ presenting: true, presentAuto: true, presentStart: Math.max(0, shown.indexOf(active ?? '')) })}
+          onClick={() => editor.present(active, true)}
         >
           <Icon name="play" />
         </button>

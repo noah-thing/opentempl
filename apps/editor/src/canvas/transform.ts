@@ -78,7 +78,7 @@ export function resizeElement(
     // Side handles change the wrap width only; height follows the text.
     const minW = t.fontSize * 0.6;
     const ww = Math.max(minW, w);
-    const nc2 = rotatePoint({ x: c0.x + (hx ? ax + (hx * ww) / 2 : 0), y: c0.y }, c0, start.rotation);
+    const nc2 = rotatePoint({ x: c0.x + (hx && !opts.alt ? ax + (hx * ww) / 2 : 0), y: c0.y }, c0, start.rotation);
     return { x: nc2.x - ww / 2, y: nc2.y - start.h / 2, w: ww } as Partial<TextElement>;
   }
 
@@ -109,8 +109,9 @@ function recrop(start: ImageElement, box: Rect, handle: Handle, size: { width: n
     x = (start.crop.x + start.crop.w / 2) - cw / 2;
     y = (start.crop.y + start.crop.h / 2) - ch / 2;
   } else {
-    if (handle === 'w') x = start.crop.x + start.crop.w - cw;
-    if (handle === 'n') y = start.crop.y + start.crop.h - ch;
+    // A flipped photo has its own left edge under the right handle.
+    if (handle === (start.flipX ? 'e' : 'w')) x = start.crop.x + start.crop.w - cw;
+    if (handle === (start.flipY ? 's' : 'n')) y = start.crop.y + start.crop.h - ch;
   }
   x = Math.max(0, Math.min(1 - cw, x));
   y = Math.max(0, Math.min(1 - ch, y));

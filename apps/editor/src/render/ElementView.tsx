@@ -655,7 +655,7 @@ function TextView({ el, uid }: { el: TextElement; uid: string }) {
   return (
     <>
       <defs>
-        {el.gradient && el.gradient.type !== 'solid' ? fillDef(gradId, el.gradient, el.w, layout.height, env.assetUrl) : null}
+        {el.gradient && el.gradient.type !== 'solid' ? fillDef(gradId, el.gradient, el.w, layout.height, env.assetUrl, layout.bidi) : null}
         {fx.kind === 'shadow' ? (
           <filter id={`blur-${uid}`} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation={(fx.amount / 100) * el.fontSize * 0.08} />

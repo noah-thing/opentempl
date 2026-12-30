@@ -69,7 +69,7 @@ function commands(): Command[] {
     { label: 'Delete page', group: 'Pages', run: (ed) => ed.deletePage() },
     { label: 'Page background', group: 'Pages', run: (ed) => ed.openPanel('background') },
     { label: 'Export', group: 'File', kbd: '⌘E', run: (ed) => ed.ui.set({ exportOpen: true }) },
-    { label: 'Present', group: 'File', kbd: '⌘⌥P', run: (ed) => ed.ui.set({ presenting: true }) },
+    { label: 'Present', group: 'File', kbd: '⌘⌥P', run: (ed) => ed.present() },
     { label: 'Share live', group: 'File', run: (ed) => ed.ui.set({ shareOpen: true }) },
     { label: 'Resize design', group: 'File', run: (ed) => ed.openPanel('resize') },
     { label: 'Bulk create', group: 'File', run: (ed) => ed.openPanel('bulk') },

@@ -6,12 +6,14 @@ import { grabFrame, loadVideo, putMedia } from './media';
 import { parseSvg } from '../render/ElementView';
 import type { Point } from '../lib/geom';
 import { addUpload } from './uploads';
+import { FULL_MESSAGE, isFull } from './db';
 import { sanitizeSvg as cleanSvg } from '../render/safe';
 
 const MAX_SIDE = 3200;
 
 // Decode an image file, downscale huge photos, and return bytes to store in the design.
 export async function prepareImage(blob: Blob, name = 'image'): Promise<Asset> {
+  if (blob.type === 'image/svg+xml') blob = await svgToPng(await blob.text());
   const bitmap = await createImageBitmap(blob);
   const { width, height } = bitmap;
   const scale = Math.min(1, MAX_SIDE / Math.max(width, height));
@@ -34,6 +36,18 @@ export async function prepareImage(blob: Blob, name = 'image'): Promise<Asset> {
   }
   bitmap.close();
   return { id: newId(), mime, width: w, height: h, name, bytes };
+}
+
+// createImageBitmap cannot read SVG, so a vector picture is drawn once at a generous size.
+async function svgToPng(source: string): Promise<Blob> {
+  const svg = sanitizeSvg(source);
+  if (!svg) throw new Error('Not a drawing');
+  const [, , w = 0, h = 0] = parseSvg(svg).viewBox.split(/[\s,]+/).map(Number);
+  if (!(w > 0 && h > 0)) throw new Error('The drawing has no size');
+  const { rasterize } = await import('../export/render');
+  const k = 1600 / Math.max(w, h);
+  const canvas = await rasterize(svg.replace(/<svg/i, `<svg width="${w * k}" height="${h * k}"`), w * k, h * k, 1);
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not draw it'))), 'image/png'));
 }
 
 export function sanitizeSvg(svg: string): string | null {
@@ -68,7 +82,7 @@ export async function importFiles(editor: Editor, files: File[], opts: { at?: Po
         editor.doc.addAsset(asset);
         addUpload(asset).catch(() => {});
         const target = opts.replaceId ? editor.s.elements[opts.replaceId] : null;
-        if (target && (target.type === 'image') && files.length === 1) {
+        if (target?.type === 'image' && !target.locked && files.length === 1) {
           editor.replaceImage(target.id, asset.id, asset.width, asset.height);
           editor.select([target.id]);
         } else editor.addImageAsset(asset.id, asset.width, asset.height, at);
@@ -124,8 +138,8 @@ export async function importSoundtrack(editor: Editor, file: File) {
     });
     editor.ui.set({ panel: 'audio' });
     editor.toast(`${file.name} now plays under the design`);
-  } catch {
-    editor.toast(`Could not read ${file.name} as sound`);
+  } catch (e) {
+    editor.toast(isFull(e) ? FULL_MESSAGE : `Could not read ${file.name} as sound`);
   }
 }
 
@@ -154,8 +168,8 @@ async function importVideo(editor: Editor, file: File, at?: Point) {
     // A page plays at least as long as the clip on it, like Canva's video pages.
     const pid = editor.state.activePageId;
     if (pid && editor.s.pages[pid] && editor.s.pages[pid].duration < duration) editor.doc.updatePage(pid, { duration: Math.ceil(duration * 10) / 10 });
-  } catch {
-    editor.toast(`Could not play ${file.name} in this browser`);
+  } catch (e) {
+    editor.toast(isFull(e) ? FULL_MESSAGE : `Could not play ${file.name} in this browser`);
   } finally {
     URL.revokeObjectURL(url);
   }

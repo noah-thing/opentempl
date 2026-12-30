@@ -48,9 +48,9 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
   const onHandle = (handle: Handle) => (e: React.PointerEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    editor.doc.undo.stopCapturing();
-    const starts = els.map((x) => structuredClone(x));
-    const from = unionRects(starts.map((x) => aabb(x)))!;
+    editor.beginGesture();
+    const starts = els.filter((x) => !x.locked).map((x) => structuredClone(x));
+    const from = unionRects(els.map((x) => aabb(x)))!;
     const targets = collectTargets(pageId, { w: editor.s.meta.width, h: editor.s.meta.height }, others(), editor.state.pageGuides[pageId]);
     startDrag(
       e,
@@ -91,8 +91,8 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
   const onRotate = (e: React.PointerEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    editor.doc.undo.stopCapturing();
-    const starts = els.map((x) => structuredClone(x));
+    editor.beginGesture();
+    const starts = els.filter((x) => !x.locked).map((x) => structuredClone(x));
     const startP = toLocal(e.clientX, e.clientY);
     const c = center(box);
     startDrag(
@@ -135,7 +135,7 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
     e.stopPropagation();
     e.preventDefault();
     const line = single as LineElement;
-    editor.doc.undo.stopCapturing();
+    editor.beginGesture();
     const [a, b] = lineEnds(line);
     const targets = collectTargets(pageId, { w: editor.s.meta.width, h: editor.s.meta.height }, others(), editor.state.pageGuides[pageId]);
     const key = which === 0 ? 'from' : 'to';
@@ -205,7 +205,7 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
     const line = makeLine({ end: 'arrow', from: source.id });
     const gap = connectorGap(line);
     let made = false;
-    editor.doc.undo.stopCapturing();
+    editor.beginGesture();
     startDrag(
       e,
       (ev) => {

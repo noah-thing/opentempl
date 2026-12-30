@@ -1,11 +1,33 @@
+import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { ChartElement } from '../doc/types';
 import { Section, Toggle, Slider } from './controls';
 import { Icon } from '../ui/icons';
 import { COBALT } from '../doc/colors';
+import { parseNumber, parseTable } from '../lib/table';
 
 const COLORS = [COBALT, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0AA0FF'];
+
+// Keeps what was typed while it is being typed, so "3." and "-" survive on the way to 3.5 and -5.
+function ValueCell({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      className="num"
+      style={{ width: '100%' }}
+      inputMode="decimal"
+      value={draft ?? String(value)}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        const n = e.target.value.trim() ? parseNumber(e.target.value) : 0;
+        if (n !== null) onChange(n);
+      }}
+      onBlur={() => setDraft(null)}
+      onKeyDown={(e) => e.stopPropagation()}
+    />
+  );
+}
 
 export default function ChartPanel() {
   const editor = useEditor();
@@ -16,9 +38,8 @@ export default function ChartPanel() {
   const pie = el.kind === 'pie' || el.kind === 'donut' || el.kind === 'progress';
   const series = pie ? el.series.slice(0, 1) : el.series;
 
-  const setCell = (si: number, li: number, v: string) => {
-    const n = Number(v.replace(',', '.'));
-    set({ series: el.series.map((s, i) => (i === si ? { ...s, values: el.labels.map((_, j) => (j === li ? (Number.isNaN(n) ? 0 : n) : s.values[j] ?? 0)) } : s)) });
+  const setCell = (si: number, li: number, n: number) => {
+    set({ series: el.series.map((s, i) => (i === si ? { ...s, values: el.labels.map((_, j) => (j === li ? n : s.values[j] ?? 0)) } : s)) });
   };
 
   // Paste rows straight from a spreadsheet: first column labels, first row names.
@@ -26,12 +47,12 @@ export default function ChartPanel() {
     const text = e.clipboardData.getData('text/plain');
     if (!text.includes('\t') && !text.includes('\n')) return;
     e.preventDefault();
-    const rows = text.trim().split(/\r?\n/).map((r) => r.split(/\t|;|,(?=\S)/));
+    const rows = parseTable(text);
     if (rows.length < 2) return;
     const header = rows[0];
     const body = rows.slice(1);
     const labels = body.map((r) => r[0]);
-    const s = header.slice(1).map((name, i) => ({ name, color: el.series[i]?.color ?? COLORS[i % COLORS.length], values: body.map((r) => Number(String(r[i + 1] ?? '0').replace(',', '.')) || 0) }));
+    const s = header.slice(1).map((name, i) => ({ name, color: el.series[i]?.color ?? COLORS[i % COLORS.length], values: body.map((r) => parseNumber(r[i + 1] ?? '') ?? 0) }));
     set({ labels, series: s.length ? s : el.series });
     editor.toast(`${labels.length} rows pasted`);
   };
@@ -73,7 +94,7 @@ export default function ChartPanel() {
                 </td>
                 {series.map((s, si) => (
                   <td key={si} style={{ padding: 4 }}>
-                    <input className="num" style={{ width: '100%' }} value={s.values[li] ?? 0} onChange={(e) => setCell(si, li, e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+                    <ValueCell value={s.values[li] ?? 0} onChange={(n) => setCell(si, li, n)} />
                   </td>
                 ))}
               </tr>

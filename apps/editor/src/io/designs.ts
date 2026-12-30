@@ -1,7 +1,7 @@
 import * as Y from 'yjs';
 import { IndexeddbPersistence } from 'y-indexeddb';
 import { DesignDoc, newId } from '../doc/design';
-import type { Asset, DesignMeta, DesignSnapshot } from '../doc/types';
+import type { Comment, Asset, DesignMeta, DesignSnapshot } from '../doc/types';
 import { db } from './db';
 import { thumbnail } from '../export/render';
 import { readTavlaFile } from '../export/tavlaFile';
@@ -32,6 +32,9 @@ export function onDesignsChange(l: () => void) {
 }
 const notify = () => listeners.forEach((l) => l());
 
+// Closing a deleted design would otherwise save its entry again.
+const deleted = new Set<string>();
+
 const dbName = (id: string) => `tavla-design-${id}`; // legacy name kept on purpose, it is where saved designs live
 
 export async function listDesigns(): Promise<DesignEntry[]> {
@@ -43,7 +46,7 @@ export async function getThumb(id: string): Promise<Blob | undefined> {
   return db.get<Blob>('thumbs', id);
 }
 
-export async function createDesign(init: { snapshot?: DesignSnapshot; assets?: Asset[]; meta?: Partial<DesignMeta> }): Promise<string> {
+export async function createDesign(init: { snapshot?: DesignSnapshot; assets?: Asset[]; comments?: Comment[]; meta?: Partial<DesignMeta> }): Promise<string> {
   track('design_created');
   const id = newId();
   const ydoc = new Y.Doc();
@@ -70,6 +73,7 @@ export async function createDesign(init: { snapshot?: DesignSnapshot; assets?: A
       doc.addPage();
     }, 'load');
   }
+  ydoc.transact(() => init.comments?.forEach((c) => doc.comments.set(c.id, c)), 'load');
   const persistence = new IndexeddbPersistence(dbName(id), ydoc);
   await persistence.whenSynced;
   await saveEntry(doc);
@@ -82,6 +86,7 @@ export async function createDesign(init: { snapshot?: DesignSnapshot; assets?: A
 export async function saveEntry(doc: DesignDoc) {
   const m = doc.snapshot.meta;
   const prev = await db.get<DesignEntry>('designs', m.id);
+  if (deleted.has(m.id)) return;
   const entry: DesignEntry = {
     id: m.id,
     title: m.title,
@@ -118,6 +123,7 @@ export interface OpenDesign {
 }
 
 export async function openDesign(id: string, opts: { joining?: boolean } = {}): Promise<OpenDesign | null> {
+  deleted.delete(id);
   const entry = await db.get<DesignEntry>('designs', id);
   const ydoc = new Y.Doc();
   const persistence = new IndexeddbPersistence(dbName(id), ydoc);
@@ -126,7 +132,8 @@ export async function openDesign(id: string, opts: { joining?: boolean } = {}): 
   if (opts.joining && !entry) {
     // Joining someone else's live design: start empty and let the peers fill it in.
     await db.set('designs', id, { id, title: 'Shared design', width: 1080, height: 1080, createdAt: Date.now(), updatedAt: Date.now(), pages: 0 });
-  } else if (!doc.snapshot.pageOrder.length) {
+  } else if (!opts.joining && !doc.snapshot.pageOrder.length) {
+    // Never while joining: the pages are on their way, and a blank one would reach everybody.
     if (!entry) {
       await persistence.destroy();
       return null;
@@ -161,8 +168,10 @@ export async function openDesign(id: string, opts: { joining?: boolean } = {}): 
 }
 
 export async function deleteDesign(id: string) {
+  deleted.add(id);
   await db.del('designs', id);
   await db.del('thumbs', id);
+  await db.delPrefix('versions', `${id}:`);
   indexedDB.deleteDatabase(dbName(id));
   forgetRoom(id);
   notify();
@@ -174,8 +183,9 @@ export async function duplicateDesign(id: string): Promise<string | null> {
   const snap = open.doc.toSnapshot();
   const assets: Asset[] = [];
   open.doc.assets.forEach((a) => assets.push(a));
+  const comments = [...open.doc.comments.values()];
   await open.close();
-  return createDesign({ snapshot: { ...snap, meta: { ...snap.meta, title: `${snap.meta.title} copy` } }, assets });
+  return createDesign({ snapshot: { ...snap, meta: { ...snap.meta, title: `${snap.meta.title} copy` } }, assets, comments });
 }
 
 export async function importDesign(file: File): Promise<string | null> {
@@ -188,6 +198,7 @@ export async function importDesign(file: File): Promise<string | null> {
   const snap = doc.toSnapshot();
   const assets: Asset[] = [];
   doc.assets.forEach((a) => assets.push(a));
+  const comments = [...doc.comments.values()];
   doc.destroy();
-  return createDesign({ snapshot: snap, assets });
+  return createDesign({ snapshot: snap, assets, comments });
 }

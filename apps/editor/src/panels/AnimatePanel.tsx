@@ -108,7 +108,7 @@ export default function AnimatePanel() {
             </button>
           ))}
         </div>
-        <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => editor.ui.set({ presenting: true, presentStart: editor.s.pageOrder.indexOf(pageId ?? '') })}>
+        <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => editor.present(pageId)}>
           Preview in Present mode
         </button>
       </Section>

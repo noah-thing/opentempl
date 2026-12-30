@@ -10,6 +10,7 @@ import { pickFiles, importFiles } from '../io/upload';
 import { usePeers } from '../collab/collab';
 import { SyncStatus } from './SyncStatus';
 import { saveVersion } from '../io/versions';
+import { FULL_MESSAGE, isFull } from '../io/db';
 import { isDark, toggleTheme } from '../ui/theme';
 import { setSharing, sharingOn } from '../stats/client';
 
@@ -36,7 +37,7 @@ export function TopBar() {
   const file = usePopover();
   const peers = usePeers();
 
-  const present = () => editor.ui.set({ presenting: true, presentStart: editor.s.pageOrder.indexOf(editor.state.activePageId ?? '') });
+  const present = () => editor.present();
   const fileItems: MenuItem[] = [
     ...(narrow
       ? [
@@ -61,7 +62,7 @@ export function TopBar() {
       onClick: async () => {
         const [f] = await pickFiles('.opentempl,.tavla');
         if (!f) return;
-        const id = await importDesign(f);
+        const id = await importDesign(f).catch(() => null);
         if (id) navigate(`/d/${id}`);
         else editor.toast('That file is not an OpenTempl design');
       },
@@ -75,7 +76,11 @@ export function TopBar() {
         if (!f) return;
         editor.toast('Reading the PDF: pages, then every line of text');
         const { importPdf } = await import('../io/pdfImport');
-        navigate(`/d/${await importPdf(f)}`);
+        try {
+          navigate(`/d/${await importPdf(f)}`);
+        } catch {
+          editor.toast('That PDF could not be read');
+        }
       },
     },
     {
@@ -101,11 +106,22 @@ export function TopBar() {
         if (!f) return;
         editor.toast('Importing PDF pages');
         const { importPdf } = await import('../io/pdfImport');
-        navigate(`/d/${await importPdf(f, { editable: false })}`);
+        try {
+          navigate(`/d/${await importPdf(f, { editable: false })}`);
+        } catch {
+          editor.toast('That PDF could not be read');
+        }
       },
     },
     { separator: true },
-    { label: 'Save version', icon: 'history', kbd: '', onClick: async () => (await saveVersion(editor.doc, 'Saved by hand'), editor.toast('Version saved')) },
+    { label: 'Save version', icon: 'history', kbd: '', onClick: async () => {
+        try {
+          await saveVersion(editor.doc, 'Saved by hand');
+          editor.toast('Version saved');
+        } catch (e) {
+          editor.toast(isFull(e) ? FULL_MESSAGE : 'The version could not be saved');
+        }
+      } },
     { label: 'Version history', icon: 'history', onClick: () => editor.openPanel('history') },
     { label: 'Bulk create from a table', icon: 'bulk', onClick: () => editor.openPanel('bulk') },
     { separator: true },

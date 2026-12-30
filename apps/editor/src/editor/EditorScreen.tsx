@@ -20,7 +20,7 @@ import { Toast } from '../chrome/Toast';
 import { useShortcuts } from './shortcuts';
 import { useUI } from './hooks';
 import { onFontsChange, preloadFonts } from '../fonts/fonts';
-import { connectCollab, type Collab } from '../collab/collab';
+import { activeCollab, connectCollab, type Collab } from '../collab/collab';
 import { saveRoom, savedRoom } from '../collab/rooms';
 import { startAutoVersions } from '../io/versions';
 import { registerCustomFonts } from '../fonts/custom';
@@ -93,7 +93,8 @@ export function EditorScreen({ id }: { id: string }) {
       cancelled = true;
       offFonts?.();
       stopVersions?.();
-      collab?.destroy();
+      // Not only the session opened above: sharing can also start later, from the Share dialog.
+      activeCollab()?.destroy();
       opened?.close();
     };
   }, [id]);

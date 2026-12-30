@@ -1,5 +1,5 @@
 import { db } from '../io/db';
-import { FONTS } from './fonts';
+import { addUploadedFont } from './fonts';
 
 // User supplied fonts: stored in IndexedDB and registered with FontFace so the
 // canvas, measuring and exports can all use them.
@@ -17,7 +17,8 @@ export async function registerCustomFonts() {
   const all = await db.all<CustomFont>('settings');
   for (const { key, value } of all) {
     if (!key.startsWith('font:')) continue;
-    await registerFace(value.family, value.bytes);
+    // One damaged file must not keep the others from loading.
+    await registerFace(value.family, value.bytes).catch(() => {});
   }
 }
 
@@ -25,7 +26,7 @@ async function registerFace(family: string, bytes: Uint8Array) {
   const face = new FontFace(family, bytes as unknown as ArrayBuffer);
   await face.load();
   document.fonts.add(face);
-  if (!FONTS.some((f) => f.family === family)) FONTS.unshift({ family, category: 'sans', weights: [400], italic: false });
+  addUploadedFont(family, bytes);
 }
 
 export async function addCustomFont(file: File) {

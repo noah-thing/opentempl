@@ -63,6 +63,7 @@ function zoomBy(editor: Editor, f: number) {
 export function useShortcuts() {
   const editor = useEditor();
   useEffect(() => {
+    // Option changes e.key on a Mac (⌥P types π), so shortcuts with it also check e.code.
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e) || editor.state.presenting) return;
       const mod = e.metaKey || e.ctrlKey;
@@ -90,7 +91,7 @@ export function useShortcuts() {
       if (mod && k === 'l' && e.shiftKey) return stop(), editor.toggleLock();
       if (mod && (k === ']' || e.code === 'BracketRight')) return stop(), editor.reorder(e.altKey ? 'front' : 'forward');
       if (mod && (k === '[' || e.code === 'BracketLeft')) return stop(), editor.reorder(e.altKey ? 'back' : 'backward');
-      if (mod && e.altKey && k === 'p') return stop(), editor.ui.set({ presenting: true });
+      if (mod && e.altKey && (k === 'p' || e.code === 'KeyP')) return stop(), editor.present();
       if (mod && e.shiftKey && k === 'r') return stop(), editor.ui.set({ showRulers: !editor.state.showRulers });
       if (mod && (k === "'" || e.code === 'Quote')) return stop(), editor.ui.set({ showGrid: !editor.state.showGrid });
       if (mod && e.shiftKey && (k === '=' || k === '+')) return stop(), editor.updateSelected((el) => (el.type === 'text' ? { fontSize: Math.round(el.fontSize * 1.1 + 1) } : null));
@@ -111,8 +112,8 @@ export function useShortcuts() {
       if (mod && k === '1') return stop(), editor.ui.set({ zoom: 1, autoFit: false });
       if (mod && k === 'e') return stop(), editor.ui.set({ exportOpen: true });
       if (mod && k === 's') return stop(), editor.toast('Saved on this device. OpenTempl saves as you go.');
-      if (e.altKey && e.shiftKey && k === 'h') return stop(), editor.flip('x');
-      if (e.altKey && e.shiftKey && k === 'v') return stop(), editor.flip('y');
+      if (e.altKey && e.shiftKey && (k === 'h' || e.code === 'KeyH')) return stop(), editor.flip('x');
+      if (e.altKey && e.shiftKey && (k === 'v' || e.code === 'KeyV')) return stop(), editor.flip('y');
 
       if (k === 'escape') {
         if (editor.state.tool !== 'select') return editor.ui.set({ tool: 'select' });
@@ -131,8 +132,8 @@ export function useShortcuts() {
       }
       if (k === 'enter' && sel.length === 1) {
         const el = editor.s.elements[sel[0]];
-        if (el?.type === 'text') return stop(), editor.ui.set({ editingTextId: el.id });
-        if (el?.type === 'image') return stop(), editor.ui.set({ cropId: el.id });
+        if (el?.type === 'text' && !el.locked) return stop(), editor.ui.set({ editingTextId: el.id });
+        if (el?.type === 'image' && el.assetId && !el.locked) return stop(), editor.ui.set({ cropId: el.id });
       }
       if (k === 'tab') {
         stop();

@@ -46,7 +46,7 @@ export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { ki
     const asset = await p;
     if (!editor.doc.getAsset(asset.id)) editor.doc.addAsset(asset);
     const target = replaceId ? editor.s.elements[replaceId] : null;
-    if (target?.type === 'image') {
+    if (target?.type === 'image' && !target.locked) {
       editor.replaceImage(target.id, asset.id, asset.width, asset.height);
       editor.select([target.id]);
     } else editor.addImageAsset(asset.id, asset.width, asset.height, at);

@@ -63,7 +63,7 @@ export function StatusBar() {
         >
           <Icon name="grid" />
         </button>
-        <button className="icon-btn" title="Present" onClick={() => editor.ui.set({ presenting: true, presentStart: index - 1 })}>
+        <button className="icon-btn" title="Present" onClick={() => editor.present()}>
           <Icon name="present" />
         </button>
       </footer>

@@ -73,6 +73,7 @@ export async function renderAnimationVideo(
   const total = plans.reduce((a, p) => a + p.frames, 0);
   let n = 0;
   let previous: HTMLCanvasElement | null = null;
+  let last: HTMLCanvasElement | null = null;
   const out = document.createElement('canvas');
   out.width = width;
   out.height = height;
@@ -98,6 +99,7 @@ export async function renderAnimationVideo(
         canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
         if (t > plan.animLen + 50 && !plan.clips.length) still = canvas;
       }
+      last = canvas;
       ctx.globalAlpha = 1;
       ctx.drawImage(canvas, 0, 0, width, height);
       // Cross fade from the previous page for pages with a fade transition.
@@ -114,7 +116,7 @@ export async function renderAnimationVideo(
       // Let the encoder drain so memory stays flat on long videos.
       if (encoder.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 0));
     }
-    previous = still ?? previous;
+    previous = last ?? previous;
   }
   await encoder.flush();
   players.forEach((v) => {

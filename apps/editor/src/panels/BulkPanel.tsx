@@ -3,6 +3,7 @@ import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { TextElement } from '../doc/types';
 import { cloneElements } from '../doc/design';
+import { parseTable } from '../lib/table';
 import { Section } from './controls';
 import { Icon } from '../ui/icons';
 
@@ -10,31 +11,7 @@ import { Icon } from '../ui/icons';
 // get one copy of the page per row. Canva keeps this on its paid plan.
 
 function parse(text: string) {
-  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim());
-  if (!lines.length) return { header: [] as string[], rows: [] as string[][] };
-  const sep = lines[0].includes('\t') ? '\t' : lines[0].includes(';') ? ';' : ',';
-  const split = (l: string) => {
-    if (sep !== ',') return l.split(sep).map((c) => c.trim());
-    // Minimal CSV with quotes.
-    const out: string[] = [];
-    let cur = '';
-    let q = false;
-    for (let i = 0; i < l.length; i++) {
-      const ch = l[i];
-      if (ch === '"') {
-        if (q && l[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else q = !q;
-      } else if (ch === ',' && !q) {
-        out.push(cur.trim());
-        cur = '';
-      } else cur += ch;
-    }
-    out.push(cur.trim());
-    return out;
-  };
-  const [header, ...rows] = lines.map(split);
+  const [header = [], ...rows] = parseTable(text);
   return { header, rows };
 }
 

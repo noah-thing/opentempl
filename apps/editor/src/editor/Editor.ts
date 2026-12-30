@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { track } from '../stats/client';
 import { DesignDoc, LOCAL, cloneElements, newId } from '../doc/design';
 import { staleConnectors } from '../canvas/connectors';
 import type { Element, Id, ImageElement, ShapeElement, TextElement } from '../doc/types';
@@ -30,6 +31,7 @@ export class Editor {
   readonly doc: DesignDoc;
   readonly ui: Store<EditorState>;
   private clipboard: Element[] = [];
+  private clipboardShared = false; // the last copy also reached the system clipboard
   private styleClipboard: { type: Element['type']; style: Record<string, unknown> } | null = null;
   private toastTimer = 0;
   // The panel a contextual one was opened over, so closing it goes back there
@@ -124,7 +126,7 @@ export class Editor {
   selectAll() {
     const page = this.state.activePageId && this.s.pages[this.state.activePageId];
     if (!page) return;
-    this.ui.set({ selection: page.elementIds.filter((id) => !this.s.elements[id]?.locked), editingTextId: null });
+    this.ui.set({ selection: page.elementIds.filter((id) => !this.s.elements[id]?.locked && !this.s.elements[id]?.hidden), editingTextId: null });
   }
 
   // Close contextual panels that no longer apply to the selection.
@@ -150,6 +152,27 @@ export class Editor {
     const back = CONTEXTUAL.includes(this.state.panel) ? this.panelBelow : null;
     this.panelBelow = null;
     this.ui.set({ panel: back });
+  }
+
+  // Present from a page. A hidden page starts at the next one that shows.
+  present(from = this.state.activePageId, auto = false) {
+    track('present_used');
+    const { pageOrder, pages } = this.s;
+    const before = pageOrder.slice(0, Math.max(0, pageOrder.indexOf(from ?? '')));
+    this.ui.set({ presenting: true, presentAuto: auto, presentStart: before.filter((id) => !pages[id]?.hidden).length });
+  }
+
+  // For edits that follow the pointer: they undo as one step, up to the moment it is released.
+  beginGesture() {
+    this.doc.beginGesture();
+    const end = () => {
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      // After the drag's own pointerup handler, which still has edits to make.
+      setTimeout(() => this.doc.endGesture());
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
   }
 
   toast(text: string) {
@@ -197,7 +220,7 @@ export class Editor {
   addImageAsset(assetId: Id, iw: number, ih: number, at?: { x: number; y: number }) {
     // A selected empty frame takes the photo instead. With a whole collage
     // selected, each photo fills the next empty cell.
-    const frames = this.selected().filter((e): e is ImageElement => e.type === 'image' && !e.assetId);
+    const frames = this.selected().filter((e): e is ImageElement => e.type === 'image' && !e.assetId && !e.locked);
     if (frames.length && (this.state.selection.length === 1 || this.isGrouped())) {
       const order = this.s.pages[this.s.elementPage[frames[0].id]].elementIds;
       frames.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -223,6 +246,7 @@ export class Editor {
   updateSelected(patch: Partial<Element> | ((el: Element) => Partial<Element> | null)) {
     const patches: Record<Id, Partial<Element>> = {};
     for (const el of this.selected()) {
+      if (el.locked) continue;
       const p = typeof patch === 'function' ? patch(el) : patch;
       if (p) patches[el.id] = p;
     }
@@ -296,7 +320,11 @@ export class Editor {
     try {
       // Assets are left out of the system clipboard: other OpenTempl tabs share the
       // same origin storage so they can still resolve them later.
-      navigator.clipboard?.writeText(CLIP_PREFIX + JSON.stringify(els)).catch(() => {});
+      this.clipboardShared = false;
+      navigator.clipboard?.writeText(CLIP_PREFIX + JSON.stringify(els)).then(
+        () => (this.clipboardShared = true),
+        () => {},
+      );
     } catch {
       /* clipboard may be unavailable */
     }
@@ -311,6 +339,9 @@ export class Editor {
       } catch {
         /* ignore */
       }
+    } else if (text !== undefined && this.clipboardShared) {
+      // Something was copied in another app since, so that is what gets pasted.
+      return false;
     }
     if (!els.length) return false;
     // Bring along any photo bytes this design does not have yet.
@@ -327,12 +358,14 @@ export class Editor {
     const groups = new Map<Id, Id>();
     const copies = cloneElements(els, groups);
     const pageId = this.state.activePageId!;
-    const sameSpot = copies.some((c) => this.s.pages[pageId]?.elementIds.some((id) => this.s.elements[id]?.x === c.x && this.s.elements[id]?.y === c.y));
-    const shifted = copies.map((c) => ({ ...c, x: c.x + (sameSpot ? 24 : 0), y: c.y + (sameSpot ? 24 : 0) }) as Element);
+    // Step aside until no copy lands exactly on something, so pasting five times shows five.
+    const taken = new Set((this.s.pages[pageId]?.elementIds ?? []).map((id) => `${this.s.elements[id]?.x},${this.s.elements[id]?.y}`));
+    let step = 0;
+    while (copies.some((c) => taken.has(`${c.x + step},${c.y + step}`))) step += 24;
+    const shifted = copies.map((c) => ({ ...c, x: c.x + step, y: c.y + step }) as Element);
     this.doc.undo.stopCapturing();
     this.doc.addElements(pageId, shifted);
     this.ui.set({ selection: shifted.map((c) => c.id) });
-    this.clipboard = shifted;
     return true;
   }
 
@@ -535,13 +568,19 @@ export class Editor {
     this.updateSelected((el) => (axis === 'x' ? { flipX: !el.flipX } : { flipY: !el.flipY }));
   }
 
+  // What arranging moves around: a group counts as one thing and keeps its shape.
+  private units(els: Element[]): Element[][] {
+    const out = new Map<Id, Element[]>();
+    for (const e of els) out.set(e.groupId ?? e.id, [...(out.get(e.groupId ?? e.id) ?? []), e]);
+    return [...out.values()];
+  }
+
   align(mode: 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom') {
     const sel = this.selected().filter((e) => !e.locked);
     if (!sel.length) return;
     const multi = this.state.selection.length > 1 && !this.isGrouped();
     const target: Rect = multi ? this.bounds()! : { x: 0, y: 0, w: this.s.meta.width, h: this.s.meta.height };
-    // A group aligns as one unit.
-    const units = multi ? sel.map((e) => [e]) : [sel];
+    const units = multi ? this.units(sel) : [sel];
     const patches: Record<Id, Partial<Element>> = {};
     for (const unit of units) {
       const b = unionRects(unit.map((e) => aabb(e)))!;
@@ -559,9 +598,8 @@ export class Editor {
   }
 
   distribute(axis: 'x' | 'y') {
-    const sel = this.selected().filter((e) => !e.locked);
-    if (sel.length < 3) return;
-    const boxes = sel.map((e) => ({ e, b: aabb(e) }));
+    const boxes = this.units(this.selected().filter((e) => !e.locked)).map((unit) => ({ unit, b: unionRects(unit.map((e) => aabb(e)))! }));
+    if (boxes.length < 3) return;
     boxes.sort((a, b) => (axis === 'x' ? a.b.x - b.b.x : a.b.y - b.b.y));
     const first = boxes[0].b;
     const last = boxes[boxes.length - 1].b;
@@ -570,9 +608,9 @@ export class Editor {
     const gap = (span - total) / (boxes.length - 1);
     let cursor = axis === 'x' ? first.x : first.y;
     const patches: Record<Id, Partial<Element>> = {};
-    for (const { e, b } of boxes) {
+    for (const { unit, b } of boxes) {
       const d = cursor - (axis === 'x' ? b.x : b.y);
-      patches[e.id] = axis === 'x' ? { x: e.x + d } : { y: e.y + d };
+      for (const e of unit) patches[e.id] = axis === 'x' ? { x: e.x + d } : { y: e.y + d };
       cursor += (axis === 'x' ? b.w : b.h) + gap;
     }
     this.doc.updateElements(patches);
@@ -581,21 +619,21 @@ export class Editor {
   // Arrange the selection into a tidy grid (something Canva calls "Tidy up").
   tidy() {
     const sel = this.selected().filter((e) => !e.locked);
-    if (sel.length < 2) return;
+    const cells = this.units(sel).map((unit) => ({ unit, box: unionRects(unit.map((e) => aabb(e)))! }));
+    if (cells.length < 2) return;
     const b = this.bounds(sel.map((e) => e.id))!;
-    const cols = Math.ceil(Math.sqrt(sel.length));
-    const sorted = sel.slice().sort((a, c) => (Math.abs(a.y - c.y) > 40 ? a.y - c.y : a.x - c.x));
-    const cellW = Math.max(...sel.map((e) => aabb(e).w));
-    const cellH = Math.max(...sel.map((e) => aabb(e).h));
+    const cols = Math.ceil(Math.sqrt(cells.length));
+    cells.sort((a, c) => (Math.abs(a.box.y - c.box.y) > 40 ? a.box.y - c.box.y : a.box.x - c.box.x));
+    const cellW = Math.max(...cells.map((c) => c.box.w));
+    const cellH = Math.max(...cells.map((c) => c.box.h));
     const gap = Math.min(cellW, cellH) * 0.12;
     const patches: Record<Id, Partial<Element>> = {};
-    sorted.forEach((e, i) => {
-      const box = aabb(e);
+    cells.forEach(({ unit, box }, i) => {
       const col = i % cols;
       const row = Math.floor(i / cols);
       const tx = b.x + col * (cellW + gap) + (cellW - box.w) / 2;
       const ty = b.y + row * (cellH + gap) + (cellH - box.h) / 2;
-      patches[e.id] = { x: e.x + (tx - box.x), y: e.y + (ty - box.y) };
+      for (const e of unit) patches[e.id] = { x: e.x + (tx - box.x), y: e.y + (ty - box.y) };
     });
     this.doc.updateElements(patches);
   }

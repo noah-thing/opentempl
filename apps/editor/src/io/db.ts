@@ -34,14 +34,21 @@ function tx<T>(store: StoreName, mode: IDBTransactionMode, fn: (s: IDBObjectStor
         const req = fn(s);
         t.oncomplete = () => resolve(req ? (req.result as T) : (undefined as T));
         t.onerror = () => reject(t.error);
+        // A full disk shows up here, when the write is committed, and never as an error.
+        t.onabort = () => reject(t.error ?? new DOMException('The write was stopped', 'AbortError'));
       }),
   );
 }
+
+export const isFull = (e: unknown) => (e as DOMException | undefined)?.name === 'QuotaExceededError';
+export const FULL_MESSAGE = 'This device has no room left for OpenTempl. Free some space, then try again.';
 
 export const db = {
   get: <T>(store: StoreName, key: string) => tx<T>(store, 'readonly', (s) => s.get(key)),
   set: (store: StoreName, key: string, value: unknown) => tx(store, 'readwrite', (s) => s.put(value, key)),
   del: (store: StoreName, key: string) => tx(store, 'readwrite', (s) => s.delete(key)),
+  delPrefix: (store: StoreName, prefix: string) => tx(store, 'readwrite', (s) => s.delete(IDBKeyRange.bound(prefix, `${prefix}\uffff`))),
+  withPrefix: <T>(store: StoreName, prefix: string) => tx<T[]>(store, 'readonly', (s) => s.getAll(IDBKeyRange.bound(prefix, `${prefix}\uffff`)) as IDBRequest<T[]>),
   all: <T>(store: StoreName) =>
     open().then(
       (d) =>

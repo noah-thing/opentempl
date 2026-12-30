@@ -118,6 +118,8 @@ export function Present() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       e.stopPropagation();
+      // A control reached with Tab keeps Space and Enter for itself.
+      if ((e.key === ' ' || e.key === 'Enter') && (e.target as HTMLElement).closest?.('button')) return;
       if (e.key === 'Escape') exit();
       if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) go(1);
       if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) go(-1);
@@ -167,7 +169,14 @@ export function Present() {
           <PageView page={page} elements={elements} width={meta.width} height={meta.height} displayWidth={meta.width * scale} displayHeight={meta.height * scale} />
         </RenderContext.Provider>
       </div>
-      <div className="present-controls" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="present-controls"
+        onClick={(e) => {
+          e.stopPropagation();
+          // After a mouse click the keyboard goes back to turning pages.
+          if (e.detail) (document.activeElement as HTMLElement | null)?.blur();
+        }}
+      >
         <button onClick={() => go(-1)} title="Previous">
           <Icon name="chevron-left" />
         </button>

@@ -23,6 +23,9 @@ function readMeta(m: Y.Map<unknown>): DesignMeta {
   return { ...PENDING_META, ...(m.toJSON() as Partial<DesignMeta>) };
 }
 
+// Edits closer together than this undo as one step.
+const CAPTURE_MS = 450;
+
 export function newId(): Id {
   return nanoid(10);
 }
@@ -48,9 +51,11 @@ export class DesignDoc {
     this.elements = ydoc.getMap('elements');
     this.assets = ydoc.getMap('assets');
     this.comments = ydoc.getMap('comments');
-    this.undo = new Y.UndoManager([this.meta, this.pageOrder, this.pages, this.elements], {
+    // Comments are in scope so undoing a deleted page brings its comments back. Writing one
+    // uses its own origin and never becomes an undo step.
+    this.undo = new Y.UndoManager([this.meta, this.pageOrder, this.pages, this.elements, this.comments], {
       trackedOrigins: new Set([LOCAL]),
-      captureTimeout: 450,
+      captureTimeout: CAPTURE_MS,
     });
     this.snapshot = this.readAll();
 
@@ -77,12 +82,12 @@ export class DesignDoc {
       const pages = { ...this.snapshot.pages };
       changed.forEach((id) => {
         const y = this.pages.get(id);
-        if (y) pages[id] = y.toJSON() as Page;
+        if (y) pages[id] = readPage(y);
         else delete pages[id];
       });
       this.commit({ pages, elementPage: indexElementPages(pages) });
     });
-    this.pageOrder.observe(() => this.commit({ pageOrder: this.pageOrder.toArray() }));
+    this.pageOrder.observe(() => this.commit({ pageOrder: unique(this.pageOrder.toArray()) }));
     this.meta.observe(() => this.commit({ meta: readMeta(this.meta) }));
     this.assets.observe(() => this.commit({}));
     this.comments.observe(() => this.commit({ comments: this.comments.toJSON() as Record<Id, Comment> }));
@@ -90,12 +95,12 @@ export class DesignDoc {
 
   private readAll(): Snapshot {
     const pages: Record<Id, Page> = {};
-    this.pages.forEach((y, id) => (pages[id] = y.toJSON() as Page));
+    this.pages.forEach((y, id) => (pages[id] = readPage(y)));
     const elements: Record<Id, Element> = {};
     this.elements.forEach((y, id) => (elements[id] = y.toJSON() as Element));
     return {
       meta: readMeta(this.meta),
-      pageOrder: this.pageOrder.toArray(),
+      pageOrder: unique(this.pageOrder.toArray()),
       pages,
       elements,
       elementPage: indexElementPages(pages),
@@ -118,6 +123,17 @@ export class DesignDoc {
 
   transact(fn: () => void) {
     this.ydoc.transact(fn, LOCAL);
+  }
+
+  // Everything between begin and end undoes in one step, however long the pointer rests.
+  beginGesture() {
+    this.undo.stopCapturing();
+    this.undo.captureTimeout = Infinity;
+  }
+
+  endGesture() {
+    this.undo.captureTimeout = CAPTURE_MS;
+    this.undo.stopCapturing();
   }
 
   // ---------- meta ----------
@@ -191,17 +207,17 @@ export class DesignDoc {
     this.transact(() => {
       page.elementIds.forEach((eid) => this.elements.delete(eid));
       this.comments.forEach((c, cid) => c.pageId === id && this.comments.delete(cid));
-      const i = this.pageOrder.toArray().indexOf(id);
-      if (i >= 0) this.pageOrder.delete(i, 1);
+      removeAll(this.pageOrder, id);
       this.pages.delete(id);
     });
   }
 
   movePage(id: Id, to: number) {
-    const from = this.pageOrder.toArray().indexOf(id);
+    const from = this.snapshot.pageOrder.indexOf(id);
     if (from < 0 || from === to) return;
     this.transact(() => {
-      this.pageOrder.delete(from, 1);
+      dropRepeats(this.pageOrder);
+      removeAll(this.pageOrder, id);
       this.pageOrder.insert(Math.max(0, Math.min(to, this.pageOrder.length)), [id]);
     });
   }
@@ -245,11 +261,7 @@ export class DesignDoc {
       for (const id of ids) {
         const pageId = this.snapshot.elementPage[id];
         const page = pageId ? this.pages.get(pageId) : undefined;
-        if (page) {
-          const arr = page.get('elementIds') as Y.Array<Id>;
-          const i = arr.toArray().indexOf(id);
-          if (i >= 0) arr.delete(i, 1);
-        }
+        if (page) removeAll(page.get('elementIds') as Y.Array<Id>, id);
         this.elements.delete(id);
       }
     });
@@ -267,7 +279,7 @@ export class DesignDoc {
         const yPage = this.pages.get(pageId);
         if (!yPage) return;
         const arr = yPage.get('elementIds') as Y.Array<Id>;
-        const order = arr.toArray();
+        const order = unique(arr.toArray());
         const set = new Set(moving);
         let next = order.slice();
         if (mode === 'front') next = [...order.filter((i) => !set.has(i)), ...order.filter((i) => set.has(i))];
@@ -291,7 +303,7 @@ export class DesignDoc {
     const yPage = pageId ? this.pages.get(pageId) : undefined;
     if (!yPage) return;
     const arr = yPage.get('elementIds') as Y.Array<Id>;
-    const order = arr.toArray().filter((i) => i !== id);
+    const order = unique(arr.toArray()).filter((i) => i !== id);
     order.splice(Math.max(0, Math.min(toIndex, order.length)), 0, id);
     this.transact(() => {
       arr.delete(0, arr.length);
@@ -307,11 +319,7 @@ export class DesignDoc {
         const from = this.snapshot.elementPage[id];
         if (from === pageId) continue;
         const yFrom = from ? this.pages.get(from) : undefined;
-        if (yFrom) {
-          const arr = yFrom.get('elementIds') as Y.Array<Id>;
-          const i = arr.toArray().indexOf(id);
-          if (i >= 0) arr.delete(i, 1);
-        }
+        if (yFrom) removeAll(yFrom.get('elementIds') as Y.Array<Id>, id);
         (target.get('elementIds') as Y.Array<Id>).push([id]);
       }
     });
@@ -382,6 +390,28 @@ export class DesignDoc {
     this.undo.destroy();
     this.ydoc.destroy();
   }
+}
+
+// Yjs has no move, so two people reordering at the same moment leave an id in the list twice.
+// Readers see the first one, and the next local change to the list drops the rest.
+function unique(ids: Id[]): Id[] {
+  const set = new Set(ids);
+  return set.size === ids.length ? ids : [...set];
+}
+
+function dropRepeats(arr: Y.Array<Id>) {
+  const ids = arr.toArray();
+  for (let i = ids.length - 1; i >= 0; i--) if (ids.indexOf(ids[i]) < i) arr.delete(i, 1);
+}
+
+function removeAll(arr: Y.Array<Id>, id: Id) {
+  const ids = arr.toArray();
+  for (let i = ids.length - 1; i >= 0; i--) if (ids[i] === id) arr.delete(i, 1);
+}
+
+function readPage(y: Y.Map<unknown>): Page {
+  const page = y.toJSON() as Page;
+  return { ...page, elementIds: unique(page.elementIds) };
 }
 
 function indexElementPages(pages: Record<Id, Page>) {

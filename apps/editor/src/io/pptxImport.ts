@@ -270,7 +270,7 @@ function boxOf(node: Element_, inherit: { layout: Document | null; master: Docum
   let xfrm = first(node, 'a', 'xfrm');
   if (!xfrm || !first(xfrm, 'a', 'off')) {
     const ph = first(node, 'p', 'ph');
-    if (ph) xfrm = placeholder(inherit.layout, ph) ?? placeholder(inherit.master, ph);
+    if (ph) xfrm = placeholder(inherit.layout, ph, true) ?? placeholder(inherit.master, ph);
   }
   if (!xfrm) return null;
   const off = first(xfrm, 'a', 'off');
@@ -287,21 +287,22 @@ function boxOf(node: Element_, inherit: { layout: Document | null; master: Docum
   };
 }
 
-function placeholder(doc: Document | null, ph: Element_): Element_ | null {
+// A slide points at its layout by idx, which tells two columns apart. The master numbers its
+// own placeholders differently, so there only the type counts.
+function placeholder(doc: Document | null, ph: Element_, byIdx = false): Element_ | null {
   if (!doc) return null;
   const type = ph.getAttribute('type') ?? 'body';
   const idx = ph.getAttribute('idx');
+  let fallback: Element_ | null = null;
   for (const sp of all(doc, 'p', 'sp')) {
     const q = first(sp, 'p', 'ph');
-    if (!q) continue;
+    const x = q && first(sp, 'a', 'xfrm');
+    if (!q || !x || !first(x, 'a', 'off')) continue;
+    if (byIdx && idx && q.getAttribute('idx') === idx) return x;
     const qt = q.getAttribute('type') ?? 'body';
-    const sameType = qt === type || (type === 'ctrTitle' && qt === 'title') || (type === 'subTitle' && qt === 'body');
-    if ((idx && q.getAttribute('idx') === idx) || sameType) {
-      const x = first(sp, 'a', 'xfrm');
-      if (x && first(x, 'a', 'off')) return x;
-    }
+    if (qt === type || (type === 'ctrTitle' && qt === 'title') || (type === 'subTitle' && qt === 'body')) fallback ??= x;
   }
-  return null;
+  return fallback;
 }
 
 function textOf(sp: Element_, ctx: Ctx, inherit: { layout: Document | null; master: Document | null }, box: ReturnType<typeof boxOf>, defaultColor?: string): TextElement | null {

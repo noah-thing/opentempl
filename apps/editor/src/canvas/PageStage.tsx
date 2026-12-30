@@ -124,7 +124,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
         : kind === 'sticky'
           ? makeShape('rect', { x: p.x, y: p.y, w: 1, h: 1, fill: { type: 'solid', color: '#FFE600' }, radius: 6, shadow: { x: 0, y: 8, blur: 24, color: 'rgba(0,0,0,0.18)' } })
           : makeShape(kind === 'ellipse' ? 'ellipse' : 'rect', { x: p.x, y: p.y, w: 1, h: 1, fill: { type: 'solid', color: COBALT } });
-    editor.doc.undo.stopCapturing();
+    editor.beginGesture();
     editor.doc.addElement(pageId, startEl);
     editor.ui.set({ selection: [startEl.id], activePageId: pageId });
     startDrag(
@@ -173,11 +173,12 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
   const startDraw = (p: Point, e: React.PointerEvent) => {
     const settings = editor.state.draw;
     if (settings.tool === 'eraser') {
-      editor.doc.undo.stopCapturing();
+      editor.beginGesture();
       const erase = (ev: { clientX: number; clientY: number; target: EventTarget | null }) => {
         const node = document.elementFromPoint(ev.clientX, ev.clientY);
         const id = hitId(node);
-        if (id && editor.s.elements[id]?.type === 'draw') editor.doc.deleteElements([id]);
+        const el = id ? editor.s.elements[id] : null;
+        if (el?.type === 'draw' && !el.locked) editor.doc.deleteElements([el.id]);
       };
       erase(e);
       startDrag(e, (ev) => erase(ev), undefined, 0);
@@ -302,7 +303,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     const others = editor.s.pages[pageId].elementIds.filter((i) => !ids.includes(i)).map((i) => editor.s.elements[i]).filter(Boolean);
     const targets = collectTargets(pageId, { w: W, h: H }, others, editor.state.pageGuides[pageId]);
     const startBox = unionRects(starts.map((s) => aabb(s)))!;
-    editor.doc.undo.stopCapturing();
+    editor.beginGesture();
     // Dragging a connector away from its elements unsticks it.
     const unstick: Record<Id, Partial<Element>> = {};
     for (const s of starts) {
@@ -432,7 +433,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
         if (!editor.doc.getAsset(a.id)) editor.doc.addAsset(a);
         const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
         const over = overId ? editor.s.elements[overId] : null;
-        if (over?.type === 'image') editor.replaceImage(over.id, a.id, a.width, a.height);
+        if (over?.type === 'image' && !over.locked) editor.replaceImage(over.id, a.id, a.width, a.height);
         else editor.addImageAsset(a.id, a.width, a.height, p);
       }
       return;

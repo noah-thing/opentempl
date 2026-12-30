@@ -21,6 +21,7 @@ export function ContextToolbar() {
   const types = new Set(els.map((e) => e.type));
   const one = els.length === 1 ? els[0] : null;
   const allText = els.length > 0 && types.size === 1 && types.has('text');
+  if (els.length && els.every((e) => e.locked)) return <LockedBar />;
   return (
     <div className="ctxbar-row">
       <div
@@ -55,6 +56,20 @@ export function ContextToolbar() {
           <MultiTools />
         )}
         {els.length ? <CommonTools els={els} /> : null}
+      </div>
+    </div>
+  );
+}
+
+function LockedBar() {
+  const editor = useEditor();
+  return (
+    <div className="ctxbar-row">
+      <div className="ctxbar">
+        <span className="hint" style={{ padding: '0 8px', fontWeight: 500, color: 'var(--ink-2)' }}>
+          Locked
+        </span>
+        <TBtn label="Unlock" icon="unlock" title="Unlock (⌘⇧L)" onClick={() => editor.toggleLock()} />
       </div>
     </div>
   );

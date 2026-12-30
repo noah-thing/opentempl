@@ -188,17 +188,23 @@ function compute(s: TextStyle): TextLayout {
       while (b > a && /\s/.test(text[b - 1])) b--;
       return b;
     };
+    // Fills lines from a word that is too long for one and returns where its last piece starts.
+    const breakWord = (ts: number, te: number) => {
+      let from = ts;
+      let last = ts;
+      for (const stop of characterEnds(text, ts, te)) {
+        if (measure(from, stop) > avail && last > from) {
+          ranges.push([from, last]);
+          from = last;
+        }
+        last = stop;
+      }
+      return from;
+    };
     for (const [ts, te] of tokens) {
       if (le === ls) {
         if (measure(ts, trimEnd(ts, te)) > avail) {
-          let cs = ts;
-          for (let k = ts + 1; k <= te; k++) {
-            if (measure(cs, k) > avail && k - 1 > cs) {
-              ranges.push([cs, k - 1]);
-              cs = k - 1;
-            }
-          }
-          ls = cs;
+          ls = breakWord(ts, te);
           le = te;
         } else le = te;
         continue;
@@ -209,14 +215,7 @@ function compute(s: TextStyle): TextLayout {
         ls = ts;
         le = te;
         if (measure(ts, trimEnd(ts, te)) > avail) {
-          let cs = ts;
-          for (let k = ts + 1; k <= te; k++) {
-            if (measure(cs, k) > avail && k - 1 > cs) {
-              ranges.push([cs, k - 1]);
-              cs = k - 1;
-            }
-          }
-          ls = cs;
+          ls = breakWord(ts, te);
         }
       }
     }
@@ -274,6 +273,36 @@ function compute(s: TextStyle): TextLayout {
   }
 
   return { lines, height: Math.max(lineBox, lines.length * lineBox), lineBox, maxLineWidth, bidi };
+}
+
+const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+
+// Where each character in text[a, b) ends. An emoji or a letter with its marks counts as one.
+function characterEnds(text: string, a: number, b: number): number[] {
+  const word = text.slice(a, b);
+  const parts = segmenter && /[^\x20-\x7e]/.test(word) ? Array.from(segmenter.segment(word), (g) => g.segment) : Array.from(word);
+  let at = a;
+  return parts.map((p) => (at += p.length));
+}
+
+// The text as whole paragraphs of styled pieces, for programs that wrap lines themselves.
+export function styledParagraphs(s: TextStyle): { rtl: boolean; pieces: { text: string; style: RunStyle }[] }[] {
+  const text = s.uppercase ? upperSameLength(s.text) : s.text;
+  const { styles, index } = charStyles(s, text.length);
+  const bidi = s.direction === 'rtl' || hasRtl(text);
+  let at = 0;
+  return text.split('\n').map((para) => {
+    const end = at + para.length;
+    const pieces: { text: string; style: RunStyle }[] = [];
+    for (let i = at; i < end; ) {
+      let j = i + 1;
+      while (j < end && index[j] === index[i]) j++;
+      pieces.push({ text: text.slice(i, j), style: styles[index[i]] });
+      i = j;
+    }
+    at = end + 1;
+    return { rtl: bidi && paragraphDirection(para, text, s.direction) === 'rtl', pieces: pieces.length ? pieces : [{ text: '', style: styles[0] }] };
+  });
 }
 
 // Uppercase without changing length, so run offsets stay valid (ß stays ß).

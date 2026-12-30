@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
-import type { TextElement } from '../doc/types';
+import type { Element, Id, TextElement } from '../doc/types';
+import { replaceStyled } from '../text/replace';
 import { Icon } from '../ui/icons';
 import { useEscape } from '../ui/useEscape';
 
@@ -47,11 +48,20 @@ export function FindReplace() {
   const replaceOne = () => {
     const h = hits[index % Math.max(1, hits.length)];
     if (!h || !re) return;
-    editor.update(h.el.id, { text: h.el.text.replace(new RegExp(re.source, re.flags.replace('g', '')), replace), runs: undefined } as Partial<TextElement>);
+    const { text, runs } = replaceStyled(h.el.text, h.el.runs, re, replace, 1);
+    editor.update(h.el.id, { text, runs } as Partial<TextElement>);
   };
   const replaceAll = () => {
     if (!re) return;
-    editor.doc.transact(() => hits.forEach((h) => editor.update(h.el.id, { text: h.el.text.replace(re, replace), runs: undefined } as Partial<TextElement>)));
+    const patches: Record<Id, Partial<Element>> = {};
+    for (const { el } of hits) {
+      const { text, runs } = replaceStyled(el.text, el.runs, re, replace);
+      patches[el.id] = { text, runs };
+    }
+    editor.doc.undo.stopCapturing();
+    editor.doc.updateElements(patches);
+    // Box heights follow once the new words are in the design.
+    for (const id of Object.keys(patches)) editor.fitText(id);
     editor.toast(`Replaced ${total} ${total === 1 ? 'match' : 'matches'}`);
   };
 

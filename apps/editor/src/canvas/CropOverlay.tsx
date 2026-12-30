@@ -22,14 +22,14 @@ export function CropOverlay({ id, zoom }: { id: string; zoom: number; toLocal: (
     e.stopPropagation();
     e.preventDefault();
     const start = { ...el.crop };
-    editor.doc.undo.stopCapturing();
+    editor.beginGesture();
     startDrag(
       e,
       (_ev, dx, dy) => {
         // Pointer delta in screen pixels -> element local -> image fractions.
         const local = rotatePoint({ x: dx, y: dy }, { x: 0, y: 0 }, -el.rotation);
-        const fx = local.x / zoom / iw;
-        const fy = local.y / zoom / ih;
+        const fx = ((el.flipX ? -local.x : local.x) / zoom) / iw;
+        const fy = ((el.flipY ? -local.y : local.y) / zoom) / ih;
         editor.doc.updateElement(el.id, {
           crop: {
             ...start,
