@@ -29,6 +29,7 @@ interface Attachment {
 
 export class Room extends DurableObject<Env> {
   private sql = this.ctx.storage.sql;
+  private stored = false;
   private bytes = 0;
   private deleted = false;
   private lastActive = 0;
@@ -40,12 +41,26 @@ export class Room extends DurableObject<Env> {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
-  private load() {
+  // Tables appear with the first thing worth keeping. A room someone only connected to
+  // stores nothing, so there is nothing to clean up after it.
+  private open() {
+    if (this.stored) return;
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS log (seq INTEGER PRIMARY KEY AUTOINCREMENT, blob BLOB NOT NULL);
       CREATE TABLE IF NOT EXISTS pending (conn TEXT NOT NULL, part INTEGER NOT NULL, blob BLOB NOT NULL, PRIMARY KEY (conn, part));
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL);
     `);
+    this.stored = true;
+  }
+
+  private load() {
+    this.stored = this.sql.exec("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'").toArray().length > 0;
+    if (!this.stored) {
+      this.bytes = 0;
+      this.deleted = false;
+      this.lastActive = 0;
+      return;
+    }
     this.bytes = this.sql.exec<{ n: number }>('SELECT COALESCE(SUM(LENGTH(blob)), 0) AS n FROM log').one().n;
     const meta = Object.fromEntries(this.sql.exec<{ k: string; v: number }>('SELECT k, v FROM meta').toArray().map((r) => [r.k, r.v]));
     this.deleted = meta.deleted === 1;
@@ -68,7 +83,7 @@ export class Room extends DurableObject<Env> {
   private replay(ws: WebSocket) {
     let max = 0;
     let rows = 0;
-    for (const r of this.sql.exec<{ seq: number; blob: ArrayBuffer }>('SELECT seq, blob FROM log ORDER BY seq')) {
+    if (this.stored) for (const r of this.sql.exec<{ seq: number; blob: ArrayBuffer }>('SELECT seq, blob FROM log ORDER BY seq')) {
       ws.send(encodeRow(r.seq, new Uint8Array(r.blob)));
       max = r.seq;
       rows++;
@@ -120,6 +135,7 @@ export class Room extends DurableObject<Env> {
   private push(ws: WebSocket, blob: Uint8Array) {
     if (!blob.length) return;
     if (this.bytes + blob.length > MAX_ROOM_BYTES) return this.fail(ws, Code.RoomFull, 'This design is too big to sync. Remove large images and try again.');
+    this.open();
     const seq = this.sql.exec<{ seq: number }>('INSERT INTO log (blob) VALUES (?) RETURNING seq', blob).one().seq;
     this.bytes += blob.length;
     this.touch();
@@ -129,6 +145,7 @@ export class Room extends DurableObject<Env> {
   }
 
   private snap(ws: WebSocket, upTo: number, last: boolean, blob: Uint8Array) {
+    this.open();
     const conn = (ws.deserializeAttachment() as Attachment).conn;
     const held = this.sql.exec<{ n: number; b: number }>('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(blob)), 0) AS b FROM pending WHERE conn = ?', conn).one();
     if (held.b + blob.length > MAX_ROOM_BYTES) {
@@ -155,6 +172,7 @@ export class Room extends DurableObject<Env> {
   }
 
   private destroy() {
+    this.open();
     this.ctx.storage.transactionSync(() => {
       this.sql.exec('DELETE FROM log');
       this.sql.exec('DELETE FROM pending');
@@ -182,7 +200,7 @@ export class Room extends DurableObject<Env> {
 
   private dropPending(ws: WebSocket) {
     const att = ws.deserializeAttachment() as Attachment | null;
-    if (att) this.sql.exec('DELETE FROM pending WHERE conn = ?', att.conn);
+    if (att && this.stored) this.sql.exec('DELETE FROM pending WHERE conn = ?', att.conn);
   }
 
   private closeAll(code: number, reason: string) {

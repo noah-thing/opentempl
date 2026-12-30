@@ -9,7 +9,8 @@ export interface Bucket {
 
 const MESSAGE_BURST = 60;
 const MESSAGES_PER_SECOND = 30;
-const BYTE_BURST = 16 * 1024 * 1024;
+// A whole design goes up in one go when sharing starts, so a full room (50 MB) has to fit.
+const BYTE_BURST = 64 * 1024 * 1024;
 const BYTES_PER_SECOND = 4 * 1024 * 1024;
 
 export const newBucket = (now = Date.now()): Bucket => ({ messages: MESSAGE_BURST, bytes: BYTE_BURST, at: now });

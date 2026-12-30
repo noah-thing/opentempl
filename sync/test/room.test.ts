@@ -5,9 +5,10 @@ import { MAX_MESSAGE, MAX_ROOM_BYTES, encodeDestroy, encodePush, encodeSnap, Cod
 import { bytes, connect, roomId } from './helpers';
 
 const stub = (room: string) => env.ROOMS.get(env.ROOMS.idFromName(room));
-type Tweakable = { bytes: number; lastActive: number };
+type Tweakable = { bytes: number; lastActive: number; open: () => void };
 const tweak = (room: string, fn: (o: Tweakable, s: DurableObjectState) => void) => runInDurableObject(stub(room), (o, s) => fn(o as unknown as Tweakable, s));
-const rowsOf = (room: string) => runInDurableObject(stub(room), (_o, s) => s.storage.sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM log').one().n);
+const tablesOf = (room: string) => runInDurableObject(stub(room), (_o, s) => s.storage.sql.exec<{ name: string }>("SELECT name FROM sqlite_master WHERE name IN ('log', 'pending', 'meta')").toArray().length);
+const rowsOf = async (room: string) => ((await tablesOf(room)) ? runInDurableObject(stub(room), (_o, s) => s.storage.sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM log').one().n) : 0);
 
 describe('front door', () => {
   const open = (path: string, headers: Record<string, string>) => exports.default.fetch(`https://sync.test${path}`, { headers });
@@ -71,6 +72,25 @@ describe('room', () => {
     expect(b.of('row')).toHaveLength(1);
   });
 
+  it('stores nothing for a room nobody wrote to', async () => {
+    const room = roomId(40);
+    const c = await connect(room);
+    await c.until(() => c.of('ready').length === 1);
+    expect(await tablesOf(room)).toBe(0);
+    c.send(encodePush(bytes(4)));
+    await c.until(() => c.of('ack').length === 1);
+    expect(await tablesOf(room)).toBe(3);
+  });
+
+  it('takes a design of 40 MB in one go', async () => {
+    const c = await connect(roomId(41));
+    const part = MAX_MESSAGE;
+    const parts = Math.ceil((40 * 1024 * 1024) / part);
+    for (let i = 0; i < parts; i++) c.send(encodePush(bytes(part)));
+    await c.until(() => c.of('ack').length === parts);
+    expect(c.of('error')).toHaveLength(0);
+  });
+
   it('refuses a message over the size limit', async () => {
     const c = await connect(roomId(13));
     c.send(encodePush(bytes(MAX_MESSAGE + 1)));
@@ -90,6 +110,7 @@ describe('room', () => {
     const c = await connect(room);
     await c.until(() => c.of('ready').length === 1);
     await tweak(room, (o, s) => {
+      o.open();
       s.storage.sql.exec('INSERT INTO log (blob) VALUES (?)', bytes(10));
       o.bytes = MAX_ROOM_BYTES - 5;
     });
