@@ -208,59 +208,15 @@ OpenTempl counts anonymously how many copies are in use, how many are open right
 
 Bug reports, fixes and new templates are welcome. Please open an issue before you start anything large.
 
-<table>
-  <tr>
-    <td width="130" valign="top"><b><a href="CONTRIBUTING.md">Contributing</a></b></td>
-    <td width="720">Setup, checks and how to add a template.</td>
-  </tr>
-  <tr>
-    <td width="130" valign="top"><b><a href="docs/ARCHITECTURE.md">Architecture</a></b></td>
-    <td width="720">How the document, renderer, sharing and templates fit together.</td>
-  </tr>
-  <tr>
-    <td width="130" valign="top"><b><a href="SECURITY.md">Security</a></b></td>
-    <td width="720">How to report a security problem in private.</td>
-  </tr>
-  <tr>
-    <td width="130" valign="top"><b><a href="https://github.com/noah-thing/opentempl/releases">Releases</a></b></td>
-    <td width="720">Installers and notes for each version.</td>
-  </tr>
-</table>
+[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, checks and how to add a template, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit. Report security problems in private through [SECURITY.md](SECURITY.md).
 
 ## License
 
-OpenTempl is released under the [MIT License](LICENSE). You can use it, change it, share it and sell it, as long as the copyright and licence notice stay with it. The designs you make are yours.
+OpenTempl is open source under the [MIT License](LICENSE). You can use it, change it, share it and sell it, as long as the copyright and licence notice stay with it. The designs you make are yours.
 
-<table>
-  <tr>
-    <th align="left" width="320">What</th>
-    <th align="left" width="720">Terms</th>
-  </tr>
-  <tr>
-    <td>Code and templates</td>
-    <td><a href="LICENSE">MIT</a></td>
-  </tr>
-  <tr>
-    <td>Photos, objects and textures in the <a href="apps/editor/public/library">library</a></td>
-    <td>Made for OpenTempl, free to use for anything</td>
-  </tr>
-  <tr>
-    <td>Fonts from Google Fonts</td>
-    <td>The <a href="https://developers.google.com/fonts/faq">open licence</a> of each family</td>
-  </tr>
-  <tr>
-    <td>Icons from Iconify</td>
-    <td>The <a href="https://icon-sets.iconify.design">licence of each icon set</a></td>
-  </tr>
-  <tr>
-    <td>Photos you place from Unsplash</td>
-    <td><a href="https://unsplash.com/license">Unsplash License</a>, with credit to the photographer</td>
-  </tr>
-  <tr>
-    <td>Background removal model, <a href="https://github.com/ZhengPeng7/BiRefNet">BiRefNet</a></td>
-    <td>MIT</td>
-  </tr>
-</table>
+**What ships with OpenTempl**<br>The code and the templates are MIT. The photos, objects and textures in the [library](apps/editor/public/library) were made for OpenTempl and are free to use for anything.
+
+**What comes from others**<br>Fonts from [Google Fonts](https://developers.google.com/fonts/faq) and icons from [Iconify](https://icon-sets.iconify.design) keep their own licences. Photos you place from Unsplash follow the [Unsplash License](https://unsplash.com/license), with credit to the photographer. Background removal uses [BiRefNet](https://github.com/ZhengPeng7/BiRefNet), also MIT.
 
 <p align="center">
   <br>
