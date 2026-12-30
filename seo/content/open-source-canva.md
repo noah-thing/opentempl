@@ -1,51 +1,69 @@
 ---
 slug: open-source-canva
-title: Open source Canva alternative: OpenTempl (MIT)
-meta: Looking for an open source version of Canva? OpenTempl is an MIT licensed design app with {{templates}} templates. Compared with Penpot and others.
-h1: Is there an open source version of Canva?
+title: Open source Canva alternative on GitHub: OpenTempl
+meta: OpenTempl is a free Canva alternative with an MIT licence and {{templates}} templates. Use it in your browser or on Mac, Windows and Linux. No account.
+h1: An open source Canva alternative
 crumb: Open source Canva
 type: guide
 og: open-source-canva
+cover: riso-plant-swap
+shot: poster
+second: Source on GitHub|https://github.com/noah-thing/opentempl
+strip: riso-plant-swap,bauhaus-dot-grid,food-menu-cafe-nord,pixel-face-poster,mid-century-jazz-sleeve
 ---
-Canva is not open source. A few open source projects cover part of what it does, and OpenTempl covers the part most people mean: designing posters, social posts, slides, menus and invitations from templates.
+OpenTempl is a free design app for posters, social posts, slides, menus and invitations. The source code is on GitHub under the MIT licence, and you can start in your browser without an account.
 
-OpenTempl is MIT licensed, works offline, needs no account and has {{templates}} templates in {{vibes}} styles. It is not affiliated with Canva.
+Canva itself is not open source. OpenTempl is a separate app, written from scratch, with {{templates}} templates of its own in {{vibes}} styles. It is not affiliated with Canva.
 
-## What open source means here
+## What you can do with it
 
-{{licence_line}} The MIT licence lets you use OpenTempl for any purpose, read how it works, change it, share your changes and ship your own version.
+- Start from a template and change the words, colours, fonts and photos.
+- Draw with a vector pen, add charts, tables, QR codes and curved text, and remove photo backgrounds on your own computer.
+- Open PowerPoint and PDF files with the text still editable.
+- Export PNG with a transparent background, SVG, print PDF with bleed, PowerPoint, MP4 and GIF.
+- Send a link and edit together. OpenTempl encrypts the design before it leaves your computer.
+- Work offline after the first load.
 
-Two kinds of files inside the app carry their own terms. The photos, voxel objects, characters and textures in the built in library were made for OpenTempl and are free to use for anything. Icons from Iconify and photos from Unsplash keep the licences they came with.
+## Open source design tools compared
 
-## Open source tools that replace parts of Canva
-
-| Tool | Licence | Best for | Templates | Offline |
+| Tool | Licence | Made for | Templates | How you use it |
 |---|---|---|---|---|
-| OpenTempl | MIT | Posters, social posts, slides, menus, invitations | {{templates}} in {{vibes}} styles | Yes |
-| Penpot | MPL 2.0 | Interface design and prototyping with developers | Libraries, not poster templates | Self hosted, or in the browser |
-| Doory | Open source | A self hosted design editor with live editing | Basic | Self hosted |
-| HyCanvas | AGPL 3.0 | A self hostable editor with your own AI key | Basic | Self hosted |
-| Inkscape | GPL | Vector illustration and logos | Few | Yes |
-| GIMP | GPL | Photo editing | No | Yes |
-| Graphite | Open source | Node based vector and raster art | No | Runs in the browser |
+| OpenTempl | MIT | Posters, social posts, slides, menus, invitations | {{templates}} in {{vibes}} styles | Browser without an account, or the app for Mac, Windows and Linux |
+| [Doory](https://github.com/shaongitbd/doory) | Attribution Assurance License | Posters, social posts, slides, cards | 10 | Browser, or your own server with Docker |
+| [HyCanvas](https://github.com/hyscaler/HyCanvas) | AGPL 3.0 | Graphics, slides, video, whiteboards, docs and sheets | 140 | Browser, or your own server with Docker |
+| [Penpot](https://github.com/penpot/penpot) | MPL 2.0 | Interface design and prototypes for product teams | Libraries for interface design | Browser with an account, or your own server |
+| [Graphite](https://github.com/GraphiteEditor/Graphite) | Apache 2.0 | Vector art and procedural graphics | Example artwork | Browser |
+| Inkscape | GPL | Illustration and logos | Few | App for Mac, Windows and Linux |
+| GIMP | GPL | Photo editing | None | App for Mac, Windows and Linux |
 
-Read from each project's own page and from directory listings in November 2026. Licences, features and activity change, so look at the repositories before you decide. Doory and HyCanvas are young projects.
+We read each project's own repository in December 2026. These projects move fast, so check them before you decide.
 
-Penpot is the one most lists name first. It is a good tool, built for teams who design apps and websites, closer to Figma than to Canva. If you want to lay out an event poster in ten minutes, OpenTempl is closer to what you wanted.
+## Which one fits you
+
+- **You want to make a poster or a post today.** Use OpenTempl. It has the most templates of the tools above that are made for posters and posts, and there is nothing to set up.
+- **You want one server for a whole team, with logins and roles.** Look at HyCanvas or Doory. OpenTempl has no accounts, so it has no roles either.
+- **You design apps and websites.** Use Penpot. It is closer to Figma than to Canva.
+- **You draw.** Use Inkscape for vectors, or Krita for painting.
+
+## What the MIT licence lets you do
+
+{{licence_line}} You can use OpenTempl at work, read how it works, change it and ship your own version.
+
+The photos, objects, characters and textures in the built in library were made for OpenTempl, and you can use them for anything. Icons from Iconify and photos from Unsplash keep the licences they came with.
 
 ## Run it yourself
 
 {{runit}}
 
-There is no OpenTempl server to host. The web version is static files, and live sessions between people go directly from browser to browser.
+[Self hosting OpenTempl](/self-hosted-canva-alternative) covers which parts need a server and which do not.
 
 ## Help build it
 
-Open items today include PowerPoint import of charts, tables and SmartArt, kerning and ligature controls, CMYK aware print PDFs, a plugin API, code signed installers and an optional self hosted sync server. {{issues}}
+Open items include charts, tables and SmartArt from PowerPoint, kerning and ligature controls, CMYK print files and a plugin API. {{issues}}
 
 ## Limits
 
-OpenTempl is at version 0.1 and has one maintainer. It has no team workspaces, no phone app, no cloud sync and a library of {{templates}} templates. If you need those, use a hosted tool.
+One person maintains OpenTempl. It has no team workspaces, no phone app and no cloud sync. If you need those, use a hosted tool.
 
 ## FAQ
 
@@ -53,16 +71,19 @@ OpenTempl is at version 0.1 and has one maintainer. It has no team workspaces, n
 No. Canva is proprietary software.
 
 **Is there an open source version of Canva?**
-There is no official one. OpenTempl is an independent open source design app for the same kind of work. Penpot is an open source design tool aimed at product teams.
+There is no official one. OpenTempl, Doory and HyCanvas are independent open source apps for the same kind of work. OpenTempl has {{templates}} templates, an MIT licence and no account.
 
-**What licence does OpenTempl use?**
-The MIT licence. Library photos, objects and textures made for OpenTempl are free for any use. Iconify icons and Unsplash photos keep their own licences.
+**Which open source Canva alternative has the most templates?**
+Of the ones we compared in December 2026, OpenTempl, with {{templates}}. HyCanvas lists 140 and Doory lists 10.
 
-**Can I self host OpenTempl?**
-The web app is static files, so you can serve it from any web server. There is no OpenTempl backend to run. A self hosted sync server for several devices is a future item, not a feature today.
+**Is OpenTempl on GitHub?**
+Yes, at [github.com/noah-thing/opentempl](https://github.com/noah-thing/opentempl), under the MIT licence.
+
+**Can I use my designs commercially?**
+Yes. What you make is yours. Unsplash photos and Iconify icons you add keep their own licences.
 
 **Does OpenTempl collect my data?**
-There are no accounts and no OpenTempl server that stores your designs. Fonts load from Google Fonts, and live sessions use a signalling service so two computers can find each other. The [facts page](/facts) lists what needs a connection.
+You have no OpenTempl account, and your designs stay on your device unless you share one. The app sends a few anonymous counts, which you can turn off under File. The [facts page](/facts) lists what needs a connection.
 
 **Is this the same as OpenTemplate.org or other projects with similar names?**
 No. OpenTempl is a design app. It is unrelated to template engines such as Total.js OpenTemplates or the OpenOffice template site OpenTemplate.org.

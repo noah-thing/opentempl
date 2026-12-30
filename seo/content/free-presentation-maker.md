@@ -6,6 +6,11 @@ h1: Free presentation maker, offline and without an account
 crumb: Presentations
 type: guide
 og: free-presentation-maker
+cover: swiss-giant-ampersand
+shot: deck
+start: /#/new?format=slides
+startLabel: Make slides
+strip: swiss-annual-numbers,academic-research-deck,asia-design-week-deck,nordic-annual-deck
 ---
 OpenTempl makes slides you design yourself, opens PowerPoint files, and presents them with speaker notes. It is free, it works offline and it needs no account. It is not an AI deck generator: you choose the layout and write the words.
 

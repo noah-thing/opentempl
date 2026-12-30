@@ -1,13 +1,18 @@
 ---
 slug: canva-pro-free
-title: Canva Pro features for free: what OpenTempl includes
-meta: Background remover, magic resize, brand kit, bulk create, transparent PNG, SVG export and version history. All free in OpenTempl.
-h1: Canva Pro features you get free in OpenTempl
+title: Canva Pro free alternative: 9 paid features at no cost
+meta: Background remover, magic resize, brand kit, transparent PNG, SVG and print PDF for free. OpenTempl is open source. No trial, no account.
+h1: The Canva Pro features you can get for free
 crumb: Canva Pro features
 type: guide
 og: canva-pro-free
+cover: magazine-verb-wall
+shot: poster
+strip: magazine-verb-wall,lux-private-viewing-invite,corporate-case-study-carousel,aura-festival-poster,y2k-holo-card
 ---
-Canva keeps several of its most used tools on paid plans. OpenTempl includes an equivalent of each one for free, with no trial and no sign in. OpenTempl is a separate app written from scratch. It does not use or unlock anything from Canva, and it is not affiliated with Canva.
+Canva keeps background removal, magic resize, transparent PNG and SVG export on its paid plans. OpenTempl has its own version of each of them for free, with no trial and no sign in.
+
+OpenTempl is a separate open source app. It does not unlock Canva Pro or use anything from Canva, and it is not affiliated with Canva.
 
 ## The list
 
@@ -49,6 +54,9 @@ The Canva column reflects Canva's own help and pricing pages as read in October 
 - CMYK colour for print.
 
 ## FAQ
+
+**Can I get Canva Pro for free?**
+Canva offers its own free trial, and free plans for schools and nonprofits; see canva.com for the terms. If you only need the features in the list above, OpenTempl has them without a plan. Stay away from sites that offer cracked accounts.
 
 **Is OpenTempl a hacked or cracked version of Canva Pro?**
 No. It does not use Canva's code, servers or content. It is a separate open source app.

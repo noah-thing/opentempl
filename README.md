@@ -5,7 +5,7 @@
 <h1 align="center">OpenTempl</h1>
 
 <p align="center">
-  A free design app for posters, social posts and slides.<br>
+  The free, open source Canva alternative for posters, social posts and slides.<br>
   No account, no paywall, and your designs stay on your computer.
 </p>
 

@@ -4,44 +4,59 @@
   "kicker": "The free, open source Canva alternative"
  },
  "canva-alternative-no-account": {
-  "h1": "Design without making an account",
-  "kicker": "OpenTempl"
+  "h1": "Like Canva, without the login",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/rave-smiley-flyer.webp"
  },
  "canva-alternative-offline": {
-  "h1": "A Canva alternative that works without internet",
-  "kicker": "OpenTempl"
+  "h1": "Can you use Canva offline?",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/mid-century-coast-poster.webp"
  },
  "canva-alternative": {
   "h1": "A Canva alternative you can keep, offline and free",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/asia-kanji-museum.webp"
+ },
+ "canva-for-linux": {
+  "h1": "Looking for Canva on Linux?",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/xerox-gig-flyer.webp"
  },
  "canva-pro-free": {
-  "h1": "Canva Pro features you get free in OpenTempl",
-  "kicker": "OpenTempl"
+  "h1": "The Canva Pro features you can get for free",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/magazine-verb-wall.webp"
  },
  "canva-vs-opentempl": {
   "h1": "Canva vs OpenTempl",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/swiss-circle-grid.webp"
  },
  "free-canva-alternative": {
   "h1": "A free Canva alternative with nothing held back",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/riso-tomato-zine.webp"
  },
  "free-instagram-post-maker": {
   "h1": "Free Instagram post maker",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/photo-run-club-carousel.webp"
  },
  "free-menu-maker": {
   "h1": "Free menu maker",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/food-menu-noodle-bar.webp"
  },
  "free-poster-maker": {
   "h1": "Free poster maker",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/xerox-pink-poster.webp"
  },
  "free-presentation-maker": {
   "h1": "Free presentation maker, offline and without an account",
-  "kicker": "OpenTempl"
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/swiss-giant-ampersand.webp"
  },
  "guides-make-a-poster-with-chatgpt": {
   "h1": "How to make a poster with ChatGPT",
@@ -52,8 +67,14 @@
   "kicker": "OpenTempl"
  },
  "open-source-canva": {
-  "h1": "Is there an open source version of Canva?",
-  "kicker": "OpenTempl"
+  "h1": "An open source Canva alternative",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/riso-plant-swap.webp"
+ },
+ "self-hosted-canva-alternative": {
+  "h1": "Host your own Canva alternative",
+  "kicker": "OpenTempl",
+  "image": "/seo/img/templates/academic-orbit-lecture.webp"
  },
  "templates": {
   "h1": "Templates with a point of view",

@@ -1,15 +1,17 @@
 ---
 slug: guides/make-a-poster-with-chatgpt
-title: How to make a poster with ChatGPT: 5 steps and prompts
-meta: How to make a poster with ChatGPT: write the words first, pick a style, paste a prompt, fix one thing at a time, then finish and print.
+title: How to make a poster with ChatGPT, with a prompt to copy
+meta: Copy a tested poster prompt, change three things and paste it into ChatGPT. Then fix the words and print it, in five steps with pictures.
 h1: How to make a poster with ChatGPT
 crumb: Poster with ChatGPT
 crumbs: [["Prompts", "/prompts"], ["Poster with ChatGPT", "/guides/make-a-poster-with-chatgpt"]]
 type: guide
 og: guides-make-a-poster-with-chatgpt
 cta: none
+looks: halftone-duotone,riso-two-ink,bold-flat-colour,sunny-travel-poster,holo-y2k
+prompt: riso-two-ink
 ---
-You can make a poster with ChatGPT's image creation in a few minutes. The picture comes out better, and the words come out more reliably, if you decide a few things first. This guide goes through them and links to copy and paste prompts.
+Write the words first, pick a style, paste a detailed prompt into ChatGPT, then ask for one change at a time. It takes a few minutes. Below is a prompt you can copy now, and the five steps in order.
 
 ## 1. Write the words first
 
@@ -29,7 +31,7 @@ If the result is close, ask for one change: "make the dots coarser", "move the h
 
 ## 5. Check the words and finish
 
-Read every letter. If a word is wrong, you can ask again, or you can use the picture as the background and set the words yourself. In [OpenTempl](/), the Generate tab with your own OpenAI key can leave empty room for the words, so you add them as live text and fix a typo in a second.
+Read every letter. If a word is wrong, you can ask again, or you can use the picture as the background and set the words yourself. In [OpenTempl](/), the Generate tab with your own OpenAI or OpenRouter key can leave empty room for the words, so you add them as live text and fix a typo in a second.
 
 ## Before you print
 

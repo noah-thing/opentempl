@@ -6,8 +6,11 @@ h1: A free Canva alternative with nothing held back
 crumb: Free Canva alternative
 type: guide
 og: free-canva-alternative
+cover: riso-tomato-zine
+shot: post
+strip: riso-tomato-zine,sports-run-club-poster,stationery-save-the-date,hand-slow-sunday,tech-assembly-04
 ---
-OpenTempl is free in the plain sense: no trial, no watermark, no locked exports and no account. The licence is MIT. It is not affiliated with Canva.
+OpenTempl is a free alternative to Canva with no trial, no watermark, no locked exports and no account. The licence is MIT. It is not affiliated with Canva.
 
 ## What free means here
 
@@ -32,7 +35,7 @@ Canva has a free plan, and it is generous. It also has paid plans that add some 
 
 ## Limits
 
-There are no team workspaces, no phone app and {{templates}} templates, not millions. The desktop installers are not code signed yet.
+There are no team workspaces, no phone app and {{templates}} templates, not millions. The desktop apps are not notarized yet.
 
 ## FAQ
 
@@ -46,4 +49,4 @@ No. There is no paid plan to end up on.
 The code is MIT licensed, so the version you have stays free and open whatever happens next.
 
 **Is it safe to use?**
-It runs in your browser or as a desktop app, and your designs stay on your device. The desktop installers are unsigned for now, so your system will ask you to confirm the first launch.
+It runs in your browser or as a desktop app, and your designs stay on your device. The desktop apps are not notarized yet, so your system asks you to confirm the first launch. The code is on [GitHub](https://github.com/noah-thing/opentempl) for anyone to read.

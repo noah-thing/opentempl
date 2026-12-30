@@ -1,11 +1,17 @@
 ---
 slug: free-poster-maker
-title: Free poster maker: no watermark, no account
+title: Free poster maker: no watermark, no sign up
 meta: Make posters in 34 styles from {{templates}} templates. Download PNG, PDF with bleed or SVG. Free, works offline, nothing to sign up for.
 h1: Free poster maker
 crumb: Poster maker
 type: guide
 og: free-poster-maker
+cover: xerox-pink-poster
+shot: poster
+start: /#/new?format=a3-poster
+startLabel: Make a poster
+second: Browse poster styles|/templates
+strip: xerox-pink-poster,mid-century-chair-exhibition,riso-img-fish-fair,swiss-cropped-word,photo-blue-signal
 ---
 Make a poster in OpenTempl without an account, without a watermark and without paying. Start from one of {{templates}} templates in {{vibes}} styles, or from a blank A3, A4 or custom page, and export a PNG or a print PDF with bleed and crop marks.
 

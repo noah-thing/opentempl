@@ -6,6 +6,12 @@ h1: Free menu maker
 crumb: Menus
 type: guide
 og: free-menu-maker
+cover: food-menu-noodle-bar
+shot: menu
+start: /#/new?format=a4
+startLabel: Make a menu
+second: Browse menu templates|/templates/food-menu
+strip: food-menu-noodle-bar,food-menu-checker-diner,seventies-diner-menu,stationery-arch-menu,jp-tea-menu
 ---
 Design a menu, a cafe board or a recipe card in OpenTempl and export a print ready PDF with bleed and crop marks. No account, no watermark, and it works offline.
 

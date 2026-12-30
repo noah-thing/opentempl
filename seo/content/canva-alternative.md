@@ -6,6 +6,9 @@ h1: A Canva alternative you can keep, offline and free
 crumb: Canva alternative
 type: guide
 og: canva-alternative
+cover: asia-kanji-museum
+shot: poster
+strip: asia-kanji-museum,photo-red-slab-film,food-menu-drinks-blocks,pixel-eye-mosaic,seventies-stacked-hello
 ---
 OpenTempl is a free, open source design app for posters, social posts, slides, menus and invitations. It works offline, needs no account and has no paid tier. It is not affiliated with Canva.
 
@@ -50,7 +53,7 @@ Stay with Canva if you:
 | Built around templates | Yes | No, it is a design and prototyping tool | Yes | No, it is a vector editor | Yes |
 | Price | Free | Free, with paid team plans | Studio is free, the SDK is paid | Free | Free plan and paid plans |
 
-Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide.
+Sources: Penpot's comparison page and media kit, Polotno's Canva alternative page, Canva's help centre, read in November 2026. Plans and licences change, so check each project before you decide. For more open source tools, see [open source Canva alternatives compared](/open-source-canva).
 
 ## Is it better than Canva?
 
@@ -68,7 +71,7 @@ Canva is better in these ways:
 2. It has phone apps.
 3. It has team workspaces, comments, approvals and brand controls at company scale.
 4. It has AI tools and a content planner built in.
-5. It has years of polish and a very large user base. OpenTempl is at version 0.1.
+5. It has years of polish and a very large user base. OpenTempl is new, and one person makes it.
 
 ## Moving your Canva work over
 
@@ -86,7 +89,7 @@ For working offline, owning your files and exporting without a paid plan, yes. F
 Download the design from Canva as PDF or PowerPoint and open that file in OpenTempl. There is no direct Canva import.
 
 **Is there a catch?**
-It is a young project by one maker. There is no cloud sync and no phone app, and the desktop installers are not code signed yet. The Generate tab uses your own OpenAI account, which costs money for each image.
+It is a young project by one maker. There is no cloud sync and no phone app, and the desktop apps are not notarized yet, so your system asks before it opens them the first time. The Generate tab uses your own OpenAI or OpenRouter key, which costs money for each image.
 
 **Which Canva Pro features are free in OpenTempl?**
 Background removal, magic resize, brand kits, bulk create, transparent PNG, SVG export, print PDF with bleed, version history and custom fonts. [See the list](/canva-pro-free).

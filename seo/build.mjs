@@ -5,6 +5,7 @@
 // One source for visible text, JSON-LD, llms-full.txt and the sitemap, so they cannot drift apart.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { VIBE_TEXT, VIBE_TASKS } from './vibes.mjs';
 import { LOOK_QUERY } from './queries.mjs';
@@ -12,7 +13,10 @@ import { LOOK_QUERY } from './queries.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'apps/editor/public');
 const BASE = 'https://opentempl.org';
-const UPDATED = '2026-11-02';
+const PUBLISHED = '2026-11-02';
+// The last time the guides were rewritten. Template and prompt pages keep their own date, so the sitemap stays honest.
+const UPDATED = '2026-12-30';
+const monthOf = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const X_URL = 'https://x.com/fsconfig';
 
 const linksTs = fs.readFileSync(path.join(root, 'apps/editor/src/links.ts'), 'utf8');
@@ -36,13 +40,14 @@ const VARS = {
   vibes: String(vibeIds.length),
   looks: String(looks.length),
   fonts: '1,344',
-  updated: 'November 2026',
+  updated: monthOf(UPDATED),
 };
 VARS.licence_line = REPO_PUBLIC ? `MIT licensed. [Source code on GitHub](${REPO_URL}).` : 'MIT licensed. The source repository is private today and opens at launch.';
 VARS.runit = REPO_PUBLIC
-  ? '```\ngit clone ' + REPO_URL + '\ncd opentempl\nnpm install\nnpm run dev\n```\n\nThe editor opens on a local address. `npm run build` writes the static site, and the `apps/desktop` folder packages it as an Electron app.'
+  ? '```\ngit clone ' + REPO_URL + '\ncd opentempl\nnpm install\nnpm run dev\n```\n\nThe editor opens on a local address. `npm run build` writes the app to `dist/app` as static files, and the `apps/desktop` folder packages it as an Electron app.'
   : 'Build instructions ship with the repository on the day it opens. Until then, the web version at opentempl.org runs from static files with nothing to install.';
 VARS.issues = REPO_PUBLIC ? `Open an issue or send a fix at [the repository](${REPO_URL}).` : 'Until the repository opens, send feedback to Noah on [X](' + X_URL + ').';
+const asset = (file) => `/${file}?v=${createHash('sha1').update(fs.readFileSync(path.join(pub, file))).digest('hex').slice(0, 8)}`;
 const subst = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => VARS[k] ?? `{{${k}}}`);
 
 const ENTITY = `OpenTempl is a free, open source (MIT) design app for posters, social media posts and slides, with ${VARS.templates} templates, that works offline and needs no account.`;
@@ -156,10 +161,11 @@ const NAV = [
   ['/prompts', 'Prompts'],
   ['/canva-alternative', 'Canva alternative'],
   ['/download', 'Desktop app'],
+  [REPO_URL, 'GitHub'],
 ];
 const FOOT = [
   ['Make', [['/free-poster-maker', 'Poster maker'], ['/free-instagram-post-maker', 'Instagram posts'], ['/free-presentation-maker', 'Presentations'], ['/free-menu-maker', 'Menus'], ['/templates', 'All templates']]],
-  ['Compare', [['/canva-alternative', 'Canva alternative'], ['/open-source-canva', 'Open source Canva'], ['/canva-alternative-offline', 'Offline'], ['/canva-alternative-no-account', 'No account'], ['/canva-pro-free', 'Canva Pro features'], ['/canva-vs-opentempl', 'Canva vs OpenTempl']]],
+  ['Compare', [['/canva-alternative', 'Canva alternative'], ['/open-source-canva', 'Open source Canva'], ['/canva-alternative-offline', 'Offline'], ['/canva-alternative-no-account', 'No account'], ['/canva-pro-free', 'Canva Pro features'], ['/canva-for-linux', 'Linux'], ['/self-hosted-canva-alternative', 'Self hosted'], ['/canva-vs-opentempl', 'Canva vs OpenTempl']]],
   ['Learn', [['/prompts', 'ChatGPT poster prompts'], ['/guides/make-a-poster-with-chatgpt', 'Poster with ChatGPT'], ['/mcp', 'MCP server'], ['/facts', 'Facts'], ['/about', 'About'], ['/download', 'Download']]],
 ];
 const BADGE =
@@ -196,7 +202,7 @@ function renderPage(p) {
       description: p.meta,
       inLanguage: 'en',
       isPartOf: { '@id': BASE + '/#website' },
-      ...(p.type === 'article' ? { author: { '@id': BASE + '/#noah' }, publisher: { '@id': BASE + '/#org' }, datePublished: p.updated ?? UPDATED, dateModified: p.updated ?? UPDATED } : { dateModified: p.updated ?? UPDATED }),
+      ...(p.type === 'article' ? { author: { '@id': BASE + '/#noah' }, publisher: { '@id': BASE + '/#org' }, datePublished: p.published ?? PUBLISHED, dateModified: p.updated ?? UPDATED } : { dateModified: p.updated ?? UPDATED }),
       ...(p.image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: BASE + p.image.src, ...(p.image.width ? { width: p.image.width, height: p.image.height } : {}) } } : {}),
     },
     {
@@ -209,7 +215,7 @@ function renderPage(p) {
     ...(p.extraLd ?? []),
   ];
   const og = p.image?.og ?? `/seo/og/${p.ogName ?? 'default'}.png`;
-  ogList[p.ogName ?? 'default'] = { h1: plain(p.h1), kicker: p.kind === 'prompt' ? 'ChatGPT prompt' : p.kind === 'hub' ? 'Templates' : 'OpenTempl', image: p.image?.src };
+  ogList[p.ogName ?? 'default'] = { h1: plain(p.h1), kicker: p.kind === 'prompt' ? 'ChatGPT prompt' : p.kind === 'hub' ? 'Templates' : 'OpenTempl', image: p.cover ? `/seo/img/templates/${p.cover}.webp` : p.image?.src };
   const faqHtml = p.faq?.length
     ? `<section class="faq"><h2 id="faq">Questions</h2>${p.faq.map((f) => `<div class="qa"><h3>${inline(f.q)}</h3><p>${inline(f.a)}</p></div>`).join('')}</section>`
     : '';
@@ -240,7 +246,7 @@ function renderPage(p) {
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
 <link rel="apple-touch-icon" href="/app-icon.png">
 <link rel="preload" href="/seo/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/seo/site.css?v=${UPDATED}">
+<link rel="stylesheet" href="${asset('seo/site.css')}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })}</script>
 </head>
 <body>
@@ -250,13 +256,14 @@ ${header()}
 ${crumbHtml}
 <h1>${inline(p.h1)}</h1>
 ${p.lede ? `<p class="lede">${inline(p.lede)}</p>` : ''}
-${p.updatedLine === false ? '' : `<p class="stamp">Updated ${p.updatedLabel ?? VARS.updated}</p>`}
+${p.updatedLine === false ? '' : `<p class="stamp">Updated ${monthOf(p.updated ?? UPDATED)}</p>`}
+${p.heroHtml ?? ''}
 ${p.bodyHtml}
 ${faqHtml}
 </article>
 </main>
 ${footer(p.legal)}
-${p.jsCopy ? `<script src="/seo/copy.js?v=${UPDATED}" defer></script>` : ''}
+${p.jsCopy ? `<script src="${asset('seo/copy.js')}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -273,6 +280,36 @@ const legalFor = (text) => [/Canva/.test(text) ? LEGAL_CANVA : '', /ChatGPT|Open
 
 const cta = (label = 'Open the editor', href = '/') => `<p class="actions"><a class="btn" href="${href}">${label}</a></p>`;
 
+/* ---------- product pictures ---------- */
+// Real screenshots of the editor. Phones get their own crop, because the whole window is unreadable at that size.
+const SHOTS = {
+  poster: { file: 'editor-poster', alt: 'The OpenTempl editor with a ceramics fair poster open and the template library beside it', phone: [780, 946] },
+  post: { file: 'editor-post', alt: 'The OpenTempl editor with an Instagram post open, a grid of coloured dots for an open studio day', phone: [780, 946] },
+  deck: { file: 'editor-deck', alt: 'The OpenTempl editor with an annual report deck open, a red title slide with the year 2025', phone: [780, 621] },
+  menu: { file: 'editor-menu', alt: 'The OpenTempl editor with a cafe menu open, prices on the right and the name running up the page', phone: [780, 946] },
+};
+function shotHtml(key) {
+  const s = SHOTS[key];
+  if (!s) throw new Error(`no screenshot called ${key}`);
+  const at = (size) => `/seo/img/app/${s.file}-${size}.webp`;
+  return `<figure class="shot"><picture><source media="(max-width:640px)" srcset="${at('phone')}" width="${s.phone[0]}" height="${s.phone[1]}"><img src="${at(1600)}" srcset="${at(1040)} 1040w, ${at(1600)} 1600w" sizes="(max-width:1080px) 94vw, 1040px" width="1600" height="1000" alt="${esc(s.alt)}" fetchpriority="high"></picture></figure>`;
+}
+// For the ChatGPT guide: what the styles look like, then one full prompt.
+const looksHtml = (ids) => `<section class="strip"><ul>${ids.split(',').map((id) => { const l = looks.find((x) => x.id === id.trim()); return `<li><a href="/prompts/${l.id}"><img src="/seo/img/looks/${l.id}-480.webp" width="480" height="720" alt="${esc(`Poster made with the ${l.name} prompt`)}" loading="lazy" decoding="async"><span>${esc(l.name)}</span></a></li>`; }).join('')}</ul></section>`;
+const promptHtml = (id) => `<h2>A poster prompt to copy</h2><p>This one makes a <a href="/prompts/${id}">two ink risograph print</a>. Change the subject and the words in quotes.</p><div class="promptbox"><button class="copy" type="button" data-copy="p-${id}">Copy prompt</button><pre id="p-${id}"><code>${esc(prompts[id].prompt)}</code></pre></div>`;
+const startHere = (href, label, second) => `<p class="actions"><a class="btn" href="${href}">${label}</a> <a class="btn ghost" href="${second[1]}">${second[0]}</a></p>`;
+
+function stripHtml(ids) {
+  const all = Object.values(thumbs).flat();
+  const items = ids.split(',').map((raw) => {
+    const x = all.find((y) => y.id === raw.trim());
+    const t = index.templates.find((y) => y.id === raw.trim());
+    if (!x || !t) throw new Error(`no picture for template ${raw}`);
+    return `<li><a href="/#/new?format=${t.formatId}&amp;template=${t.id}"><img src="/seo/img/templates/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${esc(`${t.name}, a free ${t.category.toLowerCase()} template`)}" loading="lazy" decoding="async"><span>${esc(t.name)}</span></a></li>`;
+  });
+  return `<section class="strip"><h2>Open one of these and change it</h2><ul>${items.join('')}</ul><p><a href="/templates">See all ${VARS.templates} templates</a></p></section>`;
+}
+
 /* ---------- 1. markdown content pages ---------- */
 const contentDir = path.join(root, 'seo/content');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.md') ? [path.join(d, e.name)] : []));
@@ -283,13 +320,18 @@ for (const f of walk(contentDir).sort()) {
   const rest = main.trim().replace(/^([^\n#|`>-][^\n]*)\n/, (m, a) => ((lede = a), ''));
   const crumbs = meta.crumbs ? JSON.parse(meta.crumbs) : [[meta.crumb ?? meta.h1, '/' + meta.slug]];
   const withCrumb = crumbs.map(([n, h]) => [n, h]);
-  const bodyHtml = md(rest) + (meta.cta === 'none' ? '' : cta(meta.cta ?? 'Open the editor'));
+  const second = meta.second ? meta.second.split('|') : ['Browse templates', '/templates'];
+  const heroHtml = meta.shot ? startHere(meta.start ?? '/#/start', meta.startLabel ?? 'Start designing', second) + shotHtml(meta.shot) : meta.looks ? looksHtml(meta.looks) + promptHtml(meta.prompt) : '';
+  const bodyHtml = md(rest) + (meta.strip ? stripHtml(meta.strip) : '') + (meta.cta === 'none' ? '' : cta(meta.cta ?? meta.startLabel ?? 'Start designing', meta.start ?? '/#/start'));
   renderPage({
     url: '/' + meta.slug,
     title: meta.title,
     meta: meta.meta,
     h1: meta.h1,
     lede,
+    heroHtml,
+    jsCopy: !!meta.prompt,
+    image: meta.shot ? { src: `/seo/img/app/${SHOTS[meta.shot].file}-1600.webp`, width: 1600, height: 1000 } : undefined,
     bodyHtml,
     faq,
     crumbs: withCrumb,
@@ -297,8 +339,10 @@ for (const f of walk(contentDir).sort()) {
     legal: legalFor(body),
     ogName: meta.og ?? meta.slug.replace(/\//g, '-'),
     updated: meta.updated ?? UPDATED,
+    published: meta.published,
+    cover: meta.cover,
     kind: meta.kind ?? 'guide',
-    extraLd: meta.software === 'yes' ? [softwareNode()] : [],
+    extraLd: meta.software === 'yes' || meta.shot ? [softwareNode()] : [],
   });
 }
 
@@ -314,6 +358,9 @@ function softwareNode() {
     isAccessibleForFree: true,
     license: 'https://opensource.org/licenses/MIT',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    softwareVersion: VERSION,
+    downloadUrl: BASE + '/download',
+    screenshot: `${BASE}/seo/img/app/editor-poster-1600.webp`,
     author: { '@id': BASE + '/#noah' },
     publisher: { '@id': BASE + '/#org' },
     featureList: [
@@ -388,6 +435,7 @@ for (const v of vibeIds) {
     lede: intro,
     crumbs: [['Templates', '/templates'], [name, `/templates/${v}`]],
     wide: true,
+    updated: PUBLISHED,
     ogName: `templates-${v}`,
     ogAlt: `${name} templates in OpenTempl`,
     bodyHtml:
@@ -529,6 +577,7 @@ for (const l of promptLooks) {
     faq,
     jsCopy: true,
     legal: [LEGAL_OPENAI],
+    updated: PUBLISHED,
     ogName: `prompts-${l.id}`,
     ogAlt: `${l.name} poster sample`,
     kind: 'prompt',
@@ -636,11 +685,11 @@ Noah wanted a design tool he could open on a train without logging in, one that 
 
 ## Who makes it
 
-OpenTempl is made by [Noah](${X_URL}), in Stockholm. It is a one person project. Feedback and bug reports go to the repository once it is open, or to Noah on X.
+OpenTempl is made by [Noah](${X_URL}), in Stockholm. It is a one person project. Send feedback and bug reports to [the repository](${REPO_URL}), or to Noah on X.
 
 ## What comes next
 
-PowerPoint import of charts, tables and SmartArt. Kerning and ligature controls. CMYK aware print PDFs. A plugin API. Code signed installers. An optional self hosted sync server for people who want designs on several devices. These are plans, not promises with dates.
+PowerPoint import of charts, tables and SmartArt. Kerning and ligature controls. CMYK aware print PDFs. A plugin API. Notarized installers. An optional self hosted sync server for people who want designs on several devices. These are plans, not promises with dates.
 
 ## The name
 
@@ -733,7 +782,7 @@ for (const name of ['facts', 'about', 'download']) {
 /* ---------- 5. 404 ---------- */
 fs.writeFileSync(
   path.join(pub, '404.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | OpenTempl</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c0c0e"><link rel="icon" type="image/png" href="/favicon-32.png"><link rel="stylesheet" href="/seo/site.css?v=${UPDATED}"></head><body>${header()}<main><article class="doc"><h1>That page is not here</h1><p class="lede">The link may be old, or the address has a typo. Try the editor, the templates or the prompt gallery.</p><p class="actions"><a class="btn" href="/">Open the editor</a> <a class="btn ghost" href="/templates">Templates</a> <a class="btn ghost" href="/prompts">Prompts</a></p></article></main>${footer([])}</body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | OpenTempl</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c0c0e"><link rel="icon" type="image/png" href="/favicon-32.png"><link rel="stylesheet" href="${asset('seo/site.css')}"></head><body>${header()}<main><article class="doc"><h1>That page is not here</h1><p class="lede">The link may be old, or the address has a typo. Try the editor, the templates or the prompt gallery.</p><p class="actions"><a class="btn" href="/">Open the editor</a> <a class="btn ghost" href="/templates">Templates</a> <a class="btn ghost" href="/prompts">Prompts</a></p></article></main>${footer([])}</body></html>`,
 );
 
 /* ---------- 6. sitemap, robots, llms, indexnow ---------- */
@@ -751,7 +800,7 @@ fs.writeFileSync(
 );
 
 const home = { url: '/', title: 'OpenTempl: free open source Canva alternative', text: '' };
-const core = ['/canva-alternative', '/open-source-canva', '/free-canva-alternative', '/canva-pro-free', '/canva-alternative-offline', '/canva-alternative-no-account', '/canva-vs-opentempl', '/free-poster-maker', '/free-instagram-post-maker', '/free-presentation-maker', '/free-menu-maker'];
+const core = ['/canva-alternative', '/open-source-canva', '/free-canva-alternative', '/canva-pro-free', '/canva-alternative-offline', '/canva-alternative-no-account', '/canva-for-linux', '/self-hosted-canva-alternative', '/canva-vs-opentempl', '/free-poster-maker', '/free-instagram-post-maker', '/free-presentation-maker', '/free-menu-maker'];
 const line = (u) => {
   const p = pages.find((x) => x.url === u);
   return p ? `- [${p.title}](${BASE}${u}): ${p.meta}` : null;

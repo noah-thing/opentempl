@@ -6,6 +6,11 @@ h1: Free Instagram post maker
 crumb: Instagram posts
 type: guide
 og: free-instagram-post-maker
+cover: photo-run-club-carousel
+shot: post
+start: /#/new?format=ig-post
+startLabel: Make a post
+strip: photo-run-club-carousel,brutalist-letter-block,mascot-beet-letter,corporate-hiring-post,dark-dither-statement
 ---
 Make Instagram posts, stories and carousels in OpenTempl without an account or a watermark. Start from a template or a blank 4:5 post, 1:1 square or 9:16 story, and export a PNG or JPG at full size.
 

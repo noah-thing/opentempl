@@ -45,6 +45,17 @@ th,td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:
 thead th{font-weight:500;color:var(--ink-3);font-size:13px;letter-spacing:.02em}
 tbody th{font-weight:500;color:var(--ink)}
 .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+.shot{margin:44px calc(50% - min(47vw,520px)) 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--sheet)}
+.shot img{width:100%}
+.shot + p{margin-top:40px}
+.doc > pre{margin-top:18px}
+.strip ul{list-style:none;margin:26px calc(50% - min(47vw,520px)) 0;padding:0;display:flex;align-items:flex-end;gap:16px}
+.strip li{flex:1 1 0;margin:0;min-width:0}
+.strip a{color:var(--ink-2);text-decoration:none;font-size:14px}
+.strip p a{color:var(--link);text-decoration:underline;font-size:17px}
+.strip img{width:100%;border-radius:2px;background:var(--sheet);transition:opacity .15s}
+.strip a:hover img{opacity:.88}
+.strip span{display:block;margin-top:8px;line-height:1.35}
 .faq{margin-top:64px;border-top:1px solid var(--line)}
 .faq h2{margin-top:36px}
 .qa{padding:4px 0 8px}
@@ -98,6 +109,7 @@ summary:hover{color:#fff}
 .credit:hover{color:var(--ink-2)}
 .credit:hover b{color:var(--ink)}
 @media(max-width:860px){.top nav{display:none}.top{justify-content:space-between}.foot-in{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media(max-width:640px){.strip ul{margin:22px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px}.strip li{flex:0 0 46vw;scroll-snap-align:start}}
 @media(max-width:520px){.doc{padding-top:36px}h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .install{margin-top:40px;display:grid;gap:14px}

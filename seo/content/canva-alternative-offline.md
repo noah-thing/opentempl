@@ -1,15 +1,21 @@
 ---
 slug: canva-alternative-offline
-title: Canva alternative that works offline | OpenTempl
-meta: Open OpenTempl once and design posters, posts and slides without internet. Create new designs offline, not just edit old ones.
-h1: A Canva alternative that works without internet
+title: Can you use Canva offline? How it works, and another way
+meta: Canva edits designs you marked in advance, for a limited time. OpenTempl is a free alternative that also makes new designs without internet.
+h1: Can you use Canva offline?
 crumb: Offline
 type: guide
 og: canva-alternative-offline
+cover: mid-century-coast-poster
+shot: poster
+second: Get the desktop app|/download
+strip: nordic-open-sky-a4,mid-century-coast-poster,earthy-grape-poster,jp-tea-menu,receipt-price-list
 ---
-OpenTempl is a design app that loads once and then works without a connection. You can create a new poster, post or slide deck, edit it and export it, all offline. It is free, open source and has no account to sign in to. It is not affiliated with Canva.
+Partly. Canva can edit designs you marked for offline use while you were connected, and only for a limited time. You cannot start a new design in Canva without internet.
 
-## How it works
+OpenTempl is a free Canva alternative that works offline from the start. Open it once, and after that you can make a new poster, post or slide deck, edit it and export it with no connection. It is open source, needs no account and is not affiliated with Canva.
+
+## How OpenTempl works offline
 
 The editor runs on your device, and your designs are saved there while you work. After the first load, the app is kept for offline use. Chrome and Edge may offer to install it as an app, so it starts like any other. The desktop builds for Mac, Windows and Linux carry the whole editor with them.
 
@@ -19,7 +25,7 @@ Any design can also be saved as an OpenTempl file, an editable file you can copy
 
 Canva has an offline editing feature. Its help centre says the desktop app and Android support it, and iOS does not. You mark designs as available offline while you are connected, then edit them offline. You can edit existing designs only, not create new ones. Videos show as still images and uploads need a connection. Canva's help pages give 14 days in one article and 7 days in others as the time you can stay offline before you reconnect.
 
-So the difference is simple. In Canva you prepare for offline. In OpenTempl, offline is how the app works. The Canva details come from its help centre as read in October 2026; check the current pages, because they change.
+With Canva you prepare before you lose the connection. With OpenTempl you do not have to. The Canva details come from its help centre as read in October 2026; check the current pages, because they change.
 
 ## What still needs a connection
 
@@ -30,7 +36,7 @@ Be ready for these:
 - Searching icons and stock photos, which come from online libraries.
 - Background removal the first time. The app downloads a small model once, then removal runs on your computer.
 - Live sessions with other people.
-- The Generate tab, which calls OpenAI with your own key.
+- The Generate tab, which calls OpenAI or OpenRouter with your own key.
 
 Everything else works without a network.
 

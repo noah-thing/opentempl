@@ -6,6 +6,8 @@ h1: Canva vs OpenTempl
 crumb: Canva vs OpenTempl
 type: guide
 og: canva-vs-opentempl
+cover: swiss-circle-grid
+shot: poster
 ---
 Canva is the large, polished default for design on the web. OpenTempl is a small, free, open source app that works offline. This page sets them side by side, including where Canva is better. OpenTempl is not affiliated with Canva. The Canva details come from its help and pricing pages as read in October 2026; check canva.com for today's terms.
 
