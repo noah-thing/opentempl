@@ -4,13 +4,17 @@ OpenTempl has no accounts. Your designs, photos and files stay on your computer 
 
 ## Anonymous counts
 
-The first time you open OpenTempl it makes a random ID (a UUID) and keeps it in your browser's storage, under `opentempl:install`. It is not based on you, your device or your network. The ID does three things.
+The first time you open OpenTempl it makes a random ID (a UUID) and keeps it in your browser's storage, under `opentempl:install`. It is not based on you, your device or your network.
 
 **Once a day** the app sends the ID, the OpenTempl version, and one of `web`, `mac`, `win` or `linux`. This gives the daily, weekly and monthly count of active installs.
 
-**When you do one of six things** the app sends the ID and the name of the action: `design_created`, `template_opened`, `export`, `generate_used`, `chatgpt_used`, `photo_placed`. The server adds one to that day's count for that name and keeps nothing else about the action. It does not know which template, which photo, what format or what the design contained.
+**When you do one of these things** the app sends the ID and the name of the action: `design_created`, `template_opened`, `export`, `generate_used`, `chatgpt_used`, `photo_placed`, `mcp_opened` (you opened a design an assistant made), `share_started` (you made a share link), `present_used`, and `collab_active` (someone else is in the design with you, sent at most once a day). The server adds one to that day's count for that name and keeps nothing else about the action. It does not know which template, which photo, what format, who you share with or what the design contained.
+
+**While OpenTempl is open and on screen** it sends a message every five minutes, without the ID. The message says that one more copy is open, and whether someone else is in the design. The server keeps two totals for each five minutes and deletes them after two days.
 
 **What the server stores.** A SHA-256 hash of your ID (never the ID itself), the day it first and last appeared, its version and platform, and the list of days it was active. IP addresses are not stored and requests are not logged. To stop one network from flooding the counts, a one way hash of the address, mixed with the day and a server secret, is kept next to a counter for about three days and then deleted. It means nothing from one day to the next and cannot be turned back into an address.
+
+Search engines and automated browsers are not counted.
 
 **What is never sent:** your name, email, files, designs, text, photos, prompts, API keys or anything you typed.
 
@@ -46,11 +50,16 @@ Every email carries a personal unsubscribe link. Opening it deletes your address
 
 ## Where it runs
 
-A Cloudflare Worker and a D1 database, with request logging switched off. The code is in [`stats/`](../stats), including the exact tables in `stats/migrations/0001_init.sql`.
+A Cloudflare Worker and a D1 database, with request logging switched off. The code is in [`stats/`](../stats), including the exact tables in `stats/migrations`.
 
 ## Other services the app can call
 
-To introduce two browsers for live cursors, OpenTempl uses the free public PeerJS broker, which sees a hash of the room key and the network addresses involved, never the design.
+None of these are part of the counts above. As with any request on the internet, each service sees your network address.
 
-
-Photo search goes through OpenTempl's own `/api/unsplash` route and sends only your search words. If you add your own OpenAI key to use Generate, requests with your prompt and pictures go to OpenAI from your browser. Neither is part of the counts above.
+- **Fonts** come from Google Fonts the first time you use a family, and are kept for offline use after that. Fonts you upload stay on your device.
+- **Photo search** goes through OpenTempl's own `/api/unsplash` route and sends only your search words. The photos load from Unsplash, and placing one tells Unsplash it was used, as their terms ask.
+- **Icon search** sends your search words to Iconify.
+- **Background removal** runs on your device. It downloads its model once.
+- **Generate** sends your prompt and pictures from your browser to OpenAI or OpenRouter, whichever key you add. Your key stays on your device. Some of the reference pictures on that page load from Pinterest.
+- **Live cursors** use the free public PeerJS broker to introduce two browsers. It sees a hash of the room key, never the design.
+- **The desktop app** asks GitHub for the number of the newest release when it starts, so it can tell you about an update. It sends nothing about you or your copy.

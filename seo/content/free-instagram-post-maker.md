@@ -34,7 +34,7 @@ OpenTempl does not schedule or publish to Instagram. You export the image and po
 
 ## Pictures made with AI
 
-The [prompt gallery](/prompts) has copy and paste ChatGPT prompts for posts in {{looks}} styles. The Generate tab in OpenTempl uses the same styles with your own OpenAI key.
+The [prompt gallery](/prompts) has copy and paste ChatGPT prompts for posts in {{looks}} styles. The Generate tab in OpenTempl uses the same styles with your own OpenAI or OpenRouter key.
 
 ## FAQ
 

@@ -47,11 +47,12 @@ Designs are saved in your browser or in the desktop app, as files you own. There
 - **Templates.** 337 templates in 34 styles, from Swiss grid and brutalist to riso zine and quiet luxury, including 12 full presentation decks. Any template adapts to the page size you pick.
 - **Editor.** Pages, smart guides, layers, text effects, charts, tables, a vector pen, photo editing, animation, speaker notes and Present mode. A design check flags low contrast, tiny text and soft photos.
 - **Start page.** Pick a size for posters, social posts, slides, cards and print, or type your own.
-- **Generate.** Describe a design and, with your own OpenAI key, it is made in the editor and opens as layers. Without a key, use ChatGPT for free: OpenTempl writes the prompt and you bring the picture back.
+- **Generate.** Describe a design and, with your own OpenAI or OpenRouter key, it is made in the editor and opens as layers. Without a key, use ChatGPT for free: OpenTempl writes the prompt and you bring the picture back.
 - **Photos.** Search Unsplash from inside the editor, or use the photos and textures that ship with the app.
 - **Live sharing.** One link, anyone with it can edit, with cursors. Changes sync through an end to end encrypted relay that cannot read your design.
 - **Import.** PDF and PowerPoint files come in with editable text.
 - **Export.** PNG, JPG, PDF, SVG, PowerPoint and GIF, plus video of animated pages.
+- **My Assets.** Right click anything on the page to keep it, and add it to any design with one click.
 - **Offline.** Works offline after the first load.
 - **For AI assistants.** An MCP server lets Claude, ChatGPT, Cursor and other assistants design in OpenTempl: search templates, build and edit designs, check a rendered preview of every change, and hand you a link that opens the result in the editor. Add `https://opentempl.org/api/mcp` as a connector; [setup for each app](https://opentempl.org/mcp).
 
@@ -75,7 +76,7 @@ irm https://opentempl.org/install.ps1 | iex
 
 Run the same line again to update. The scripts are [install.sh](apps/editor/public/install.sh) and [install.ps1](apps/editor/public/install.ps1). On Linux the script uses apt on Ubuntu and Debian and installs into your home folder elsewhere.
 
-You can also download the files from [opentempl.org/download](https://opentempl.org/download) or the [Releases](https://github.com/noah-thing/opentempl/releases/latest) page. They are not code signed yet, so the first time you may need to right click the app and choose Open (macOS), or choose More info, then Run anyway (Windows). The one line install skips that step.
+You can also download the files from [opentempl.org/download](https://opentempl.org/download) or the [Releases](https://github.com/noah-thing/opentempl/releases/latest) page. They are not notarized yet, so your system asks before it opens them the first time. On a Mac, open it once, then go to System Settings, Privacy & Security, and choose Open Anyway. On Windows, choose More info, then Run anyway. The one line install skips that step.
 
 ## Quick setup
 
@@ -94,7 +95,7 @@ Tests, templates and desktop builds are covered in [CONTRIBUTING.md](CONTRIBUTIN
 
 ## Privacy
 
-OpenTempl counts anonymously how many copies are in use and how often a few actions happen, such as an export. You can switch the counts off under File, Share anonymous counts. The newsletter form is optional. Nothing else leaves your device unless you share a design, and then it is encrypted first. The full list is in [docs/PRIVACY.md](docs/PRIVACY.md).
+OpenTempl counts anonymously how many copies are in use, how many are open right now, and how often a few actions happen, such as an export. You can switch the counts off under File, Share anonymous counts. The newsletter form is optional. Your designs stay on your device unless you share one, and then OpenTempl encrypts it first. Everything the app sends is listed in [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Project layout
 

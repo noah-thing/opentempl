@@ -1,7 +1,7 @@
 {
   "name": "opentempl",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A free design app for posters, social posts and slides.",
   "license": "MIT",
   "workspaces": [

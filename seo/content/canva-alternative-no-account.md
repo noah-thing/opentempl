@@ -35,7 +35,7 @@ Export an OpenTempl file from the File menu. It holds the whole design, with its
 
 ## What does need a key
 
-The Generate tab makes images with your own OpenAI key. The key stays on your device. That is the one place an account exists, and it is yours with OpenAI, not with OpenTempl.
+The Generate tab makes images with your own OpenAI or OpenRouter key. The key stays on your device. That is the one place an account exists, and it is yours with the service you pick.
 
 ## FAQ
 

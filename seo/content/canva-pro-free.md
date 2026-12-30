@@ -43,7 +43,7 @@ The Canva column reflects Canva's own help and pricing pages as read in October 
 
 - A far larger library of premium templates, photos, video and music.
 - Phone apps.
-- AI writing, image editing and design tools built in. OpenTempl has only the Generate tab, which uses your own OpenAI key and costs money for each image.
+- AI writing, image editing and design tools built in. OpenTempl has only the Generate tab, which uses your own OpenAI or OpenRouter key and costs money for each image.
 - Team workspaces, approvals and brand controls at company scale.
 - Content scheduling and publishing to social networks.
 - CMYK colour for print.

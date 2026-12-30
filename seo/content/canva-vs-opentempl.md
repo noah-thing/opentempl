@@ -19,12 +19,12 @@ Canva is the large, polished default for design on the web. OpenTempl is a small
 | Works offline | Edit designs you marked in advance, for a limited time | Yes, and new designs too |
 | Where your files live | In your Canva account | On your device, plus an editable file you keep |
 | Templates | A very large library | {{templates}} in {{vibes}} styles |
-| Stock photos, video, music | Very large library, some behind a paid plan | Built in photos and objects, plus Openverse and Iconify search |
+| Stock photos, video, music | Very large library, some behind a paid plan | Built in photos and objects, plus Unsplash and Iconify search |
 | Transparent PNG, SVG, print PDF | Paid plan | Free |
 | Background remover, magic resize, bulk create | Paid plan | Free |
-| AI tools | Built in, metered | Optional Generate tab with your own OpenAI key |
+| AI tools | Built in, metered | Optional Generate tab with your own OpenAI or OpenRouter key |
 | Import | Several formats | PowerPoint and PDF, with editable text |
-| Real time editing with others | Yes, with accounts and team features | Yes, from a link, peer to peer |
+| Real time editing with others | Yes, with accounts and team features | Yes, from a link, end to end encrypted |
 | Team features | Workspaces, approvals, brand controls | None |
 | Phone apps | Yes | No |
 | Publishing and scheduling | Yes | No |

@@ -15,7 +15,7 @@ OpenTempl is MIT licensed, works offline, needs no account and has {{templates}}
 
 {{licence_line}} The MIT licence lets you use OpenTempl for any purpose, read how it works, change it, share your changes and ship your own version.
 
-Two kinds of files inside the app carry their own terms. The photos, voxel objects, characters and textures in the built in library were made for OpenTempl and are free to use for anything. Icons from Iconify and photos from Openverse keep the licences they came with.
+Two kinds of files inside the app carry their own terms. The photos, voxel objects, characters and textures in the built in library were made for OpenTempl and are free to use for anything. Icons from Iconify and photos from Unsplash keep the licences they came with.
 
 ## Open source tools that replace parts of Canva
 
@@ -56,7 +56,7 @@ No. Canva is proprietary software.
 There is no official one. OpenTempl is an independent open source design app for the same kind of work. Penpot is an open source design tool aimed at product teams.
 
 **What licence does OpenTempl use?**
-The MIT licence. Library photos, objects and textures made for OpenTempl are free for any use. Iconify icons and Openverse photos keep their own licences.
+The MIT licence. Library photos, objects and textures made for OpenTempl are free for any use. Iconify icons and Unsplash photos keep their own licences.
 
 **Can I self host OpenTempl?**
 The web app is static files, so you can serve it from any web server. There is no OpenTempl backend to run. A self hosted sync server for several devices is a future item, not a feature today.

@@ -14,7 +14,7 @@ OpenTempl is free in the plain sense: no trial, no watermark, no locked exports 
 - No paid plan, now or inside the app. There is nothing to unlock.
 - No watermark on anything you export.
 - No ads and no sign up.
-- The one thing that costs money is optional. If you use the Generate tab, you paste your own OpenAI key and OpenAI bills you for the images. Skip it and you pay nothing.
+- The one thing that costs money is optional. If you use the Generate tab, you paste your own OpenAI or OpenRouter key and they bill you for the images. Skip it and you pay nothing.
 
 ## Exports you do not pay for
 

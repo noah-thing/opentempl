@@ -38,7 +38,7 @@ Stay with Canva if you:
 - **Import.** PowerPoint and PDF files, with editable text.
 - **Export.** PNG including transparent, JPG, WebP, SVG, PDF for screen or print, PowerPoint, MP4 and GIF.
 - **Live editing.** Share a link and edit together, with each other's cursors and selections.
-- **Images from your own OpenAI key.** {{looks}} styles in the Generate tab. OpenAI bills you.
+- **Images from your own OpenAI or OpenRouter key.** {{looks}} styles in the Generate tab. They bill you, and OpenTempl takes nothing.
 
 ## OpenTempl next to other Canva alternatives
 

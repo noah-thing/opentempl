@@ -38,4 +38,4 @@ Yes, in the editor and in presenter view.
 Yes, once the app has loaded and you have used the fonts at least once while online.
 
 **Does it write slides with AI?**
-No. The Generate tab makes images with your own OpenAI key; it does not write a deck.
+No. The Generate tab makes images with your own OpenAI or OpenRouter key; it does not write a deck.

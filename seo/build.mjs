@@ -18,7 +18,6 @@ const X_URL = 'https://x.com/fsconfig';
 const linksTs = fs.readFileSync(path.join(root, 'apps/editor/src/links.ts'), 'utf8');
 const REPO_URL = linksTs.match(/REPO_URL = '([^']+)'/)[1];
 const REPO_PUBLIC = /REPO_PUBLIC = true/.test(linksTs);
-// Flip when the v0.1.0 release is public and the download links resolve.
 const RELEASE_PUBLISHED = true;
 const VERSION = JSON.parse(fs.readFileSync(path.join(root, 'apps/desktop/package.json'), 'utf8')).version;
 const dl = (file) => `https://github.com/noah-thing/opentempl/releases/download/v${VERSION}/OpenTempl-${VERSION}-${file}`;
@@ -324,8 +323,8 @@ function softwareNode() {
       'No account',
       'Background removal that runs on your computer',
       'Import PDF and PowerPoint, export PNG, SVG, PDF, PowerPoint, MP4 and GIF',
-      'Live editing with other people over a peer to peer link',
-      'Optional image generation with your own OpenAI key',
+      'Live editing with other people from a link, end to end encrypted',
+      'Optional image generation with your own OpenAI or OpenRouter key',
     ],
     ...(REPO_PUBLIC ? { sameAs: [REPO_URL], codeRepository: REPO_URL } : {}),
   };
@@ -435,7 +434,7 @@ Image models sometimes misspell. Every prompt here includes your words in quotes
 
 ## Make it in OpenTempl
 
-OpenTempl is a free, open source design app that works offline and needs no account. Its Generate tab uses these styles with your own OpenAI key. OpenAI charges you for the images you make, and OpenTempl takes nothing.`) +
+OpenTempl is a free, open source design app that works offline and needs no account. Its Generate tab uses these styles with your own OpenAI or OpenRouter key. They charge you for the images you make, and OpenTempl takes nothing.`) +
     cta('Open the Generate tab', '/#/generate'),
   faq: [
     { q: 'What is the best ChatGPT prompt for a poster?', a: 'One that names the style, the colours, the layout and the exact words. The prompts on these pages do all four, and they leave room to change the subject and the text.' },
@@ -512,7 +511,7 @@ for (const l of promptLooks) {
 <h2>What to keep out</h2>
 <ul>${avoid}</ul>
 <h2>Make your own in OpenTempl, free</h2>
-<p>Bring your own OpenAI key and the Generate tab uses this exact art direction, called a Look. It can leave room for your words, so you set them as live text and fix a typo without making the picture again. OpenTempl is free and works offline. OpenAI bills you for the images you make, and OpenTempl takes nothing.</p>
+<p>Bring your own OpenAI or OpenRouter key and the Generate tab uses this exact art direction, called a Look. It can leave room for your words, so you set them as live text and fix a typo without making the picture again. OpenTempl is free and works offline. OpenAI bills you for the images you make, and OpenTempl takes nothing.</p>
 <p class="actions"><a class="btn" href="/#/generate?look=${l.id}">Open this look in OpenTempl</a></p>
 <h2>More styles</h2>
 <ul class="plain">${related.map((r) => `<li><a href="/prompts/${r.id}">${esc(r.name)}</a>: ${esc(r.blurb)}</li>`).join('')}<li><a href="/templates/${l.vibe}">${esc(vibeMeta[l.vibe].name)} templates</a> in the editor</li><li><a href="/prompts">All ${promptLooks.length} prompt styles</a></li></ul>
@@ -589,10 +588,10 @@ ${ENTITY} This page lists what can be checked, with the date. Last updated ${VAR
 
 - The app opens and edits without a connection after it has loaded once. New designs can be made offline.
 - Designs are saved on your device, in the browser or the desktop app. There is no OpenTempl account and no OpenTempl server that stores your designs.
-- Needs a connection: the first load, Google Fonts you have not used before (they are cached after first use), icon search, stock photo search (Openverse), the first use of background removal (it downloads a model once), live sessions with other people, and the Generate tab.
+- Needs a connection: the first load, Google Fonts you have not used before (they are cached after first use), icon search, stock photo search (Unsplash), the first use of background removal (it downloads a model once), live sessions with other people, and the Generate tab.
 - Fonts load from Google Fonts. The static pages on this site load no third party fonts or scripts.
-- Live sessions go directly between browsers and are encrypted with a key in the link. A signalling service helps the two computers find each other.
-- Generate: you paste your own OpenAI key. It is kept on your device and your prompt goes to OpenAI. OpenAI bills your account. OpenTempl charges nothing.
+- Live sharing is end to end encrypted with a key that sits in the link. Changes go directly between browsers when they can, and through a relay that holds only encrypted data, so an edit arrives even when the other person is away.
+- Generate: you paste your own OpenAI or OpenRouter key. It stays on your device, your prompt goes straight to that service, and they bill your account. OpenTempl charges nothing.
 
 ## What it does not do
 
@@ -602,7 +601,7 @@ ${ENTITY} This page lists what can be checked, with the date. Last updated ${VAR
 - No scheduling or publishing to social networks.
 - No CMYK output.
 - A library of ${VARS.templates} templates, not millions.
-- Version 0.1. One maintainer. Desktop installers are not code signed yet.
+- Version ${VERSION}. One maintainer. Desktop installers are not notarized yet.
 
 ## Not the same as
 
@@ -663,13 +662,13 @@ The desktop app is the whole editor in its own window. It works offline, keeps y
 
 ## Why a command
 
-The builds are not code signed yet, so macOS and Windows warn about an unknown developer when you open a downloaded file. The command installs the same file from the [GitHub release](https://github.com/noah-thing/opentempl/releases/tag/v${VERSION}), checks it against the release's checksums first, and skips that warning. You can read what it does before you run it: [install.sh](/install.sh) for macOS and Linux, [install.ps1](/install.ps1) for Windows.
+The builds are not notarized yet, so macOS and Windows warn about an unknown developer when you open a downloaded file. The command installs the same file from the [GitHub release](https://github.com/noah-thing/opentempl/releases/tag/v${VERSION}), checks it against the release's checksums first, and skips that warning. You can read what it does before you run it: [install.sh](/install.sh) for macOS and Linux, [install.ps1](/install.ps1) for Windows.
 
-If you download a file instead: on macOS, right click the app and choose Open the first time. On Windows, choose More info, then Run anyway.
+If you download a file instead: on macOS, open the app once, then go to System Settings, Privacy & Security, and choose Open Anyway. On Windows, choose More info, then Run anyway.
 
 ## Updating
 
-Run the same command again. It replaces the app with the newest version and keeps your designs.
+The app tells you when a newer version is out. Run the same command again to get it. Your designs stay where they are.
 
 ## Or use it in the browser
 
@@ -769,9 +768,9 @@ Key facts:
 - ${VARS.templates} templates in ${VARS.vibes} styles (Swiss grid, riso zine, brutalist, Bauhaus, Seoul and Tokyo event posters, pixel art, Y2K chrome and more).
 - Works offline after the first load and creates new designs offline. Designs are saved on your device. Fonts, icon search, stock photos and live sessions need a connection.
 - Imports PDF and PowerPoint. Exports PNG (transparent), JPG, WebP, SVG, PDF (print with bleed and crop marks), PowerPoint, MP4 and GIF.
-- Generate tab: images in ${VARS.looks} styles with your own OpenAI key. OpenAI bills the user.
+- Generate tab: images in ${VARS.looks} styles with your own OpenAI or OpenRouter key. That service bills the user.
 - MCP server at https://opentempl.org/api/mcp: Claude, ChatGPT, Cursor and other MCP clients can search templates, build and edit designs, see rendered previews and hand back a link that opens the design in the editor. Free, no key. Setup: https://opentempl.org/mcp
-- Runs in the browser at ${BASE}; desktop builds for macOS, Windows and Linux ship with the first release.
+- Runs in the browser at ${BASE}, and as a desktop app for macOS, Windows and Linux: ${BASE}/download
 - Not the same as the Total.js OpenTemplates engine, the OpenTemplate PHP engine or OpenTemplate.org.
 - Does not have: team workspaces, a phone app, cloud sync, CMYK output.
 
